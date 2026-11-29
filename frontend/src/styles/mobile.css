@@ -1,0 +1,489 @@
+﻿/* Phone presentation for both customer and admin routes. */
+@media screen and (max-width: 767px) {
+  :root {
+    --phone-edge: clamp(16px, 5vw, 32px);
+    --phone-paper: #fcf8ef;
+    --phone-line: #e4d8c4;
+    --phone-ink: #30271c;
+    --phone-gold: #fbc552;
+    --phone-serif: Georgia, 'Times New Roman', serif;
+    --phone-radius: 12px;
+    --page-gutter: var(--phone-edge);
+    scroll-padding-top: calc(72px + env(safe-area-inset-top));
+  }
+
+  .meomeo-home {
+    min-width: 0;
+    color: var(--phone-ink);
+    background: var(--phone-paper);
+  }
+
+  .meomeo-home :is(input, select, textarea) {
+    font-size: 16px;
+  }
+
+  .meomeo-home :focus-visible {
+    outline: 2px solid #855600;
+    outline-offset: 3px;
+  }
+
+  .site-header {
+    padding-top: env(safe-area-inset-top);
+    border-bottom: 1px solid var(--phone-line);
+    background: #fffdf8;
+  }
+
+  .site-header__row {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    min-height: 64px;
+    padding: 8px var(--phone-edge);
+  }
+
+  .brand__logo { height: 42px; }
+  .site-header__actions { gap: 8px; }
+
+  .site-header .menu-toggle {
+    display: block;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--phone-line);
+    border-radius: 50%;
+    background: var(--phone-paper);
+  }
+
+  .login-link, .account-menu__trigger {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  .account-menu__name { max-width: min(25vw, 140px); }
+
+  .site-header .primary-nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: none;
+    gap: 0;
+    max-height: calc(100dvh - 72px - env(safe-area-inset-top));
+    overflow-y: auto;
+    padding: 8px var(--phone-edge) max(16px, env(safe-area-inset-bottom));
+    background: #fffdf8;
+    border-bottom: 1px solid var(--phone-line);
+    box-shadow: 0 14px 25px #30271c1c;
+  }
+
+  .site-header .primary-nav.is-open { display: grid; }
+
+  .primary-nav .primary-nav__link {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 48px;
+    padding-inline: 12px;
+  }
+
+  .primary-nav__link + .primary-nav__link { border-top: 1px solid var(--phone-line); }
+
+  .site-header .primary-nav__link--cta {
+    justify-content: center;
+    margin-top: 8px;
+    border-radius: 6px;
+    border-color: var(--phone-gold);
+    color: var(--phone-ink);
+    background: var(--phone-gold);
+  }
+
+  .account-menu__panel { max-width: calc(100vw - 2 * var(--phone-edge)); }
+  .account-menu__panel :is(a, button) { min-height: 44px; }
+
+  .meomeo-home .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    min-height: calc(100svh - 65px - env(safe-area-inset-top));
+    padding: 0;
+    background: var(--phone-paper);
+  }
+
+  .hero .hero__copy {
+    padding: clamp(28px, 7vw, 52px) var(--phone-edge) 20px;
+  }
+
+  .hero h1 {
+    margin: 0;
+    color: var(--phone-ink);
+    font: 400 clamp(42px, 11vw, 72px) / 1.02 var(--phone-serif);
+    letter-spacing: -0.05em;
+  }
+
+  .hero .hero__intro {
+    max-width: 36ch;
+    min-height: 0;
+    margin: 14px 0 0;
+    color: #605143;
+    font: 500 16px / 1.5 var(--type-face);
+  }
+
+  .hero__intro .hero__intro-visual { display: none; }
+
+  .hero__intro .hero__intro-accessible {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  .hero .hero__actions {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 2px 16px;
+    margin: 16px 0 0;
+  }
+
+  .hero__actions .button {
+    width: auto;
+    min-height: 48px;
+    padding-inline: 16px;
+    border-radius: 6px;
+  }
+
+  .hero__actions .text-link { display: inline-flex; align-items: center; min-height: 44px; }
+
+  .hero .hero__art {
+    width: auto;
+    min-height: clamp(220px, 68vw, 460px);
+    margin: 0 var(--phone-edge) 24px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: #e8d9c3 url('../assets/images/services/dog-shower-animal-photography.webp') center 45% / cover no-repeat;
+  }
+
+  .hero__art .hero__rive-player {
+    inset: auto 8px 8px auto;
+    width: clamp(78px, 20vw, 120px);
+    height: auto;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #fffdf8;
+  }
+
+  .meomeo-home :is(.section-heading h2, .about-section h2, .reviews-section h2,
+    .catalog-heading h1, .service-detail-information h1, .account-heading h1,
+    .access-form h1, .booking-page-heading h1, .booking-step-heading h2,
+    .my-bookings-page__header h1, .booking-detail-page__header h1, .about-page h1, .not-found h1) {
+    font-family: var(--phone-serif);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .meomeo-home :is(.services-section, .reviews-section, .about-section__inner) {
+    padding-block: clamp(42px, 10vw, 70px);
+  }
+
+  .section-heading--split, .about-section__inner, .reviews-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .section-heading--split { flex-direction: column; align-items: flex-start; }
+  .meomeo-home .section-heading > p, .meomeo-home .reviews-section__heading > p { color: #51483c; }
+  .meomeo-home .home-reveal { animation: none; opacity: 1; transform: none; }
+  .about-section__inner::after {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 3px;
+    background: #e8d9c3 url('../assets/images/about-picture/hinhcho.jpg') center / cover no-repeat;
+    content: '';
+  }
+
+  .reason-list { grid-template-columns: minmax(0, 1fr); }
+  .service-strip { min-height: clamp(300px, 83vw, 420px); border-radius: 3px; }
+  .service-strip__copy { padding: 22px var(--phone-edge); }
+  .service-strip__details a { display: inline-flex; align-items: center; min-height: 44px; }
+
+  .site-footer { padding-bottom: env(safe-area-inset-bottom); }
+  .site-footer__details { grid-template-columns: repeat(2, minmax(0, 1fr)); overflow-wrap: anywhere; }
+  .site-footer__bottom { flex-wrap: wrap; gap: 6px 12px; }
+  .not-found__actions { flex-wrap: wrap; }
+
+  .meomeo-home :is(.about-hero, .about-story, .about-story__heading, .about-tab-story,
+    .about-grooming, .about-care, .about-visit, .about-values, .about-page .about-location) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .about-page .about-hero__aside { display: block; }
+  .about-page .about-visit { top: auto; margin-bottom: 0; }
+  .about-tabs__list, .customer-account-nav { overscroll-behavior-inline: contain; }
+  .about-tabs__list button { min-height: 44px; }
+
+  .meomeo-home :is(.service-catalog, .customer-account, .booking-page) {
+    padding-inline: var(--phone-edge);
+  }
+
+  .meomeo-home :is(.catalog-heading, .catalog-footnote, .service-detail-layout, .service-detail-after,
+    .profile-layout, .pet-editor-grid, .pet-form-grid, .logout-page) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .catalog-toolbar, .catalog-filters, .catalog-item-bottom, .catalog-breadcrumb { flex-wrap: wrap; }
+  .catalog-filters { gap: 4px 18px; }
+  .catalog-item { display: block; min-height: 0; padding-block: 24px; }
+  .catalog-item .catalog-photo { height: auto; aspect-ratio: 4 / 3; border-radius: 3px; }
+  .catalog-item-heading { margin-top: 16px; padding-top: 16px; }
+  .service-detail-photo { border-radius: 3px; }
+  .service-price-options { min-width: 0; }
+  .meomeo-home :is(.catalog-filters button, .catalog-button, .catalog-link, .account-text-link,
+    .account-primary, .account-secondary, .access-google, .pet-record-actions button,
+    .customer-account-nav a, .booking-text-button, .booking-time-option,
+    .booking-week-controls button, .booking-service-tabs button, .booking-modal__close,
+    .my-bookings-page__detail-link, .booking-detail-page__back, .booking-detail-page__button) {
+    min-height: 44px;
+  }
+
+  .access-page { display: block; padding: 0 var(--phone-edge); background: var(--phone-paper); }
+  .access-page .access-story { display: none; }
+  .access-page .access-form { width: 100%; max-width: 450px; padding: 36px 0 50px; }
+  .account-input { min-height: 48px; border-color: var(--phone-line); }
+  .account-heading { flex-wrap: wrap; gap: 14px; }
+  .customer-account-nav { gap: 18px; padding-bottom: 4px; margin-bottom: 24px; }
+  .customer-account-nav a { display: inline-flex; align-items: center; }
+  .profile-overview { padding: 0 0 20px; border-right: 0; border-bottom: 1px solid var(--phone-line); }
+  .pet-record { grid-template-columns: minmax(72px, 24%) minmax(0, 1fr); gap: 14px; }
+  .pet-record-body { display: block; overflow-wrap: anywhere; }
+  .pet-record-actions, .account-actions { flex-wrap: wrap; gap: 10px 14px; }
+
+  .booking-page { padding-block: 28px 48px; }
+  .booking-page-heading { display: block; margin-bottom: 18px; }
+  .booking-stepper { margin-bottom: 22px; }
+  .booking-stepper__step > :is(button, span) {
+    min-height: 50px;
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .booking-stepper .booking-stepper__label { white-space: normal; font-size: 12px; }
+  .booking-stepper .booking-stepper__number { width: 26px; height: 26px; }
+  .booking-stage { scroll-margin-top: 16px; }
+  .booking-summary { border-color: var(--phone-line); border-radius: var(--phone-radius); background: #fffdf8; }
+  .pet-choice-list { grid-template-columns: minmax(0, 1fr); }
+  .booking-service-tabs, .booking-stage-actions, .booking-week-controls { flex-wrap: wrap; }
+  .booking-stage-actions__next { flex: 1 1 140px; }
+
+  .booking-page .booking-service-option {
+    grid-template-columns: clamp(58px, 19vw, 100px) minmax(0, 1fr) auto;
+    gap: 8px;
+    padding-inline: 0;
+  }
+
+  .booking-page .booking-service-option__photo { width: 100%; height: auto; aspect-ratio: 1; }
+  .booking-service-option__body { min-width: 0; overflow-wrap: anywhere; }
+
+  .booking-page .booking-service-option__description {
+    display: block;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .meomeo-home :is(.booking-page, .booking-reschedule-page) .booking-date-grid {
+    grid-template-columns: repeat(7, minmax(44px, 1fr));
+    gap: 4px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: inline proximity;
+    padding: 3px 3px 8px;
+  }
+
+  .booking-date-option { scroll-snap-align: start; padding-inline: 0; }
+  .booking-time-option { min-width: 58px; }
+  .booking-customer-info, .booking-review-appointment { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .booking-page .booking-payment-option { flex-wrap: wrap; }
+  .booking-page .booking-payment-option__provider { display: inline; }
+
+  .booking-modal-backdrop {
+    align-items: end;
+    padding: max(12px, env(safe-area-inset-top)) 0 0;
+  }
+
+  .booking-modal-backdrop .booking-modal {
+    width: 100%;
+    max-height: min(90dvh, 720px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 20px var(--phone-edge) max(18px, env(safe-area-inset-bottom));
+    border-radius: 16px 16px 0 0;
+  }
+
+  .booking-modal .booking-modal__actions {
+    position: static;
+    margin: 0;
+    padding: 12px 0 0;
+    flex-wrap: wrap;
+  }
+
+  .booking-form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .booking-field { min-width: 0; }
+  .my-bookings-page__filters, .my-bookings-page__search-row { flex-wrap: wrap; }
+  .my-bookings-page .my-bookings-page__filters,
+  .booking-detail-page .booking-detail-page__information-grid,
+  .booking-detail-page .booking-detail-page__people,
+  .booking-detail-page .booking-detail-page__schedule {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .booking-detail-page__schedule .booking-detail-page__schedule-times {
+    grid-template-columns: max-content minmax(18px, 1fr) max-content;
+    gap: 10px;
+  }
+
+  .booking-detail-page :is(.booking-detail-page__header, .booking-detail-page__cancel-actions,
+    .booking-detail-page__review-actions) { flex-wrap: wrap; }
+
+  .my-bookings-page__booking {
+    border-radius: var(--phone-radius);
+    background: #fffdf8;
+  }
+
+  .vnpay-result { width: min(100%, 540px); overflow-wrap: anywhere; }
+  .booking-reschedule-page .reschedule-toast {
+    inset: calc(72px + env(safe-area-inset-top)) var(--phone-edge) auto;
+    width: auto;
+    grid-template-columns: 24px minmax(0, 1fr) 44px;
+    gap: 8px;
+  }
+
+  .booking-reschedule-page .reschedule-toast > button { width: 44px; height: 44px; }
+
+  /* Ant Design menus and dialogs are portaled under the admin body. */
+  .petspa-admin #root > .ant-layout { min-height: 100dvh; background: var(--phone-paper); }
+  .petspa-admin .ant-layout { min-width: 0; }
+  .petspa-admin .ant-layout:not(.ant-layout-has-sider) { background: var(--phone-paper); }
+  .petspa-admin .ant-layout-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: auto;
+    min-height: calc(62px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) 12px 0;
+    line-height: normal;
+    border-bottom: 1px solid var(--phone-line);
+  }
+
+  .petspa-admin .ant-layout-header > .ant-space,
+  .petspa-admin .ant-layout-header .ant-space-item { min-width: 0; }
+  .petspa-admin .ant-layout-content { min-width: 0; margin: 16px 12px 0 !important; }
+  .petspa-admin .ant-layout-footer { padding: 20px 12px max(20px, env(safe-area-inset-bottom)); }
+
+  .petspa-admin :is(.ant-layout-content, .ant-modal) .ant-flex { flex-wrap: wrap; }
+  .petspa-admin .ant-layout-content > .ant-flex :is(.ant-space, .ant-space-item) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .petspa-admin .ant-layout-content > .ant-flex .ant-space { flex-wrap: wrap; }
+  .petspa-admin .ant-layout-content > .ant-flex .ant-picker-range { width: 100%; }
+  .petspa-admin .ant-layout-content .ant-result { width: 100%; max-width: 100%; padding-inline: 12px; }
+  .petspa-admin :is(.ant-layout-content, .ant-modal) .ant-row > .ant-col {
+    flex: 0 0 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .petspa-admin .ant-card { min-width: 0; border-radius: var(--phone-radius); border-color: var(--phone-line); }
+  .petspa-admin .ant-card .ant-card-body { padding: 14px; }
+  .petspa-admin .ant-card-head-wrapper { flex-wrap: wrap; gap: 8px; }
+  .petspa-admin .ant-card-head-title { white-space: normal; }
+  .petspa-admin .ant-card-extra { max-width: 100%; }
+  .petspa-admin .ant-picker { max-width: 100%; }
+  .petspa-admin .ant-picker-calendar .ant-picker-cell { padding-inline: 0; }
+  .petspa-admin .ant-picker-calendar .ant-picker-calendar-date { margin-inline: 1px; padding-inline: 2px; }
+  .petspa-admin .ant-picker-calendar .ant-picker-cell-inner { min-width: 0; }
+  .petspa-admin .ant-picker-calendar .ant-picker-calendar-date-content { height: 45px; }
+  .petspa-admin .ant-picker-calendar .ant-tag {
+    max-width: 100%;
+    margin-inline-end: 0;
+    padding-inline: 2px;
+    font-size: 10px;
+    line-height: 1.25;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .petspa-admin .ant-picker-dropdown .ant-picker-panels {
+    flex-direction: column;
+    max-height: calc(100dvh - 120px);
+    overflow-y: auto;
+  }
+
+  .petspa-admin .ant-table-wrapper { min-width: 0; max-width: 100%; }
+  .petspa-admin .ant-table-container { max-width: 100%; }
+  .petspa-admin .ant-table-container > .ant-table-content {
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+
+  .petspa-admin .ant-table-container > :is(.ant-table-content, .ant-table-body) > table { min-width: max-content; }
+  .petspa-admin .ant-table-title :is(.ant-input-search, .ant-select) { max-width: 100%; }
+  .petspa-admin .ant-table-title > .ant-space { display: flex; flex-wrap: wrap; }
+  .petspa-admin .ant-pagination { flex-wrap: wrap; row-gap: 8px; }
+
+  .petspa-admin :is(.ant-btn, .admin-account-trigger, .ant-input-affix-wrapper, .ant-input-number,
+    .ant-select-selector, .ant-picker, .ant-dropdown-menu-item) { min-height: 44px; }
+  .petspa-admin :is(input, textarea, .ant-select) { font-size: 16px; }
+  .petspa-admin .ant-btn-icon-only { min-width: 44px; }
+  .petspa-admin .ant-drawer-content-wrapper { max-width: calc(100vw - 16px); }
+  .petspa-admin .ant-drawer-body { padding-bottom: max(12px, env(safe-area-inset-bottom)) !important; }
+  .petspa-admin .ant-menu-item { min-height: 44px; }
+
+  .petspa-admin .ant-modal-wrap { padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  .petspa-admin .ant-modal {
+    top: 12px;
+    max-width: calc(100vw - 24px);
+    margin-inline: auto;
+  }
+
+  .petspa-admin .ant-modal-centered .ant-modal { top: 0; }
+  .petspa-admin .ant-modal-container {
+    padding: 16px;
+    max-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .petspa-admin .ant-modal-close { width: 44px; height: 44px; inset-block-start: 4px; }
+  .petspa-admin .ant-modal-title { padding-inline-end: 42px; }
+  .petspa-admin .ant-modal-footer { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+  .petspa-admin .ant-modal-footer .ant-btn { margin-inline-start: 0; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__copy, .hero__art { animation: phone-hero-enter 380ms ease-out both; }
+    .hero__art { animation-delay: 70ms; }
+
+    .meomeo-home :is(.button, .catalog-button, .account-primary, .booking-action-button):active {
+      transform: translateY(1px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root { scroll-behavior: auto; }
+  }
+
+  @keyframes phone-hero-enter {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
