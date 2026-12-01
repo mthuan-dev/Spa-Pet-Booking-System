@@ -9,13 +9,14 @@ import org.springframework.stereotype.Service;
 public class EmailSenderService {
     @Autowired
     private JavaMailSender mailSender;
-    public void sendEmail(String toEmail,String subject,String body){
-        SimpleMailMessage message=new SimpleMailMessage();
-        message.setFrom("hangiahao2004@gmail.com");
-        message.setTo(toEmail);
-        message.setText(body);
-        message.setSubject(subject);
-        mailSender.send(message);
+    public void sendEmail(String to, String otp) {
+        SimpleMailMessage message = new SimpleMailMessage();
 
+        message.setFrom("hangiahao2004@gmail.com");
+        message.setTo(to);
+        message.setSubject("Quên mật khẩu - Pet Spa");
+        message.setText("Mã OTP của bạn là: " + otp);
+
+        mailSender.send(message);
     }
 }

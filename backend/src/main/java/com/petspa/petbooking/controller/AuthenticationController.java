@@ -1,14 +1,13 @@
 package com.petspa.petbooking.controller;
 
 import com.nimbusds.jose.JOSEException;
-import com.petspa.petbooking.dto.request.AuthenticationRequest;
-import com.petspa.petbooking.dto.request.IntrospectRequest;
-import com.petspa.petbooking.dto.request.RegisterRequest;
+import com.petspa.petbooking.dto.request.*;
 import com.petspa.petbooking.dto.response.AuthenticationResponse;
 import com.petspa.petbooking.dto.response.IntrospectResponse;
 import com.petspa.petbooking.dto.response.NguoiDungResponse;
 import com.petspa.petbooking.entity.NguoiDung;
 import com.petspa.petbooking.service.AuthenticationService;
+import com.petspa.petbooking.service.PasswordResetService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import lombok.AccessLevel;
@@ -29,6 +28,7 @@ import java.text.ParseException;
 @FieldDefaults(level = AccessLevel.PRIVATE,makeFinal = true)
 public class AuthenticationController {
     AuthenticationService authenticationService;
+     PasswordResetService passwordResetService;
     @PostMapping("/login")
     AuthenticationResponse authenticate(@RequestBody AuthenticationRequest request)
     {
@@ -70,6 +70,23 @@ public class AuthenticationController {
 
             return result;
         }
+    }
+    @PostMapping("/forgot-password")
+    public String forgotPassword(@RequestBody ForgotPasswordRequest request) {
+        passwordResetService.forgotPassword(request.getEmail());
+
+        return "Nếu tài khoản hợp lệ, OTP sẽ được gửi";
+    }
+
+    @PostMapping("/reset-password")
+    public String resetPassword(@RequestBody ResetPasswordRequest request) {
+        passwordResetService.resetPassword(
+                request.getEmail(),
+                request.getOtp(),
+                request.getNewPassword()
+        );
+
+        return "Đổi mật khẩu thành công";
     }
 
 

@@ -35,7 +35,8 @@ public class SecurityConfig {
     @Autowired
     private Oauth2SuccessHandler oAuth2SuccessHandler;
     private String[] PUBLIC_ENDPOINT = {
-        "/api/auth/login","/api/auth/introspect","/api/auth/register"," /oauth2/**","/login/oauth2/**"
+        "/api/auth/login","/api/auth/introspect","/api/auth/register"," /oauth2/**","/login/oauth2/**","/api/auth/forgot-password",
+            "/api/auth/reset-password"
     };
     @Value("${jwt.signerKey}")
     private String signerKey;

@@ -215,11 +215,6 @@ export default function ProfilePage() {
                   />
                 </div>
 
-                <div className="profile-status">
-                  <CheckCircle2 size={18} />
-                  <span>Tài khoản đang hoạt động</span>
-                </div>
-
                 {error && (
                     <p className="account-error" role="alert">
                       {error}
