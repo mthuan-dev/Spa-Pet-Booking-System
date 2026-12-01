@@ -141,7 +141,7 @@ export default function VnpayReturnPage() {
               <div className="booking-success__pet"><PetAvatar pet={booking.pet} /><span><strong>{booking.pet.name}</strong><small>{booking.pet.breed || booking.pet.species} · {booking.pet.weight} kg</small></span></div>
               <div><small>Ngày & giờ</small><strong>{booking.appointment.date && new Intl.DateTimeFormat('vi-VN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${booking.appointment.date}T12:00:00`))} · {booking.appointment.startTime}–{booking.appointment.endTime}</strong></div>
               <div><small>Chuyên viên</small><strong>{booking.employee.name}</strong></div>
-              <div><small>Dịch vụ · {formatDuration(getTotalDuration(booking.services))}</small><strong>{formatVnd(booking.totalPrice)}</strong><small>{booking.paymentStatus === 'PAID' ? 'Đã thanh toán qua VNPay' : 'Chưa thanh toán'}</small></div>
+              <div><small>Dịch vụ · {formatDuration(getTotalDuration(booking.services.filter((service) => !service.cancelled)))}</small><strong>{formatVnd(booking.totalPrice)}</strong><small>{booking.paymentStatus === 'PAID' ? 'Đã thanh toán qua VNPay' : 'Chưa thanh toán'}</small></div>
             </div>
           </>}
           <div className="booking-success__actions">

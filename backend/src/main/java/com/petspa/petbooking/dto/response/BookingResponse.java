@@ -50,7 +50,8 @@ public record BookingResponse(
             Integer serviceId,
             String name,
             BigDecimal price,
-            Integer durationMinutes) {}
+            Integer durationMinutes,
+            boolean cancelled) {}
 
     public record Payment(
             Integer id,

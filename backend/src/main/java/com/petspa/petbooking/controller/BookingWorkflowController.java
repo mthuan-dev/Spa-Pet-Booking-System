@@ -77,6 +77,9 @@ public class BookingWorkflowController {
             @RequestParam(required = false) Integer excludeBookingId) {
         if (excludeBookingId != null) {
             booking(jwt, excludeBookingId);
+            if (!workflow.isValidRescheduleDate(date)) {
+                return List.of();
+            }
         }
         return workflow.slots(current.require(jwt).getMaNguoiDung(), date, totalDuration, excludeBookingId);
     }
@@ -90,6 +93,9 @@ public class BookingWorkflowController {
             @RequestParam(required = false) Integer excludeBookingId) {
         if (excludeBookingId != null) {
             booking(jwt, excludeBookingId);
+            if (!workflow.isValidRescheduleDate(date)) {
+                return List.of();
+            }
         }
         return workflow.availableStaff(
                 current.require(jwt).getMaNguoiDung(),

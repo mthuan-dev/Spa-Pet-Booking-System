@@ -27,6 +27,7 @@ function mapService(service = {}) {
     name: firstDefined(service.name, service.serviceName, service.tendichvu, ''),
     price: numericValue(firstDefined(service.price, service.gia)),
     durationMinutes: numericValue(firstDefined(service.durationMinutes, service.duration, service.thoiluongphut)),
+    cancelled: booleanValue(firstDefined(service.cancelled, service.dahuy, false)),
   }
 }
 

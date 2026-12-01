@@ -1,0 +1,42 @@
+.admin-order-detail__header {
+  margin-bottom: 20px;
+}
+
+.admin-order-detail__card,
+.admin-order-editor {
+  border-color: #e8e4dc;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgb(34 31 25 / 5%);
+}
+
+.admin-order-editor__field {
+  width: 100%;
+  min-width: 150px;
+}
+
+.admin-order-editor__services-control {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid #ece8df;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.admin-order-detail__cancelled-service td {
+  color: #77736b;
+  background: #faf8f4;
+}
+
+.admin-order-detail__review-date {
+  color: #8994a3;
+  font-size: 13px;
+}
+
+.admin-order-detail__review-comment {
+  margin: 16px 0 0;
+  white-space: pre-wrap;
+}
+
+.admin-order-editor .ant-form-item {
+  margin-bottom: 16px;
+}

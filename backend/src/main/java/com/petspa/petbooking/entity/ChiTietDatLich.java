@@ -33,6 +33,9 @@ public class ChiTietDatLich {
     @Column(name = "thoiluongphut", nullable = false)
     private Integer thoiLuongPhut;
 
+    @Column(name = "dahuy", nullable = false, columnDefinition = "boolean default false")
+    private boolean cancelled;
+
     public ChiTietDatLich() {}
 
     public Integer getId() {
@@ -81,5 +84,13 @@ public class ChiTietDatLich {
 
     public void setThoiLuongPhut(Integer thoiLuongPhut) {
         this.thoiLuongPhut = thoiLuongPhut;
+    }
+
+    public boolean isCancelled() {
+        return cancelled;
+    }
+
+    public void setCancelled(boolean cancelled) {
+        this.cancelled = cancelled;
     }
 }

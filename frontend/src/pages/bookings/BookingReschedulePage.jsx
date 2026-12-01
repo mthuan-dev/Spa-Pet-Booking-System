@@ -64,7 +64,7 @@ export default function BookingReschedulePage() {
     return () => { active = false }
   }, [bookingId, retry])
 
-  const duration = getTotalDuration(booking?.services ?? [])
+  const duration = getTotalDuration((booking?.services ?? []).filter((service) => !service.cancelled))
   const endTime = time ? addMinutesToTime(time, duration) : null
   const employee = employees.find((person) => person.id === employeeId)
   const selectDate = useCallback((value) => {
@@ -154,7 +154,7 @@ export default function BookingReschedulePage() {
             <div className="reschedule-arrow" aria-hidden="true"><img src={arrowDown} alt="" /></div>
             <section className="reschedule-after" aria-live="polite"><h3>Lịch mới</h3><p>{formatAppointmentDate(date, { day: 'numeric', month: 'long', year: 'numeric' })}</p><strong>{time ? `${time}–${endTime}` : 'Chưa chọn giờ'}</strong><p>{employee?.name || 'Chọn chuyên viên phù hợp'}</p></section>
             <p className="reschedule-policy">Thú cưng, dịch vụ và tổng tiền được giữ nguyên.{booking.paymentStatus === 'PAID' && ' Khoản thanh toán của bạn được giữ lại cho lịch này.'}</p>
-            <details className="reschedule-services"><summary>Dịch vụ đã đặt</summary><ul>{booking.services.map((service) => <li key={service.serviceId}>{service.name}</li>)}</ul></details>
+            <details className="reschedule-services"><summary>Dịch vụ đã đặt</summary><ul>{booking.services.map((service) => <li key={service.serviceId}>{service.name}{service.cancelled ? ' · Đã hủy' : ''}</li>)}</ul></details>
             {error && <p className="booking-inline-error" role="alert">{error}</p>}
             <button className="booking-action-button" type="button" onClick={submit} disabled={busy || !employee || !time || !changed}>{busy ? 'Đang cập nhật…' : 'Xác nhận đổi lịch'}</button>
             {!time && <p className="reschedule-helper">Chọn giờ và chuyên viên để xác nhận.</p>}

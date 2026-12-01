@@ -3,6 +3,7 @@ import { mapBookingResponse } from '../../../bookings/mappers/bookingMapper.js';
 import { searchWithoutDiacritics } from '../../../../utils/searchWithoutDiacritics.js';
 
 export const SCHEDULE_BOOKING_STATUS = {
+  PENDING: { label: 'PENDING', color: 'blue' },
   CONFIRMED: { label: 'CONFIRMED', color: 'purple' },
   COMPLETED: { label: 'COMPLETED', color: 'green' },
   CANCELLED: { label: 'CANCELLED', color: 'red' },
@@ -16,7 +17,8 @@ export async function updateBookingScheduleStatus({ id, status }) {
 
 export function countBookingsByDate(bookings) {
   return bookings.reduce((counts, booking) => {
-    if (!Object.hasOwn(SCHEDULE_BOOKING_STATUS, booking.bookingStatus)) return counts;
+    if (!Object.hasOwn(SCHEDULE_BOOKING_STATUS, booking.bookingStatus)
+        || booking.bookingStatus === 'CANCELLED') return counts;
     const date = booking.appointment.date;
     counts.set(date, (counts.get(date) ?? 0) + 1);
     return counts;

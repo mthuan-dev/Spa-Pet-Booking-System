@@ -23,22 +23,4 @@ import java.time.LocalDateTime;
 public class ApplicationInitConfig {
     @Autowired
     PasswordEncoder passwordEncoder;
-
-    @Bean
-    ApplicationRunner applicationRunner(NguoiDungRepository nguoiDungRepository){
-        return args -> {
-            if (nguoiDungRepository.findByEmail("admin@gmail.com").isEmpty()){
-                NguoiDung user = NguoiDung.builder()
-                        .email("admin@gmail.com")
-                        .matKhau(passwordEncoder.encode("admin123"))
-                        .nhaCungCap(NhaCungCap.LOCAL)
-                        .ngayTao(LocalDateTime.now())
-                        .hoTen("Admin")
-                        .vaiTro(VaiTro.ADMIN)
-                        .build();
-                nguoiDungRepository.save(user);
-                log.warn("admin user has been created with default password:admin123");
-            }
-        };
-    }
 }

@@ -89,6 +89,13 @@ export const createAdminRoute = () => ({
       },
     },
     {
+      path: 'bookings/:bookingId',
+      lazy: async () => {
+        const AdminBookingDetailPage = await import('../../pages/admin/orders/AdminBookingDetailPage.jsx');
+        return { Component: AdminBookingDetailPage.default };
+      },
+    },
+    {
       path: 'reports',
       lazy: async () => {
         const ReportsPage = await import('../../pages/admin/reports/ReportsPage.jsx');

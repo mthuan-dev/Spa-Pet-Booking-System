@@ -1,22 +1,34 @@
-import { Alert, App, Button, Col, Drawer, Dropdown, Empty, Flex, Form, Input, Row, Select, Table, Tag, Typography } from 'antd';
-import { DownOutlined } from '@ant-design/icons';
+import { Alert, App, Button, Col, Drawer, Dropdown, Empty, Flex, Form, Input, Row, Select, Table, Tag, Tooltip, Typography } from 'antd';
+import { DownOutlined, EyeOutlined } from '@ant-design/icons';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from 'react-router-dom';
 import { useMemo, useState } from 'react';
+import { ROUTES } from '~/app/routes/routePaths.js';
 import { filterBookingSchedules, SCHEDULE_BOOKING_STATUS, updateBookingScheduleStatus } from '../utils/bookingSchedules.js';
 
 const EMPTY_FILTERS = { keyword: '', status: undefined, serviceId: undefined };
 const STATUS_OPTIONS = Object.entries(SCHEDULE_BOOKING_STATUS).map(([value, status]) => ({ value, label: status.label }));
-const STATUS_ACTIONS = [
-  { key: 'COMPLETED', label: 'COMPLETED' },
-  { key: 'CANCELLED', label: 'CANCELLED', danger: true },
-];
+const STATUS_ACTIONS = {
+  PENDING: [
+    { key: 'CONFIRMED', label: 'CONFIRMED' },
+    { key: 'CANCELLED', label: 'CANCELLED', danger: true },
+  ],
+  CONFIRMED: [
+    { key: 'COMPLETED', label: 'COMPLETED' },
+    { key: 'CANCELLED', label: 'CANCELLED', danger: true },
+  ],
+};
 
 const bookingColumns = [
   {
     title: 'Giờ hẹn',
     key: 'appointment',
-    width: 115,
-    render: (_, booking) => [booking.appointment.startTime.slice(0, 5), booking.appointment.endTime.slice(0, 5)].join(' – '),
+    width: 150,
+    render: (_, booking) => (
+      <span style={{ whiteSpace: 'nowrap' }}>
+        {[booking.appointment.startTime.slice(0, 5), booking.appointment.endTime.slice(0, 5)].join(' – ')}
+      </span>
+    ),
   },
   {
     title: 'Khách & thú cưng',
@@ -40,6 +52,7 @@ const bookingColumns = [
 ];
 
 const BookingScheduleModal = ({ date, open, onCancel, bookings = [], isLoading, isError, onRetry }) => {
+  const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { message } = App.useApp();
   const [filters, setFilters] = useState(EMPTY_FILTERS);
@@ -59,17 +72,19 @@ const BookingScheduleModal = ({ date, open, onCancel, bookings = [], isLoading, 
       title: 'Trạng thái đặt lịch',
       dataIndex: 'bookingStatus',
       key: 'status',
-      width: 140,
+      width: 190,
       render: (value, booking) => {
-        if (value !== 'CONFIRMED') {
+        const statusActions = STATUS_ACTIONS[value];
+        if (!statusActions) {
           return <Tag color={SCHEDULE_BOOKING_STATUS[value]?.color} style={{ fontSize: 12 }}>{value}</Tag>;
         }
         return (
           <Dropdown
             trigger={['click']}
             disabled={updateStatus.isPending}
+            transitionName="ant-slide-up"
             menu={{
-              items: STATUS_ACTIONS,
+              items: statusActions,
               onClick: ({ key }) => updateStatus.mutate({ id: booking.id, status: key }),
             }}
           >
@@ -87,6 +102,23 @@ const BookingScheduleModal = ({ date, open, onCancel, bookings = [], isLoading, 
           </Dropdown>
         );
       },
+    },
+    {
+      title: 'Chi tiết',
+      key: 'detail',
+      width: 76,
+      align: 'center',
+      render: (_, booking) => (
+        <Tooltip title="Xem chi tiết đơn">
+          <Button
+            type="text"
+            size="small"
+            icon={<EyeOutlined />}
+            aria-label={'Xem chi tiết đơn ' + booking.code}
+            onClick={() => navigate(ROUTES.ADMIN_BOOKING_DETAIL(booking.id))}
+          />
+        </Tooltip>
+      ),
     },
   ];
   const dateKey = date?.format('YYYY-MM-DD');
@@ -106,7 +138,7 @@ const BookingScheduleModal = ({ date, open, onCancel, bookings = [], isLoading, 
       title={'Lịch hẹn ngày ' + date?.format('DD/MM/YYYY')}
       open={open}
       onClose={onCancel}
-      size="large"
+      width="min(960px, 100vw)"
     >
       {isError ? (
         <Alert
@@ -163,7 +195,7 @@ const BookingScheduleModal = ({ date, open, onCancel, bookings = [], isLoading, 
             columns={columns}
             dataSource={filteredBookings}
             loading={isLoading}
-            scroll={{ x: 635 }}
+            scroll={{ x: 796 }}
             pagination={{ pageSize: 8, hideOnSinglePage: true, showSizeChanger: false }}
             locale={{ emptyText: (
               <Empty

@@ -106,7 +106,8 @@ public class DatLichService {
                 detail.getDichVu().getMaDichVu(),
                 detail.getTenDichVu(),
                 detail.getGia(),
-                detail.getThoiLuongPhut());
+                detail.getThoiLuongPhut(),
+                detail.isCancelled());
     }
 
     private BookingResponse.Payment toPayment(ThanhToan payment) {

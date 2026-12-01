@@ -345,6 +345,11 @@
   line-height: 1.4;
 }
 
+.booking-detail-page__service-cancelled {
+  color: #a33b2f;
+  font-weight: 600;
+}
+
 .booking-detail-page__service-list li > strong {
   flex: none;
   color: var(--booking-detail-ink);

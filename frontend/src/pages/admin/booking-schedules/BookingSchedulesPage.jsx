@@ -40,7 +40,9 @@ const BookingSchedulesPage = () => {
             const count = bookingCounts.get(date.format('YYYY-MM-DD')) ?? 0;
             return (
               <Flex align="flex-end" vertical>
-                <Tag color={count >= 10 ? 'gold' : 'cyan'} variant="solid">{isError ? '—' : count} lịch hẹn</Tag>
+                  <Tag color={count === 0 ? 'gray' : count >= 10 ? 'gold' : 'cyan'} variant="solid">
+                      {isError ? '—' : count} lịch hẹn
+                  </Tag>
               </Flex>
             );
           }

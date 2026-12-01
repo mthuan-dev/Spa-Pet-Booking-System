@@ -1,4 +1,4 @@
-import { DatePicker, Flex, Input, Select, Space } from 'antd';
+import { DatePicker, Flex, Input, Select, Slider, Space } from 'antd';
 import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
 import PageHeader from '~/components/ui/page-header.jsx';
@@ -20,6 +20,7 @@ const OrdersPage = () => {
   });
   const [paymentMethod, setPaymentMethod] = useState(PAYMENT_METHOD_FILTER_OPTIONS[0].value);
   const [status, setStatus] = useState(STATUS_FILTER_OPTIONS[0].value);
+  const [ratingRange, setRatingRange] = useState([0, 5]);
 
   useEffect(() => {
     switch (filter) {
@@ -81,6 +82,20 @@ const OrdersPage = () => {
               value={filter}
               onChange={(value) => setFilter(value)}
             />
+            <Flex align="center" gap={8}>
+              <span>Đánh giá</span>
+              <Slider
+                range
+                min={0}
+                max={5}
+                step={1}
+                value={ratingRange}
+                onChange={setRatingRange}
+                style={{ width: 120, margin: '0 8px' }}
+                aria-label="Lọc theo khoảng đánh giá"
+              />
+              <span>{ratingRange[0]}–{ratingRange[1]} sao</span>
+            </Flex>
             <RangePicker
               format="DD/MM/YYYY"
               allowClear={false}
@@ -97,7 +112,7 @@ const OrdersPage = () => {
           </Space>
         </Space>
       </Flex>
-      <OrdersTable filters={{ dateRange, keyword, paymentMethod, status }} />
+      <OrdersTable filters={{ dateRange, keyword, paymentMethod, status, ratingRange }} />
     </>
   );
 };

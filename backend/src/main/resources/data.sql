@@ -1,5 +1,5 @@
 -- Data for table `nguoidung`
--- Password: 123456
+-- Password: 12345678
 
 INSERT INTO nguoidung
     (manguoidung, email, hoten, matkhau, sodienthoai, nhacungcap, vaitro, trangthai, ngaytao, ngaycapnhat)

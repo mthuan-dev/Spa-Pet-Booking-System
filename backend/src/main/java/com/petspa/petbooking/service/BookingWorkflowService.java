@@ -111,6 +111,29 @@ public class BookingWorkflowService {
                 && !start.plusMinutes(duration).isAfter(LocalTime.of(18, 0));
     }
 
+    public boolean isValidRescheduleDate(LocalDate date) {
+        LocalDate today = LocalDate.now(ZoneId.of("Asia/Ho_Chi_Minh"));
+        return date != null && !date.isBefore(today.plusDays(1)) && !date.isAfter(today.plusDays(14));
+    }
+
+    public void validateReschedule(DatLich booking, LocalDate date, LocalTime start, int duration) {
+        if (booking.getTrangThaiDatLich() != TrangThaiDatLich.PENDING) {
+            throw invalid("Chỉ lịch chờ xác nhận mới được đổi.");
+        }
+        LocalDateTime now = LocalDateTime.now(ZoneId.of("Asia/Ho_Chi_Minh"));
+        if (!LocalDateTime.of(booking.getNgayHen(), booking.getGioBatDau()).isAfter(now)) {
+            throw invalid("Lịch đã đến giờ hẹn.");
+        }
+        if (booking.getTrangThaiThanhToan() == TrangThaiThanhToan.UNPAID
+                && booking.getHanThanhToan() != null
+                && !booking.getHanThanhToan().isAfter(now)) {
+            throw invalid("Lịch hẹn đã hết hạn thanh toán. Vui lòng đặt lịch mới.");
+        }
+        if (!isValidRescheduleDate(date) || !validWindow(date, start, duration)) {
+            throw invalid("Ngày hoặc giờ hẹn không hợp lệ.");
+        }
+    }
+
     public List<Map<String, Object>> staff(
             LocalDate date, LocalTime start, int duration, Integer exclude) {
         if (!validWindow(date, start, duration)) {
@@ -212,26 +235,12 @@ public class BookingWorkflowService {
     public BookingResponse reschedule(
             NguoiDung customer, Integer id, LocalDate date, LocalTime start, Integer employeeId) {
         var booking = owned(id, customer);
-        if (booking.getTrangThaiDatLich() != TrangThaiDatLich.PENDING) {
-            throw invalid("Chỉ lịch chờ xác nhận mới được đổi.");
-        }
-        if (!LocalDateTime.of(booking.getNgayHen(), booking.getGioBatDau())
-                .isAfter(LocalDateTime.now(ZoneId.of("Asia/Ho_Chi_Minh")))) {
-            throw invalid("Lịch đã đến giờ hẹn.");
-        }
-        if (booking.getTrangThaiThanhToan() == TrangThaiThanhToan.UNPAID
-                && booking.getHanThanhToan() != null
-                && !booking.getHanThanhToan()
-                        .isAfter(LocalDateTime.now(ZoneId.of("Asia/Ho_Chi_Minh")))) {
-            throw invalid("Lịch hẹn đã hết hạn thanh toán. Vui lòng đặt lịch mới.");
-        }
         int duration =
                 details.findAllByDatLich_MaDatLich(id).stream()
+                        .filter(detail -> !detail.isCancelled())
                         .mapToInt(ChiTietDatLich::getThoiLuongPhut)
                         .sum();
-        if (!validWindow(date, start, duration)) {
-            throw invalid("Ngày hoặc giờ hẹn không hợp lệ.");
-        }
+        validateReschedule(booking, date, start, duration);
         var employee =
                 users.lockById(employeeId).orElseThrow(() -> invalid("Nhân viên không tồn tại."));
         if (availableStaff(customer.getMaNguoiDung(), date, start, duration, id).stream()
@@ -270,11 +279,12 @@ public class BookingWorkflowService {
         }
         booking.setTrangThaiDatLich(TrangThaiDatLich.CANCELLED);
         booking.setLyDoHuy(reason);
+        details.findAllByDatLich_MaDatLich(id).forEach(detail -> detail.setCancelled(true));
         for (var payment : bookingPayments) {
-            if (payment.getTrangThai() == TrangThaiGiaoDich.PENDING) {
-                payment.setTrangThai(TrangThaiGiaoDich.CANCELLED);
-            }
+            payment.setTrangThai(TrangThaiGiaoDich.CANCELLED);
+            payment.setThoiGianThanhToan(null);
         }
+        booking.setTrangThaiThanhToan(TrangThaiThanhToan.UNPAID);
         bookings.saveAndFlush(booking);
         return reader.getBookingsByUserId(customer.getMaNguoiDung()).stream()
                 .filter(b -> b.id().equals(id))

@@ -1,10 +1,12 @@
 package com.petspa.petbooking.payment.vnpay;
 
 import com.petspa.petbooking.entity.NguoiDung;
+import com.petspa.petbooking.entity.ChiTietDatLich;
 import com.petspa.petbooking.entity.ThanhToan;
 import com.petspa.petbooking.entity.enums.PhuongThucThanhToan;
 import com.petspa.petbooking.entity.enums.TrangThaiGiaoDich;
 import com.petspa.petbooking.repository.DatLichRepository;
+import com.petspa.petbooking.repository.ChiTietDatLichRepository;
 import com.petspa.petbooking.repository.ThanhToanRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -34,16 +36,19 @@ public class VnpayReconcileStore {
 
     private final DatLichRepository bookings;
     private final ThanhToanRepository payments;
+    private final ChiTietDatLichRepository details;
     private final DatLichService reader;
     private final ApplicationEventPublisher events;
 
     public VnpayReconcileStore(
             DatLichRepository bookings,
             ThanhToanRepository payments,
+            ChiTietDatLichRepository details,
             DatLichService reader,
             ApplicationEventPublisher events) {
         this.bookings = bookings;
         this.payments = payments;
+        this.details = details;
         this.reader = reader;
         this.events = events;
     }
@@ -143,12 +148,13 @@ public class VnpayReconcileStore {
         }
         booking.setTrangThaiDatLich(TrangThaiDatLich.CANCELLED);
         booking.setLyDoHuy(com.petspa.petbooking.entity.DatLich.LY_DO_HET_HAN_THANH_TOAN);
+        details.findAllByDatLich_MaDatLich(bookingId).forEach(detail -> detail.setCancelled(true));
         for (var payment : history) {
-            if (payment.getTrangThai() == TrangThaiGiaoDich.PENDING) {
-                payment.setTrangThai(TrangThaiGiaoDich.CANCELLED);
-                payment.setMessage("Hold expired; booking released");
-            }
+            payment.setTrangThai(TrangThaiGiaoDich.CANCELLED);
+            payment.setThoiGianThanhToan(null);
+            payment.setMessage("Hold expired; booking released");
         }
+        booking.setTrangThaiThanhToan(TrangThaiThanhToan.UNPAID);
         bookings.saveAndFlush(booking);
         return true;
     }

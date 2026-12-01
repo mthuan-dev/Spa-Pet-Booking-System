@@ -83,7 +83,7 @@ function BookingDetailHeader({ booking }) {
 
 function AppointmentSchedule({ booking }) {
   const date = formatAppointmentDate(booking.appointment.date)
-  const totalDuration = getTotalDuration(booking.services)
+  const totalDuration = getTotalDuration(booking.services.filter((service) => !service.cancelled))
 
   return (
     <section className="booking-detail-page__schedule" aria-labelledby="booking-detail-schedule-title">
@@ -151,7 +151,7 @@ function PetAndEmployee({ booking }) {
 
 function ServiceSnapshot({ booking }) {
   const services = booking.services ?? []
-  const totalDuration = getTotalDuration(services)
+  const totalDuration = getTotalDuration(services.filter((service) => !service.cancelled))
 
   return (
     <section className="booking-detail-page__services" aria-labelledby="booking-detail-services-title">
@@ -166,7 +166,10 @@ function ServiceSnapshot({ booking }) {
             <li key={service.bookingDetailId ?? service.id ?? index}>
               <div>
                 <h3>{service.name || 'Dịch vụ spa'}</h3>
-                <p>{formatDuration(service.durationMinutes) || 'Thời lượng chưa rõ'}</p>
+                <p>
+                  {formatDuration(service.durationMinutes) || 'Thời lượng chưa rõ'}
+                  {service.cancelled && <span className="booking-detail-page__service-cancelled"> · Đã hủy, không hoàn tiền</span>}
+                </p>
               </div>
               <strong>{formatVnd(service.price)}</strong>
             </li>
