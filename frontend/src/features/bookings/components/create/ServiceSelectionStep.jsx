@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { formatDuration } from '../../utils/bookingDuration.js'
 import { formatVnd } from '../../utils/bookingPrice.js'
+import { isServiceAvailableForPet } from '../../utils/serviceAvailability.js'
 import checkCircle from '../../../../assets/icons/booking/check-circle.svg'
 import plusCircle from '../../../../assets/icons/booking/plus-circle.svg'
 
@@ -17,10 +18,10 @@ export default function ServiceSelectionStep({
   priceFor,
   error,
 }) {
-  const [activeCategory, setActiveCategory] = useState('SINGLE')
-  const petType = pet?.type || (pet?.species === 'Mèo' ? 'CAT' : pet?.species === 'Chó' ? 'DOG' : 'OTHER')
-  const visibleServices = services.filter((service) => service.category === activeCategory && (!Array.isArray(service.prices)
-    || service.prices.some((price) => price.loaithucung === petType && pet?.weightKg > price.cannangtu && pet?.weightKg <= price.cannangden)))
+  const [activeCategory, setActiveCategory] = useState(() =>
+    services.find((service) => selectedServiceIds.includes(service.id))?.category || 'SINGLE')
+  const visibleServices = services.filter((service) => service.category === activeCategory
+    && isServiceAvailableForPet(service, pet))
 
   return (
     <section className="booking-step-content" aria-labelledby="service-step-title">

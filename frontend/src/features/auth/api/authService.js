@@ -91,5 +91,39 @@ export const authService = {
 
   async logout() {
     clearSession()
+  },
+  async forgotPassword(){
+    const response = await fetch(`${API_URL}/auth/forgot-password`,{
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ email })
+    }
+    )
+    if (!response.ok) {
+      throw new Error("Không thể gửi OTP");
+    }
+    return response.text();
+
+  },
+  async resetPassword(email, otp, newPassword) {
+    const response = await fetch(`${BASE_URL}/reset-password`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        email,
+        otp,
+        newPassword
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error("OTP hoặc mật khẩu không hợp lệ");
+    }
+
+    return response.text();
   }
 }

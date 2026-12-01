@@ -944,6 +944,48 @@
   .access-page--register .account-field { margin-bottom: 12px; }
   .logout-photo { height: min(558px, 72svh); }
 }
+.account-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 20px 0;
+  color: #888;
+  font-size: 13px;
+}
+
+.account-divider::before,
+.account-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #ddd;
+}
+
+.account-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.account-google:hover {
+  background: #f5f5f5;
+}
+
+.account-google:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
 
 .access-forgot-link { display: inline-block; margin: 12px 0 20px; color: #625016; font-weight: 600; text-decoration: none; transition: color 180ms ease; }
 .access-forgot-link:hover { color: #a5700a; text-decoration: underline; text-underline-offset: 4px; }

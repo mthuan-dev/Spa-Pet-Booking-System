@@ -7,6 +7,7 @@ export function mapServiceRow(row, prices = []) {
   return {
     id: row.madichvu, name: row.ten, category: row.loaidichvu, durationMinutes: row.thoiluongphut,
     imageUrl: imageUrl(row.hinhanh), description: row.mota || '',
+    components: row.components || [],
     prices: servicePrices,
     priceBands: (dogPrices.length ? dogPrices : servicePrices).map((price) => ({
       maxWeightKg: price.cannangden === 999.99 ? null : price.cannangden, priceVnd: price.gia,

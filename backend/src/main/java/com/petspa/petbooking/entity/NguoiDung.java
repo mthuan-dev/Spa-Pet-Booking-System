@@ -47,5 +47,8 @@ public class NguoiDung {
     @Column(name = "ngaycapnhat", nullable = false)
      LocalDateTime ngayCapNhat;
 
+    @OneToOne(mappedBy = "user")
+    private ForgotPassword forgotPassword;
+
 
 }

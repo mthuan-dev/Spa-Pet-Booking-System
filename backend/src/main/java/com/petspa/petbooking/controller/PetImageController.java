@@ -7,11 +7,17 @@ import java.nio.file.*;
 import java.util.*;
 import java.io.*;
 import javax.imageio.ImageIO;
+import org.springframework.beans.factory.annotation.Value;
+import com.petspa.petbooking.util.UploadPaths;
 
 @RestController
 @RequestMapping("/api/booking-data/pet-images")
 public class PetImageController {
-    private final Path directory=Path.of("uploads","pets").toAbsolutePath().normalize();
+    private final Path directory;
+
+    public PetImageController(@Value("${app.upload-dir:uploads}") String uploadDir) {
+        this.directory = UploadPaths.resolve(uploadDir).resolve("pets");
+    }
     @PostMapping
     public Map<String,String> upload(@RequestBody Map<String,String> request) throws IOException {
         String image=request.getOrDefault("image", "");

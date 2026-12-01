@@ -3,6 +3,8 @@ import { availabilityService } from '../../api/availabilityService.js'
 import { staffService } from '../../api/staffService.js'
 import { addMinutesToTime, formatDuration } from '../../utils/bookingDuration.js'
 import { todayIsoDate } from '../../utils/bookingDate.js'
+import { scheduleEmptyMessage } from '../../utils/scheduleEmptyMessage.js'
+import { Clock3 } from 'lucide-react'
 import checkCircle from '../../../../assets/icons/booking/check-circle.svg'
 import plusCircle from '../../../../assets/icons/booking/plus-circle.svg'
 import arrowLeft from '../../../../assets/icons/booking/arrow-left-short.svg'
@@ -109,6 +111,7 @@ export default function ScheduleSelectionStep({
   const morningSlots = slots.filter((time) => Number(time.slice(0, 2)) < 12)
   const afternoonSlots = slots.filter((time) => Number(time.slice(0, 2)) >= 12)
   const chosenEndTime = endTime || (startTime ? addMinutesToTime(startTime, totalDuration) : '')
+  const emptyMessage = scheduleEmptyMessage(date, totalDuration)
 
   return (
     <section className="booking-step-content" aria-labelledby="schedule-step-title">
@@ -163,9 +166,18 @@ export default function ScheduleSelectionStep({
         {slotState === 'loading' && <div className="booking-loading-line"><span />Đang kiểm tra lịch trống…</div>}
         {slotState === 'error' && <p className="booking-inline-error" role="alert">Chưa tải được khung giờ. Bạn đổi ngày hoặc thử lại sau nhé.</p>}
         {slotState === 'ready' && slots.length === 0 && (
-          <div className="booking-slot-empty">
-            <p>Hôm nay các bé ghé đông quá rồi.</p>
-            <span>Bạn thử chọn một ngày khác nhé.</span>
+          <div className="booking-slot-empty booking-slot-empty--notice" role="status">
+            <Clock3 size={28} aria-hidden="true" />
+            <p>{emptyMessage.title}</p>
+            <span>{emptyMessage.description}</span>
+            {emptyMessage.isToday && (
+              <button className="booking-text-button" type="button" onClick={() => {
+                const tomorrow = toIsoDate(dateAtOffset(1))
+                updateWeekOffset(0)
+                onSelectDate(tomorrow)
+                onDateChange?.(tomorrow)
+              }}>Chọn ngày mai <span aria-hidden="true">→</span></button>
+            )}
           </div>
         )}
         {slotState === 'ready' && slots.length > 0 && (

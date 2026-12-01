@@ -610,3 +610,24 @@
   .service-detail-total strong { font-size: 29px; }
   .service-detail-after { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 36px; padding-top: 29px; margin-top: 43px; }
 }
+.service-detail-components {
+  margin-bottom: 24px;
+}
+.service-detail-components ul {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 10px;
+}
+.service-detail-components li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.service-component-check {
+  color: #526642;
+  flex: none;
+}

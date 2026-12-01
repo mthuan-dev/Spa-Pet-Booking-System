@@ -12,6 +12,7 @@ import {
   ForgotPasswordPage, HomePage, LoginPage, MyBookingsPage, PetsPage,
   ProfilePage, RegisterPage, ServiceDetailPage, ServicesPage,
 } from '../../pages/index.js'
+import OAuth2CallBackPage from "~/pages/auth/OAuth2CallBackPage.jsx";
 
 const pageRoutes = [
   [ROUTES.HOME, HomePage], [ROUTES.ABOUT, AboutPage], [ROUTES.SERVICES, ServicesPage],
@@ -35,6 +36,7 @@ const customerPaths = new Set([
 const userRoutes = createRoutesFromElements(
   <>
     <Route path="/auth/login" element={<Navigate to={ROUTES.LOGIN} replace />} />
+    <Route path="/oauth2/callback" element={<OAuth2CallBackPage/>} />
     <Route path="/contact" element={<Navigate to={ROUTES.ABOUT} replace />} />
     <Route element={<PublicLayout />}>
       {pageRoutes.filter(([path]) => publicPaths.has(path)).map(([path, Page]) => (

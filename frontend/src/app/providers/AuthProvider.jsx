@@ -35,6 +35,7 @@ export function AuthProvider({ children }) {
         <Context.Provider
             value={{
                 user,
+                setUser,
                 loading,
                 login,
                 logout,

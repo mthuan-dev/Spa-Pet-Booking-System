@@ -709,6 +709,16 @@
 .booking-slot-empty > span { font-size: 14px; }
 .booking-slot-empty .text-link { margin-top: 5px; }
 .booking-slot-empty--staff { border-top: 1px solid #e7e2d8; }
+.booking-slot-empty--notice {
+  padding: 22px;
+  gap: 10px;
+  border: 1px solid #e3d8b8;
+  border-radius: 12px;
+  background: #faf7ee;
+}
+.booking-slot-empty--notice > svg { color: #8e6b19; }
+.booking-slot-empty--notice > span { line-height: 1.65; }
+.booking-slot-empty--notice .booking-text-button { min-height: 44px; text-align: left; }
 
 .booking-loading-line {
   display: inline-flex;
