@@ -3,10 +3,12 @@ package com.petspa.petbooking.security;
 import java.util.List;
 import com.petspa.petbooking.repository.NguoiDungRepository;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -30,9 +32,10 @@ import javax.crypto.spec.SecretKeySpec;
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
-
+    @Autowired
+    private Oauth2SuccessHandler oAuth2SuccessHandler;
     private String[] PUBLIC_ENDPOINT = {
-        "/api/auth/login","/api/auth/introspect","/api/auth/register"
+        "/api/auth/login","/api/auth/introspect","/api/auth/register"," /oauth2/**","/login/oauth2/**"
     };
     @Value("${jwt.signerKey}")
     private String signerKey;
@@ -59,11 +62,12 @@ public class SecurityConfig {
                                 "/api/admin/**", "/api/reports/**")
                         .hasAuthority("SCOPE_ADMIN")
                         .anyRequest().authenticated())
-                .oauth2ResourceServer(oauth2 -> 
+                .oauth2Login(oauth2 -> oauth2.successHandler(oAuth2SuccessHandler))
+                .oauth2ResourceServer(oauth2 ->
                     oauth2.jwt(jwt -> jwt.decoder(decoder))
                 )
                 // K dùng HTTPsession lưu đnhập. Mỗi request tự xác thực (JWT)
-                .sessionManagement(manager -> manager.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .sessionManagement(manager -> manager.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
                 .build();
     }
     @Bean
@@ -99,4 +103,5 @@ public class SecurityConfig {
         source.registerCorsConfiguration("/**", config);
         return source;
     }
+
 }

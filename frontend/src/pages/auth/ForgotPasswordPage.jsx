@@ -28,7 +28,6 @@ export default function ForgotPasswordPage() {
         <p>Nhập email và số điện thoại đã đăng ký để nhận mật khẩu mới qua email.</p>
         <form onSubmit={submit}><fieldset disabled={busy}>
           <AccountField name="email" label="Email đã đăng ký" type="email" autoComplete="email" value={form.email} onChange={update} required />
-          <AccountField name="phone" label="Số điện thoại đã đăng ký" type="tel" autoComplete="tel" pattern="0[0-9]{9}" title="Số điện thoại gồm 10 chữ số, bắt đầu bằng 0" value={form.phone} onChange={update} required />
           {message && <p className="account-error" role="alert">{message}</p>}
           <button className="account-primary" disabled={busy}>{busy ? 'Đang gửi yêu cầu…' : 'Gửi mật khẩu mới'}</button>
         </fieldset></form><p className="access-switch"><Link to="/login">Quay lại đăng nhập</Link></p>

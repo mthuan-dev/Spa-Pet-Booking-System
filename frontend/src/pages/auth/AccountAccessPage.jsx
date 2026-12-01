@@ -142,6 +142,23 @@ export default function AccountAccessPage({ register = false }) {
             </p>
 
             <h1>{register ? 'Tạo tài khoản' : 'Đăng nhập'}</h1>
+            <Link to="http://localhost:8080/oauth2/authorization/google">
+            <button
+                type="button"
+                className="account-google"
+                disabled={busy}>
+              <img
+                  src="https://www.google.com/favicon.ico"
+                  alt=""
+                  width="20"
+                  height="20"
+              />
+              Đăng nhập bằng Google
+            </button>
+          </Link>
+            <div className="account-divider">
+              <span>Hoặc</span>
+            </div>
 
             <form noValidate onSubmit={submit}>
               <fieldset disabled={busy}>
@@ -186,6 +203,7 @@ export default function AccountAccessPage({ register = false }) {
                       >
                         Quên mật khẩu?
                       </Link>
+
                     </>
                 )}
 
