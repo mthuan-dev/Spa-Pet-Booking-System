@@ -13,7 +13,7 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
+import com.petspa.petbooking.util.UploadPaths;
 import java.net.URI;
 import java.util.Objects;
 import java.util.Set;
@@ -54,7 +54,7 @@ public class StorageService {
                 throw badRequest("Nội dung tệp không phải ảnh hợp lệ.");
             }
 
-            Path directory = Paths.get(uploadDir, folder).toAbsolutePath().normalize();
+            Path directory = UploadPaths.resolve(uploadDir).resolve(folder);
             Files.createDirectories(directory);
             String filename = UUID.randomUUID() + "." + extension;
             target = directory.resolve(filename);
@@ -109,7 +109,7 @@ public class StorageService {
         else if ("pets".equals(folder) && path.startsWith(legacyPrefix)) filename = path.substring(legacyPrefix.length());
         else return null;
         if (!filename.matches("[a-zA-Z0-9][a-zA-Z0-9_-]*\\.(?:jpg|jpeg|png|webp)")) return null;
-        return Paths.get(uploadDir, folder).toAbsolutePath().normalize().resolve(filename);
+        return UploadPaths.resolve(uploadDir).resolve(folder).resolve(filename);
     }
 
     private boolean isCurrentServer(URI uri) {

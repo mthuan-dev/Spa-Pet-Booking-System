@@ -6,7 +6,7 @@ import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import java.nio.file.Path;
-import java.nio.file.Paths;
+import com.petspa.petbooking.util.UploadPaths;
 
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
@@ -20,7 +20,7 @@ public class WebConfig implements WebMvcConfigurer {
     // -> uploads/pets/name_pic.jpg
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        Path uploadDirectory = Paths.get(uploadDir).toAbsolutePath().normalize();
+        Path uploadDirectory = UploadPaths.resolve(uploadDir);
         String location = uploadDirectory.toUri().toString();
         if (!location.endsWith("/")) {
             location += "/";

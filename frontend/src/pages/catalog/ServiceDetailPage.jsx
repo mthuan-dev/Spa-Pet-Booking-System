@@ -66,6 +66,23 @@ export default function ServiceDetailPage() {
           <p className="catalog-eyebrow">Dành thời gian chăm chút cho bé</p>
           <h1>{service.name}</h1>
           <p className="service-detail-description">{service.description}</p>
+          {service.category === 'COMBO' && (
+            <section className="service-detail-components" aria-labelledby="combo-components-heading">
+              <h2 id="combo-components-heading">Dịch vụ trong gói</h2>
+              {service.components.length ? (
+                <ul>
+                  {service.components.map((component) => (
+                    <li key={component.id}>
+                      <span className="service-component-check" aria-hidden="true">✓</span>
+                      <span>{component.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="service-detail-hint">Chưa có thông tin dịch vụ thành phần.</p>
+              )}
+            </section>
+          )}
           <div className="service-detail-facts">
             <span>Thời lượng dự kiến</span>
             <strong>{service.durationMinutes} phút</strong>

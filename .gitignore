@@ -5,6 +5,7 @@ backend/target/
 !backend/.mvn/wrapper/maven-wrapper.jar
 logs/
 backend/uploads/
+/uploads/
 backend/booking-verification.log
 
 # IDEs

@@ -16,6 +16,7 @@ import { redirectToVnpay } from '../../features/bookings/utils/vnpayPayment.js'
 import { customerService } from '../../features/profile/api/customerService.js'
 import { petService } from '../../features/pets/api/petService.js'
 import { serviceService } from '../../features/catalog/api/serviceService.js'
+import { isServiceAvailableForPet } from '../../features/bookings/utils/serviceAvailability.js'
 import { getTotalDuration, addMinutesToTime, formatDuration } from '../../features/bookings/utils/bookingDuration.js'
 import { todayIsoDate } from '../../features/bookings/utils/bookingDate.js'
 import { getBookingTotalPrice, getServicePrice } from '../../features/bookings/utils/bookingPrice.js'
@@ -123,7 +124,8 @@ export default function BookingPage() {
         petId: existing.petId ?? petList[0]?.id ?? null,
         selectedServiceIds: existing.selectedServiceIds.length
           ? existing.selectedServiceIds
-          : Number.isSafeInteger(preselectedServiceId) && serviceList.some((service) => service.id === preselectedServiceId)
+          : Number.isSafeInteger(preselectedServiceId) && serviceList.some((service) => service.id === preselectedServiceId
+            && isServiceAvailableForPet(service, petList.find((item) => item.id === existing.petId) ?? petList[0]))
             ? [preselectedServiceId]
             : [],
       }))
@@ -211,7 +213,16 @@ export default function BookingPage() {
   }
 
   function selectPet(petId) {
-    updateDraft({ petId, selectedServiceIds: [], startTime: null, endTime: null, employeeId: null })
+    if (petId === draft.petId) return
+    const nextPet = pets.find((item) => item.id === petId)
+    updateDraft({ petId, selectedServiceIds: servicesForPet(nextPet), startTime: null, endTime: null, employeeId: null })
+  }
+
+  function servicesForPet(nextPet) {
+    const candidates = draft.selectedServiceIds.length
+      ? draft.selectedServiceIds
+      : Number.isSafeInteger(preselectedServiceId) ? [preselectedServiceId] : []
+    return candidates.filter((id) => isServiceAvailableForPet(services.find((service) => service.id === id), nextPet))
   }
 
   function selectDate(date) {
@@ -223,7 +234,7 @@ export default function BookingPage() {
   async function savePet(input) {
     const newPet = await petService.createPet(input)
     setPets((current) => [...current, newPet])
-    setDraft((current) => ({ ...current, petId: newPet.id, selectedServiceIds: [], startTime: null, endTime: null, employeeId: null }))
+    setDraft((current) => ({ ...current, petId: newPet.id, selectedServiceIds: servicesForPet(newPet), startTime: null, endTime: null, employeeId: null }))
     setStepError('')
     setIsPetModalOpen(false)
   }

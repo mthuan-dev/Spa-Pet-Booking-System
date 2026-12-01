@@ -71,8 +71,8 @@ spring:
       client:
         registration:
           google:
-            client-secret: ${GOOGLE_CLIENT_ID}
-            client-id: ${GOOGLE_CLIENT_SECRET}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            client-id: ${GOOGLE_CLIENT_ID}
             authorization-grant-type: authorization_code
             scope:
              - profile

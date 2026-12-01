@@ -23,6 +23,7 @@ public class BookingWorkflowService {
     private final ThuCungRepository pets;
     private final DichVuRepository services;
     private final GiaDichVuRepository prices;
+    private final ChiTietComboRepository comboDetails;
     private final DatLichRepository bookings;
     private final ChiTietDatLichRepository details;
     private final ThanhToanRepository payments;
@@ -36,6 +37,7 @@ public class BookingWorkflowService {
             ThuCungRepository pets,
             DichVuRepository services,
             GiaDichVuRepository prices,
+            ChiTietComboRepository comboDetails,
             DatLichRepository bookings,
             ChiTietDatLichRepository details,
             ThanhToanRepository payments,
@@ -47,6 +49,7 @@ public class BookingWorkflowService {
         this.pets = pets;
         this.services = services;
         this.prices = prices;
+        this.comboDetails = comboDetails;
         this.bookings = bookings;
         this.details = details;
         this.payments = payments;
@@ -62,6 +65,8 @@ public class BookingWorkflowService {
 
     public List<Map<String, Object>> catalog() {
         var allPrices = prices.findAll();
+        var componentsByCombo = comboDetails.findAll().stream()
+                .collect(java.util.stream.Collectors.groupingBy(detail -> detail.getId().getMaCombo()));
         return services.findAll().stream()
                 .filter(s -> Integer.valueOf(1).equals(s.getTrangThai()))
                 .map(
@@ -73,6 +78,13 @@ public class BookingWorkflowService {
                             row.put("thoiluongphut", s.getThoiLuongPhut());
                             row.put("hinhanh", s.getHinhAnh());
                             row.put("mota", s.getMoTa());
+                            row.put("components", componentsByCombo
+                                    .getOrDefault(s.getMaDichVu(), List.of()).stream()
+                                    .sorted(Comparator.comparing(detail -> detail.getId().getMaDichVuCon()))
+                                    .map(detail -> Map.of(
+                                            "id", detail.getDichVuCon().getMaDichVu(),
+                                            "name", detail.getDichVuCon().getTen()))
+                                    .toList());
                             row.put(
                                     "prices",
                                     allPrices.stream()
