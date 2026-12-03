@@ -86,19 +86,25 @@ public class AuthenticationService {
     }
 
     public NguoiDungResponse Register(RegisterRequest request) {
-        if (nguoiDungRepository.findByEmail(request.getEmail()).isPresent()) {
-            throw new IllegalArgumentException("Email đã tồn tại");
+        String email = request.getEmail().trim().toLowerCase();
+        if (nguoiDungRepository.findByEmail(email).isPresent()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Email đã tồn tại.");
+        }
+        String phone = request.getPhone() == null ? null : request.getPhone().trim();
+        if (phone != null && phone.isEmpty()) {
+            phone = null;
+        }
+        if (phone != null && nguoiDungRepository.existsBySoDienThoai(phone)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Số điện thoại đã được sử dụng.");
         }
         NguoiDung user = new NguoiDung();
-        user.setHoTen(request.getFullname());
-        user.setEmail(request.getEmail());
+        user.setHoTen(request.getFullname().trim());
+        user.setEmail(email);
         PasswordEncoder passwordEncoder = new BCryptPasswordEncoder(10);
         user.setMatKhau(
                 passwordEncoder.encode(request.getPassword())
         );
-        if (request.getPhone() != null) {
-            user.setSoDienThoai(request.getPhone());
-        }
+        user.setSoDienThoai(phone);
         user.setVaiTro(VaiTro.CUSTOMER);
         user.setNhaCungCap(NhaCungCap.LOCAL);
         user.setTrangThai(1);

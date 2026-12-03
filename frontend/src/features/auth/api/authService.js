@@ -37,21 +37,29 @@ export const authService = {
     return data.user
   },
   async register(input){
+    const phone = input.phone?.trim() || null
     const response = await fetch(`${API_URL}/auth/register`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        fullname: input.fullname,
-        phone: input.phone,
+        fullname: input.fullname.trim(),
+        phone,
         email: input.email.trim(),
         password: input.password
       })
     })
 
     if (!response.ok) {
-      throw new Error('thông tin không chính xác')
+      let errorMessage = 'Thông tin không chính xác'
+      try {
+        const errorData = await response.json()
+        errorMessage = errorData.detail || errorData.message || errorMessage
+      } catch {
+        // Giữ thông báo mặc định nếu response không phải JSON
+      }
+      throw new Error(errorMessage)
     }
 
     const data = await response.json()
