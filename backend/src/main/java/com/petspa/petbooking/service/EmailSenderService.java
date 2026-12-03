@@ -1,5 +1,6 @@
 package com.petspa.petbooking.service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
@@ -104,12 +105,32 @@ public class EmailSenderService {
                 case 429 -> "Đã vượt giới hạn gửi email của Brevo. Thử lại sau.";
                 default -> "Kiểm tra trạng thái dịch vụ và cấu hình Brevo.";
             };
-            log.warn("Brevo từ chối gửi email: HTTP {}. {}", status, hint);
-            // Không đính kèm response body để tránh ghi nội dung OTP vào log.
+            log.warn("Brevo send failed: HTTP {}. API error: {}. {}",
+                    status, brevoErrorDetails(exception, to, content), hint);
             throw new MailSendException("Không gửi được email qua Brevo (HTTP " + status + "). " + hint);
         } catch (RestClientException exception) {
             log.warn("Không kết nối được Brevo: {}", exception.getClass().getSimpleName());
             throw new MailSendException("Không kết nối được dịch vụ email Brevo. Vui lòng thử lại sau.");
+        }
+    }
+
+    private String brevoErrorDetails(RestClientResponseException exception, String to, String content) {
+        try {
+            // Only log error fields, never the full response or email request.
+            var body = new ObjectMapper().readTree(exception.getResponseBodyAsString());
+            String details = "code=" + body.path("code").asText("unknown")
+                    + ", message=" + body.path("message").asText("No error message");
+            for (String sensitive : List.of(brevoApiKey, content, to)) {
+                if (!sensitive.isBlank()) {
+                    details = details.replace(sensitive, "[REDACTED]");
+                }
+            }
+            details = details.replaceAll("[\\r\\n\\t]", " ")
+                    .replaceAll("[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}", "[EMAIL]")
+                    .replaceAll("(?<!\\d)\\d{4,8}(?!\\d)", "[REDACTED]");
+            return details.substring(0, Math.min(details.length(), 1500));
+        } catch (Exception ignored) {
+            return "Response is not readable JSON; raw body omitted";
         }
     }
 }

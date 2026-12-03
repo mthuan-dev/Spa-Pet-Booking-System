@@ -315,9 +315,6 @@ public class BookingWorkflowService {
         } else {
             throw invalid("Phương thức thanh toán không hợp lệ.");
         }
-        if (customer.getSoDienThoai() == null || customer.getSoDienThoai().isBlank()) {
-            throw invalid("Vui lòng cập nhật số điện thoại trước khi đặt lịch.");
-        }
         var pet =
                 pets.findByMaThuCungAndNguoiDung_MaNguoiDung(
                                 request.petId(), customer.getMaNguoiDung())
@@ -390,7 +387,8 @@ public class BookingWorkflowService {
                 "MEO-" + UUID.randomUUID().toString().replace("-", "").substring(0, 20));
         booking.setNguoiDung(customer);
         booking.setTenLienHe(customer.getHoTen());
-        booking.setSdtLienHe(customer.getSoDienThoai());
+        booking.setSdtLienHe(
+                customer.getSoDienThoai() == null ? "" : customer.getSoDienThoai());
         booking.setEmailLienHe(customer.getEmail());
         booking.setThuCung(pet);
         booking.setTenThuCung(pet.getTenThuCung());
