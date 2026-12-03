@@ -1,32 +1,37 @@
 
 .meomeo-profile {
-    --profile-brown: #594336;
-    --profile-accent: #b38363;
-    --profile-muted: #9a8576;
-    --profile-border: #eee3d9;
-    --profile-soft: #faf4ed;
+    --profile-accent: #fbc551;
+    --profile-accent-hover: #e4b13d;
+    --profile-dark: #2f2e27;
+    --profile-text: #2f2e27;
+    --profile-muted: #817768;
+    --profile-soft: #fff7df;
+    --profile-light: #fffdf7;
+    --profile-border: #efe3c5;
+    --profile-yellow-light: #fde7a7;
 
     max-width: 1180px;
     margin: 0 auto;
-    color: var(--profile-brown);
+    color: var(--profile-text);
 }
 
-/* ================= Banner ================= */
+/* ================= HERO ================= */
 
 .meomeo-profile .profile-hero {
     position: relative;
-    overflow: hidden;
     display: flex;
     align-items: center;
-    min-height: 185px;
-    padding: 32px 38px;
-    margin: 28px 0;
-    border: 1px solid #ebddcf;
-    border-radius: 24px;
+    overflow: hidden;
+    min-height: 180px;
+    padding: 32px 36px;
+    margin: 28px 0 24px;
+    border: 1px solid #f3d68e;
+    border-radius: 20px;
     background: linear-gradient(
-            115deg,
-            #fbf0e3 0%,
-            #f4e4d4 100%
+            110deg,
+            #fbc551 0%,
+            #fddc8b 65%,
+            #fde7a7 100%
     );
 }
 
@@ -42,111 +47,116 @@
     gap: 7px;
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 1.8px;
-    color: var(--profile-accent);
+    letter-spacing: 1.6px;
+    color: #69501d;
 }
 
 .meomeo-profile .profile-hero h1 {
-    margin: 10px 0;
-    font-size: 34px;
-    font-weight: 750;
+    margin: 12px 0 8px;
+    font-size: 36px;
+    font-weight: 800;
     letter-spacing: -1.2px;
-    color: var(--profile-brown);
+    color: var(--profile-dark);
 }
 
 .meomeo-profile .profile-hero p {
     margin: 0;
     font-size: 14px;
     line-height: 1.7;
-    color: #927661;
+    color: #65532f;
 }
+
+/* ================= DECORATION ================= */
 
 .meomeo-profile .profile-hero-decoration {
     position: absolute;
-    right: 40px;
-    top: 0;
-    width: 180px;
-    height: 100%;
+    right: 32px;
+    top: 15px;
+    width: 170px;
+    height: 150px;
     pointer-events: none;
 }
 
-.meomeo-profile .hero-paw {
+.meomeo-profile .hero-paw,
+.meomeo-profile .hero-heart {
     position: absolute;
-    color: #c49a79;
+    color: #9b6b13;
+    opacity: 0.19;
 }
 
 .meomeo-profile .paw-one {
-    width: 100px;
-    height: 100px;
+    width: 95px;
+    height: 95px;
     right: 0;
-    top: 25px;
-    opacity: 0.28;
+    top: 6px;
     transform: rotate(-20deg);
 }
 
 .meomeo-profile .paw-two {
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     left: 12px;
-    bottom: 18px;
-    opacity: 0.3;
+    bottom: 8px;
     transform: rotate(20deg);
 }
 
 .meomeo-profile .hero-heart {
-    position: absolute;
-    width: 25px;
-    height: 25px;
-    top: 24px;
-    left: 18px;
-    color: #c49a79;
-    opacity: 0.45;
+    width: 26px;
+    height: 26px;
+    top: 5px;
+    left: 22px;
     transform: rotate(-15deg);
 }
 
-/* ================= Layout ================= */
+/* ================= LAYOUT ================= */
 
 .meomeo-profile .profile-layout {
     display: grid;
     grid-template-columns: 310px minmax(0, 1fr);
-    gap: 24px;
     align-items: start;
+    gap: 24px;
 }
 
 .meomeo-profile .profile-overview,
 .meomeo-profile .profile-information {
-    background: #fff;
+    background: #ffffff;
     border: 1px solid var(--profile-border);
-    border-radius: 22px;
-    box-shadow: 0 5px 24px rgba(100, 66, 42, 0.045);
+    border-radius: 20px;
+    box-shadow: 0 5px 24px rgba(47, 46, 39, 0.04);
 }
+
+/* ================= PROFILE CARD ================= */
 
 .meomeo-profile .profile-overview {
     position: relative;
-    padding: 0;
     overflow: hidden;
+    padding: 0;
     text-align: center;
 }
-
-/* ================= Profile card ================= */
 
 .meomeo-profile .profile-cover {
     position: relative;
     height: 100px;
     overflow: hidden;
-    background: linear-gradient(130deg, #f9ecdf, #ecd3bd);
+    background: linear-gradient(
+            120deg,
+            #fbc551,
+            #fde7a7
+    );
 }
 
 .meomeo-profile .profile-cover-paw {
     position: absolute;
-    width: 100px;
-    height: 100px;
+    width: 110px;
+    height: 110px;
     right: -10px;
-    top: -16px;
-    color: #b38363;
-    opacity: 0.12;
+    top: -15px;
+    color: #a87518;
+    opacity: 0.16;
     transform: rotate(-25deg);
 }
+
+/* ================= AVATAR ================= */
 
 .meomeo-profile .profile-avatar-wrapper {
     position: relative;
@@ -159,32 +169,35 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    box-sizing: border-box;
     width: 96px;
     height: 96px;
     margin: 0;
-    border: 5px solid #fff;
+    border: 5px solid #ffffff;
     border-radius: 50%;
-    background: #f3dfcd;
-    color: #a77552;
+    background: var(--profile-accent);
+    color: var(--profile-dark);
     font-size: 36px;
-    font-weight: 700;
-    box-shadow: 0 4px 12px #b383631a;
+    font-weight: 800;
+    box-shadow: 0 5px 15px rgba(251, 197, 81, 0.25);
 }
 
 .meomeo-profile .profile-avatar-badge {
     position: absolute;
     right: -2px;
-    bottom: 2px;
+    bottom: 3px;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 29px;
-    height: 29px;
-    border: 3px solid #fff;
+    width: 30px;
+    height: 30px;
+    border: 3px solid #ffffff;
     border-radius: 50%;
-    background: #b38363;
-    color: #fff;
+    background: var(--profile-dark);
+    color: var(--profile-accent);
 }
+
+/* ================= USER INFORMATION ================= */
 
 .meomeo-profile .profile-overview-content {
     padding: 18px 22px 24px;
@@ -193,7 +206,8 @@
 .meomeo-profile .profile-overview h2 {
     margin: 0 0 6px;
     font-size: 21px;
-    font-weight: 700;
+    font-weight: 750;
+    color: var(--profile-text);
     overflow-wrap: anywhere;
 }
 
@@ -208,11 +222,12 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    margin: 17px 0;
-    padding: 7px 12px;
-    border-radius: 30px;
-    background: #faf0e5;
-    color: #af805e;
+    margin: 16px 0;
+    padding: 7px 13px;
+    border: 1px solid #f5dfa6;
+    border-radius: 999px;
+    background: var(--profile-soft);
+    color: #886419;
     font-size: 11px;
     font-weight: 600;
 }
@@ -224,54 +239,54 @@
     gap: 7px;
     padding: 16px 0;
     border-top: 1px dashed var(--profile-border);
-    font-size: 12px;
     color: var(--profile-muted);
+    font-size: 12px;
 }
 
-/* ================= Pet link ================= */
+/* ================= PET LINK ================= */
 
 .meomeo-profile .profile-pets-link {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 12px;
+    padding: 13px;
     margin-top: 6px;
-    border: 1px solid #f1e5d9;
-    border-radius: 14px;
+    border: 1px solid var(--profile-border);
+    border-radius: 13px;
+    background: var(--profile-soft);
+    color: var(--profile-text);
     text-align: left;
     text-decoration: none;
-    background: #fcf8f3;
-    color: var(--profile-brown);
     transition: all 0.2s ease;
 }
 
 .meomeo-profile .profile-pets-link:hover {
-    background: #f8ecdf;
-    border-color: #d8b99f;
+    background: var(--profile-yellow-light);
+    border-color: var(--profile-accent);
     transform: translateY(-2px);
 }
 
 .meomeo-profile .profile-pets-link strong {
     display: block;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 650;
 }
 
 .meomeo-profile .profile-pets-link small {
     display: block;
     margin-top: 4px;
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1.5;
     color: var(--profile-muted);
 }
 
 .meomeo-profile .profile-pets-link > svg {
-    margin-left: auto;
     flex-shrink: 0;
-    color: var(--profile-accent);
+    margin-left: auto;
+    color: #a77a22;
 }
 
-/* ================= Information card ================= */
+/* ================= INFORMATION CARD ================= */
 
 .meomeo-profile .profile-information {
     padding: 28px;
@@ -279,21 +294,21 @@
 
 .meomeo-profile .account-section-heading {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 15px;
-    margin-bottom: 25px;
+    margin-bottom: 24px;
 }
 
 .meomeo-profile .account-section-heading h2 {
     margin: 0;
-    font-size: 21px;
-    font-weight: 700;
-    color: var(--profile-brown);
+    font-size: 22px;
+    font-weight: 750;
+    color: var(--profile-dark);
 }
 
 .meomeo-profile .profile-section-description {
-    margin: 7px 0 0;
+    margin: 6px 0 0;
     font-size: 13px;
     line-height: 1.5;
     color: var(--profile-muted);
@@ -315,9 +330,11 @@
     display: flex;
     align-items: center;
     gap: 14px;
-    padding: 17px 0;
-    border-bottom: 1px solid #f3ebe4;
+    padding: 18px 0;
+    border-bottom: 1px solid #f2ede3;
 }
+
+/* ================= ICON ================= */
 
 .meomeo-profile .profile-icon-box {
     display: inline-flex;
@@ -328,12 +345,14 @@
     height: 44px;
     border-radius: 13px;
     background: var(--profile-soft);
-    color: var(--profile-accent);
+    color: #a77a22;
 }
 
 .meomeo-profile .profile-pets-link .profile-icon-box {
-    width: 37px;
-    height: 37px;
+    width: 38px;
+    height: 38px;
+    background: var(--profile-accent);
+    color: var(--profile-dark);
 }
 
 .meomeo-profile .profile-info-content {
@@ -344,23 +363,23 @@
 }
 
 .meomeo-profile .profile-info-label {
-    font-size: 12px;
     color: var(--profile-muted);
+    font-size: 12px;
 }
 
 .meomeo-profile .profile-info-content strong {
+    color: var(--profile-text);
     font-size: 14px;
-    font-weight: 600;
-    color: var(--profile-brown);
+    font-weight: 650;
     overflow-wrap: anywhere;
 }
 
 .meomeo-profile .profile-info-content small {
     font-size: 11px;
-    color: #aa9789;
+    color: var(--profile-muted);
 }
 
-/* ================= Status ================= */
+/* ================= ACCOUNT STATUS ================= */
 
 .meomeo-profile .profile-status {
     display: inline-flex;
@@ -368,42 +387,43 @@
     gap: 8px;
     padding: 10px 14px;
     margin-top: 24px;
-    border: 1px solid #deebdf;
+    border: 1px solid #dcebdd;
     border-radius: 10px;
     background: #f1f8f1;
-    color: #60886a;
+    color: #4d8058;
     font-size: 12px;
-    font-weight: 500;
+    font-weight: 600;
 }
 
-/* ================= Edit form ================= */
+/* ================= EDIT FORM ================= */
 
 .meomeo-profile .profile-edit-form {
     display: grid;
     gap: 18px;
-    padding: 18px;
-    border: 1px dashed #e5cdb9;
+    padding: 20px;
+    border: 1px dashed #edcf88;
     border-radius: 14px;
-    background: #fdfaf6;
+    background: var(--profile-light);
 }
 
 .meomeo-profile .profile-edit-form input {
-    width: 100%;
     box-sizing: border-box;
-    border: 1px solid #e9dbcf;
-    border-radius: 10px;
+    width: 100%;
     padding: 12px 14px;
-    background: #fff;
+    border: 1px solid var(--profile-border);
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--profile-text);
     outline: none;
     transition: all 0.2s ease;
 }
 
 .meomeo-profile .profile-edit-form input:focus {
-    border-color: #ba8d6b;
-    box-shadow: 0 0 0 3px #b383631a;
+    border-color: var(--profile-accent);
+    box-shadow: 0 0 0 3px rgba(251, 197, 81, 0.2);
 }
 
-/* ================= Buttons ================= */
+/* ================= BUTTONS ================= */
 
 .meomeo-profile .account-primary,
 .meomeo-profile .account-secondary {
@@ -411,33 +431,46 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 10px 16px;
-    border-radius: 10px;
+    padding: 11px 17px;
+    border-radius: 9px;
+    font-family: inherit;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 650;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
-.meomeo-profile .account-secondary {
-    background: #fff;
-    border: 1px solid #e9d7c7;
-    color: #a77b5c;
-}
-
-.meomeo-profile .account-secondary:hover {
-    background: #faf1e8;
-    border-color: #cba587;
-}
+/* Nút chính giống nút Đặt hẹn ở homepage */
 
 .meomeo-profile .account-primary {
-    background: #b38363;
-    border: 1px solid #b38363;
-    color: #fff;
+    background: var(--profile-dark);
+    border: 1px solid var(--profile-dark);
+    color: #ffffff;
 }
 
 .meomeo-profile .account-primary:hover {
-    background: #9d7052;
+    background: #46443a;
+    border-color: #46443a;
+    transform: translateY(-1px);
+}
+
+/* Nút chỉnh sửa, hủy */
+
+.meomeo-profile .account-secondary {
+    background: var(--profile-soft);
+    border: 1px solid #efd28c;
+    color: var(--profile-dark);
+}
+
+.meomeo-profile .account-secondary:hover {
+    background: var(--profile-accent);
+    border-color: var(--profile-accent);
+}
+
+.meomeo-profile button:focus-visible,
+.meomeo-profile a:focus-visible {
+    outline: 3px solid var(--profile-accent);
+    outline-offset: 3px;
 }
 
 .meomeo-profile .account-actions {
@@ -450,9 +483,32 @@
 .meomeo-profile button:disabled {
     opacity: 0.65;
     cursor: not-allowed;
+    transform: none;
 }
 
-/* ================= Footer ================= */
+/* ================= MESSAGE ================= */
+
+.meomeo-profile .account-notice {
+    padding: 12px 14px;
+    margin-top: 16px;
+    border: 1px solid #dcebdd;
+    border-radius: 10px;
+    background: #f1f8f1;
+    color: #4d8058;
+    font-size: 13px;
+}
+
+.meomeo-profile .account-error {
+    padding: 12px 14px;
+    margin-top: 16px;
+    border: 1px solid #f3d0ca;
+    border-radius: 10px;
+    background: #fff3f0;
+    color: #b54f3d;
+    font-size: 13px;
+}
+
+/* ================= FOOTER ================= */
 
 .meomeo-profile .profile-footer-note {
     display: flex;
@@ -461,10 +517,14 @@
     gap: 8px;
     padding: 24px 12px;
     font-size: 12px;
-    color: #b39a86;
+    color: var(--profile-muted);
 }
 
-/* ================= Responsive ================= */
+.meomeo-profile .profile-footer-note svg {
+    color: #c7942f;
+}
+
+/* ================= RESPONSIVE ================= */
 
 @media (max-width: 768px) {
     .meomeo-profile .profile-layout {
@@ -473,17 +533,21 @@
     }
 
     .meomeo-profile .profile-hero {
-        padding: 24px;
         min-height: 150px;
+        padding: 24px;
     }
 
     .meomeo-profile .profile-hero h1 {
-        font-size: 27px;
+        font-size: 28px;
+    }
+
+    .meomeo-profile .profile-hero-content {
+        max-width: 100%;
     }
 
     .meomeo-profile .profile-hero-decoration {
-        right: -25px;
-        opacity: 0.55;
+        right: -30px;
+        opacity: 0.4;
     }
 
     .meomeo-profile .profile-information {
@@ -493,6 +557,28 @@
     .meomeo-profile .account-section-heading {
         flex-wrap: wrap;
     }
+
+    .meomeo-profile .profile-overview-content {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .meomeo-profile .profile-hero-decoration {
+        display: none;
+    }
+
+    .meomeo-profile .account-actions {
+        flex-direction: column;
+    }
+
+    .meomeo-profile .account-actions button {
+        width: 100%;
+    }
+
+    .meomeo-profile .profile-info-item {
+        gap: 10px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -500,126 +586,109 @@
         transition: none;
     }
 }
-.meomeo-profile {
-    --profile-brown: #403b2c;
-    --profile-accent: #b68b21;
-    --profile-muted: #938870;
-    --profile-border: #f0e5ba;
-    --profile-soft: #fff7d6;
+/* ================= PROFILE HEADING ================= */
+
+.meomeo-profile .profile-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: auto;
+    padding: 24px 0 28px;
+    margin: 16px 0 28px;
+
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #e9e5dc;
+    border-radius: 0;
+    box-shadow: none;
 }
 
-/* Banner */
-.meomeo-profile .profile-hero {
-    background: linear-gradient(
-            120deg,
-            #fff8dc,
-            #ffe89e
-    );
-    border-color: #f3dfa0;
+.meomeo-profile .profile-hero-content {
+    position: relative;
+    max-width: 80%;
+}
+
+.meomeo-profile .profile-hero h1 {
+    margin: 0 0 10px;
+
+    color: #2f2e27;
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -1.2px;
+}
+
+.meomeo-profile .profile-hero h1::after {
+    content: none;
 }
 
 .meomeo-profile .profile-hero p {
-    color: #82734a;
+    margin: 0;
+
+    color: #786f60;
+    font-size: 14px;
+    line-height: 1.7;
 }
 
-.meomeo-profile .hero-paw,
-.meomeo-profile .hero-heart {
-    color: #d6aa32;
+.meomeo-profile .profile-heading-line {
+    display: block;
+
+    width: 48px;
+    height: 4px;
+    margin-top: 18px;
+
+    background: #fbc551;
+    border-radius: 4px;
 }
 
-/* Card cá nhân */
-.meomeo-profile .profile-cover {
-    background: linear-gradient(
-            135deg,
-            #fff3c4,
-            #ffe08a
-    );
+/* Mascot mèo */
+
+.meomeo-profile .profile-hero-decoration {
+    position: relative;
+    inset: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 120px;
+    height: auto;
+    margin-right: 16px;
+
+    opacity: 1;
+    flex-shrink: 0;
+    pointer-events: none;
 }
 
-.meomeo-profile .profile-cover-paw {
-    color: #c99b25;
-    opacity: 0.2;
+.meomeo-profile .profile-cat {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    transform: rotate(-6deg);
 }
 
-.meomeo-profile .profile-initial {
-    background: #fff3c6;
-    color: #b68b21;
-    box-shadow: 0 4px 12px #e7be4520;
-}
+/* Responsive */
 
-.meomeo-profile .profile-avatar-badge {
-    background: #f6c344;
-    color: #6b5014;
-}
+@media (max-width: 768px) {
+    .meomeo-profile .profile-hero {
+        padding: 18px 0 24px;
+        margin: 12px 0 24px;
+    }
 
-.meomeo-profile .account-tag {
-    background: #fff6d6;
-    color: #98741c;
-}
+    .meomeo-profile .profile-hero h1 {
+        font-size: 28px;
+    }
 
-/* Card thú cưng */
-.meomeo-profile .profile-pets-link {
-    background: #fffaf0;
-    border-color: #f1e5b9;
-}
+    .meomeo-profile .profile-hero p {
+        font-size: 12px;
+    }
 
-.meomeo-profile .profile-pets-link:hover {
-    background: #fff2c2;
-    border-color: #eacb65;
-}
-
-/* Thông tin */
-.meomeo-profile .profile-overview,
-.meomeo-profile .profile-information {
-    box-shadow: 0 6px 24px #cba8320a;
-}
-
-.meomeo-profile .profile-info-item {
-    border-bottom-color: #f5efd9;
-}
-
-.meomeo-profile .profile-info-content small {
-    color: #938870;
-}
-
-/* Button */
-.meomeo-profile .account-primary {
-    background: #f6c344;
-    border-color: #f6c344;
-    color: #493a13;
-}
-
-.meomeo-profile .account-primary:hover {
-    background: #edb72e;
-    border-color: #edb72e;
-}
-
-.meomeo-profile .account-secondary {
-    background: #fffdf5;
-    border-color: #efdf9e;
-    color: #98741c;
-}
-
-.meomeo-profile .account-secondary:hover {
-    background: #fff3c6;
-    border-color: #e5c35c;
-}
-
-/* Form chỉnh sửa */
-.meomeo-profile .profile-edit-form {
-    background: #fffdf5;
-    border-color: #ebd892;
-}
-
-.meomeo-profile .profile-edit-form input {
-    border-color: #eee2b8;
-}
-
-.meomeo-profile .profile-edit-form input:focus {
-    border-color: #f6c344;
-    box-shadow: 0 0 0 3px #f6c34425;
-}
-
-.meomeo-profile .profile-footer-note {
-    color: #a58c4b;
+    .meomeo-profile .profile-hero-decoration {
+        display: flex;
+        width: 76px;
+        margin-right: 0;
+    }
 }

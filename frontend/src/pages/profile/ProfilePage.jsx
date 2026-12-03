@@ -48,29 +48,77 @@ export default function ProfilePage() {
       <div className="customer-account meomeo-profile">
         <CustomerAccountNav />
 
-        {/* Banner */}
+        {/* Page heading */}
         <div className="profile-hero">
           <div className="profile-hero-content">
-          <span className="profile-hero-label">
-            <Sparkles size={15} />
-            GÓC NHỎ CỦA BẠN
-          </span>
-
             <h1>Trang cá nhân</h1>
 
-            <p>
-              Chăm chút thông tin, để mỗi cuộc hẹn cùng bé
-              thêm trọn vẹn.
-            </p>
+            <p>Quản lý thông tin tài khoản của bạn.</p>
+
+            <span className="profile-heading-line" />
           </div>
 
           <div className="profile-hero-decoration">
-            <PawPrint className="hero-paw paw-one" />
-            <PawPrint className="hero-paw paw-two" />
-            <Heart className="hero-heart" />
+            <svg
+                viewBox="0 0 125 100"
+                fill="none"
+                aria-hidden="true"
+                className="profile-cat"
+            >
+              <g
+                  stroke="#2F2E27"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+              >
+                <path
+                    d="M24 48 L21 15 Q20 7 29 12
+             L48 29 Q62 24 76 29
+             L96 12 Q104 7 103 16
+             L100 48 Q115 70 95 83
+             Q63 100 30 83 Q10 71 24 48Z"
+                    fill="#FBC551"
+                />
+
+                <path
+                    d="M30 22 L32 35 L42 30
+             M94 22 L92 35 L82 30"
+                    fill="#FFF0C8"
+                />
+
+                <path
+                    d="M41 54 Q46 48 51 54
+             M74 54 Q79 48 84 54"
+                />
+
+                <path
+                    d="M58 63 Q63 59 68 63 L63 68Z"
+                    fill="#2F2E27"
+                />
+
+                <path
+                    d="M63 68 Q58 77 52 70
+             M63 68 Q68 77 74 70"
+                />
+
+                <path
+                    d="M13 58 L32 63
+             M12 72 L31 70
+             M94 63 L112 58
+             M94 70 L113 72"
+                />
+
+                <path
+                    d="M55 29 L58 41
+             M63 28 L64 42
+             M71 29 L70 40"
+                    strokeWidth="4"
+                    opacity=".55"
+                />
+              </g>
+            </svg>
           </div>
         </div>
-
         <div className="profile-layout">
 
           {/* Thông tin tổng quan */}

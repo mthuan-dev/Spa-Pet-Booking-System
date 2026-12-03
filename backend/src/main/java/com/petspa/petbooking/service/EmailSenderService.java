@@ -1,6 +1,8 @@
 package com.petspa.petbooking.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.mail.MessagingException;
+import jakarta.mail.internet.MimeMessage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
@@ -10,6 +12,8 @@ import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.mail.MailSendException;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.mail.javamail.MimeMessageHelper;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
@@ -55,9 +59,20 @@ public class EmailSenderService {
         requestFactory.setReadTimeout(10000);
         this.brevoClient = restClientBuilder.requestFactory(requestFactory).build();
     }
-
+    @Async
     public void sendEmail(String to, String otp) {
-        sendMessage(to, "Quên mật khẩu - Pet Spa", "Mã OTP của bạn là: " + otp);
+        try {
+            MimeMessage message = mailSender.getIfAvailable().createMimeMessage();
+            MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
+            helper.setTo(to);
+            helper.setSubject("MEOMEO | Mã xác thực đặt lại mật khẩu");
+            helper.setText(buildOtpEmail(otp), true);
+
+            var smtp = mailSender.getIfAvailable();
+            smtp.send(message);
+        } catch (MessagingException e) {
+            throw new IllegalArgumentException("Không thể gửi OTP");
+        }
     }
 
     public void sendMessage(String to, String subject, String content) {
@@ -112,6 +127,165 @@ public class EmailSenderService {
             log.warn("Không kết nối được Brevo: {}", exception.getClass().getSimpleName());
             throw new MailSendException("Không kết nối được dịch vụ email Brevo. Vui lòng thử lại sau.");
         }
+    }
+    private String buildOtpEmail(String otp) {
+        return """
+        <!DOCTYPE html>
+        <html lang="vi">
+        <head>
+            <meta charset="UTF-8">
+        </head>
+
+        <body style="
+            margin:0;
+            padding:24px 12px;
+            background:#f7f7f7;
+            font-family:Arial,sans-serif;
+            color:#333333;
+        ">
+
+            <div style="
+                max-width:480px;
+                margin:auto;
+                padding:30px;
+                background:#ffffff;
+                border:1px solid #eaeaea;
+                border-radius:12px;
+            ">
+
+                <div style="text-align:center;">
+                    <h1 style="
+                        margin:0;
+                        letter-spacing:4px;
+                        font-size:26px;
+                    ">
+                        MEOMEO
+                    </h1>
+
+                    <p style="
+                        color:#a18c62;
+                        font-size:12px;
+                        margin:6px 0;
+                    ">
+                        Pet Spa &amp; Care
+                    </p>
+
+                    <p style="
+                        font-size:24px;
+                        color:#c5a052;
+                        margin:16px 0;
+                    ">
+                        ฅ(•ㅅ•❀)ฅ
+                    </p>
+                </div>
+
+                <hr style="
+                    border:0;
+                    border-top:1px solid #ede6d8;
+                    margin:24px 0;
+                ">
+
+                <h2 style="font-size:21px;">
+                    Đặt lại mật khẩu
+                </h2>
+
+                <p style="font-size:14px;">
+                    Xin chào bạn, 🐾
+                </p>
+
+                <p style="
+                    font-size:14px;
+                    line-height:1.8;
+                    color:#666666;
+                ">
+                    Bạn vừa yêu cầu đặt lại mật khẩu cho
+                    tài khoản MEOMEO. Hãy sử dụng mã
+                    xác thực bên dưới để tiếp tục nhé!
+                </p>
+
+                <div style="
+                    background:#fff8e7;
+                    border-radius:8px;
+                    text-align:center;
+                    padding:22px 12px;
+                    margin:24px 0;
+                ">
+
+                    <p style="
+                        font-size:12px;
+                        color:#9c844d;
+                        margin:0;
+                    ">
+                        MÃ XÁC THỰC
+                    </p>
+
+                    <p style="
+                        font-size:32px;
+                        font-weight:bold;
+                        letter-spacing:8px;
+                        color:#806022;
+                        margin:16px 0;
+                    ">
+                        %s
+                    </p>
+
+                    <p style="
+                        font-size:12px;
+                        color:#9c844d;
+                        margin:0;
+                    ">
+                        Có hiệu lực trong 5 phút
+                    </p>
+
+                </div>
+
+                <p style="
+                    font-size:13px;
+                    line-height:1.8;
+                    color:#777777;
+                ">
+                    Không chia sẻ mã này với bất kỳ ai.
+                    Nếu bạn không yêu cầu đặt lại mật khẩu,
+                    hãy bỏ qua email này.
+                </p>
+
+                <p style="
+                    font-size:14px;
+                    line-height:1.8;
+                    margin-top:24px;
+                ">
+                    Thân mến,<br>
+                    <strong>MEOMEO Team ♡</strong>
+                </p>
+
+                <hr style="
+                    border:0;
+                    border-top:1px solid #ede6d8;
+                    margin:24px 0;
+                ">
+
+                <div style="text-align:center;">
+                    <p style="
+                        font-size:20px;
+                        color:#c5a052;
+                        margin:8px 0;
+                    ">
+                        ฅ^•ﻌ•^ฅ
+                    </p>
+
+                    <p style="
+                        font-size:11px;
+                        color:#999999;
+                    ">
+                        Chăm sóc bằng cả yêu thương.
+                    </p>
+                </div>
+
+            </div>
+
+        </body>
+        </html>
+        """.formatted(otp);
     }
 
     private String brevoErrorDetails(RestClientResponseException exception, String to, String content) {

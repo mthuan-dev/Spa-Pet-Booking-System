@@ -5,10 +5,7 @@ import com.nimbusds.jose.crypto.MACSigner;
 import com.nimbusds.jose.crypto.MACVerifier;
 import com.nimbusds.jwt.JWTClaimsSet;
 import com.nimbusds.jwt.SignedJWT;
-import com.petspa.petbooking.dto.request.AuthenticationRequest;
-import com.petspa.petbooking.dto.request.GoogleAuthenticationRequest;
-import com.petspa.petbooking.dto.request.IntrospectRequest;
-import com.petspa.petbooking.dto.request.RegisterRequest;
+import com.petspa.petbooking.dto.request.*;
 import com.petspa.petbooking.dto.response.AuthenticationResponse;
 import com.petspa.petbooking.dto.response.IntrospectResponse;
 import com.petspa.petbooking.dto.response.NguoiDungResponse;
@@ -17,6 +14,7 @@ import com.petspa.petbooking.entity.enums.NhaCungCap;
 import com.petspa.petbooking.entity.enums.VaiTro;
 import com.petspa.petbooking.mapper.NguoidungMapper;
 import com.petspa.petbooking.repository.NguoiDungRepository;
+import jakarta.servlet.http.HttpSession;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -43,6 +41,7 @@ public class AuthenticationService {
     NguoiDungRepository nguoiDungRepository;
     private final NguoidungMapper nguoidungMapper;
     private final SecureRandom secureRandom = new SecureRandom();
+    private final PasswordEncoder passwordEncoder;
 
     @NonFinal
     @Value("${jwt.signerKey}")
@@ -69,22 +68,6 @@ public class AuthenticationService {
         }
 
     }
-    public AuthenticationResponse AuthenticatedGoogle(GoogleAuthenticationRequest request){
-        var user = nguoiDungRepository.findByGoogleId(request.getGoogleId())
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Email hoặc mật khẩu không chính xác."));
-        if (!Integer.valueOf(1).equals(user.getTrangThai())) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Tài khoản không hợp lệ.");
-        }
-        else{
-            var AccessToken = generateToken(user);
-            return AuthenticationResponse.builder()
-                    .authentication(true)
-                    .token(AccessToken)
-                    .user(nguoidungMapper.toUserResponse(user))
-                    .build();
-        }
-    }
-
     public NguoiDungResponse Register(RegisterRequest request) {
         String email = request.getEmail().trim().toLowerCase();
         if (nguoiDungRepository.findByEmail(email).isPresent()) {
@@ -173,13 +156,6 @@ public class AuthenticationService {
         return user.getVaiTro().name();
 
     }
-
-    //    public IntrospectResponse VerifyEmail(String Email){
-//       NguoiDung user = nguoiDungRepository.findByEmail(Email).orElseThrow(() -> new RuntimeException("Email không tồn tại"));
-//        String otp = generateOtp();
-//
-//
-//    }
     public String generateOtp() {
         return String.format("%06d", secureRandom.nextInt(1000000));
     }
@@ -200,18 +176,19 @@ public class AuthenticationService {
        Optional<NguoiDung> user = nguoiDungRepository.findByGoogleId(request.getGoogleId());
         if (user.isPresent()) {
            newUser= user.get();
-
-            if (newUser.getNhaCungCap() != NhaCungCap.GOOGLE) {
-                throw new IllegalArgumentException(
-                        "Tài khoản không phải tài khoản Google"
-                );
-            }
-
         }
         else{
             Optional<NguoiDung> user2 = nguoiDungRepository.findByEmail(request.getEmail());
             if(user2.isPresent()){
-                throw new IllegalArgumentException("email đã tôn tại");
+                NguoiDung existingUser = user2.get();
+                if(existingUser.getGoogleId()!= null)
+                {
+                    throw new IllegalArgumentException("Tài khoản đã liên kết với gmail khác");
+                }
+                return AuthenticationResponse.builder()
+                        .authentication(false)
+                        .RequireLink(true)
+                        .build();
             }
             else{
                newUser= RegisterGoogle(request);
@@ -223,5 +200,25 @@ public class AuthenticationService {
                 .token(AccessToken)
                 .user(nguoidungMapper.toUserResponse(newUser))
                 .build();
+    }
+    public NguoiDungResponse LinkAccount(HttpSession session, LinkAccountRequest request){
+        String Googleid = (String) session.getAttribute("LINK_GOOGLEID");
+        String email = (String) session.getAttribute("LINK_EMAIL");
+        if(Googleid==null){
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,"Phiên liên kết đã hết hạn");
+        }
+             NguoiDung user = nguoiDungRepository.findByEmail(email).orElseThrow();
+            boolean result = passwordEncoder.matches(request.getPassword(), user.getMatKhau());
+            if (!result)
+            {
+                throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Email hoặc mật khẩu không chính xác.");
+            }
+            else
+            {
+                user.setGoogleId(Googleid);
+                nguoiDungRepository.save(user);
+
+            }
+        return nguoidungMapper.toUserResponse(user);
     }
 }

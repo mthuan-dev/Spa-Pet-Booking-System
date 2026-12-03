@@ -12,6 +12,7 @@ import {
   ForgotPasswordPage, HomePage, LoginPage, MyBookingsPage, PetsPage,
   ProfilePage, RegisterPage, ServiceDetailPage, ServicesPage,
 } from '../../pages/index.js'
+import LinkGooglePage from '../../pages/auth/LinkGooglePage.jsx'
 import OAuth2CallBackPage from "~/pages/auth/OAuth2CallBackPage.jsx";
 
 const pageRoutes = [
@@ -52,6 +53,7 @@ const userRoutes = createRoutesFromElements(
     {pageRoutes.filter(([path]) => !publicPaths.has(path) && !customerPaths.has(path)).map(([path, Page]) => (
       <Route key={path} path={path} element={<Page />} />
     ))}
+      <Route path="/auth/link-google" element={<LinkGooglePage/>}/>
   </>
 )
 

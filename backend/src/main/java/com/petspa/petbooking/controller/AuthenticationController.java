@@ -88,6 +88,10 @@ public class AuthenticationController {
 
         return "Đổi mật khẩu thành công";
     }
+    @PostMapping("/link-account")
+    public NguoiDungResponse LinkAccount(HttpSession session,@RequestBody LinkAccountRequest request){
+        return authenticationService.LinkAccount(session,request);
 
+    }
 
 }

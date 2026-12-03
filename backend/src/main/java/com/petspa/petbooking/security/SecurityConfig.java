@@ -13,8 +13,7 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
+
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.core.DelegatingOAuth2TokenValidator;
 import org.springframework.security.oauth2.core.OAuth2Error;
@@ -36,7 +35,7 @@ public class SecurityConfig {
     private Oauth2SuccessHandler oAuth2SuccessHandler;
     private String[] PUBLIC_ENDPOINT = {
         "/api/auth/login","/api/auth/introspect","/api/auth/register"," /oauth2/**","/login/oauth2/**","/api/auth/forgot-password",
-            "/api/auth/reset-password"
+            "/api/auth/reset-password", "/api/auth/link-account"
     };
     @Value("${jwt.signerKey}")
     private String signerKey;
@@ -87,10 +86,7 @@ public class SecurityConfig {
                                 new OAuth2Error("invalid_token", "Tài khoản đã bị khoá", null)))));
         return decoder;
     };
-    @Bean
-    PasswordEncoder passwordEncoder(){
-        return new BCryptPasswordEncoder(10);
-    }
+
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();

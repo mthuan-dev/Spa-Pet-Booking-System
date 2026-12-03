@@ -97,7 +97,6 @@ export default function ForgotPasswordPage() {
         throw new Error('OTP không hợp lệ hoặc đã hết hạn')
       }
 
-      alert('Đổi mật khẩu thành công')
 
       navigate('/login', {
         state: { email: form.email }
@@ -233,25 +232,6 @@ export default function ForgotPasswordPage() {
                     </fieldset>
                   </form>
 
-                  <p className="access-switch">
-                    <button
-                        type="button"
-                        className="access-forgot-link"
-                        disabled={busy}
-                        onClick={() => {
-                          setSent(false)
-                          setMessage('')
-                          setForm(v => ({
-                            ...v,
-                            otp: '',
-                            newPassword: '',
-                            confirmPassword: ''
-                          }))
-                        }}
-                    >
-                      Thay đổi email
-                    </button>
-                  </p>
                 </>
             )}
 

@@ -115,23 +115,18 @@ export const authService = {
     return response.text();
 
   },
-  async resetPassword(email, otp, newPassword) {
-    const response = await fetch(`${BASE_URL}/reset-password`, {
+  async link(password){
+
+    const response = await fetch(`${API_URL}/auth/link-account`, {
       method: "POST",
+      credentials: 'include',
       headers: {
         "Content-Type": "application/json"
       },
-      body: JSON.stringify({
-        email,
-        otp,
-        newPassword
-      })
+      body: JSON.stringify({password})
     });
-
-    if (!response.ok) {
-      throw new Error("OTP hoặc mật khẩu không hợp lệ");
-    }
-
-    return response.text();
+    const data = await response.json()
+    return data
   }
+
 }

@@ -10,6 +10,7 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,6 +20,9 @@ import org.springframework.security.web.authentication.AuthenticationSuccessHand
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+
 @Component
 public class Oauth2SuccessHandler implements AuthenticationSuccessHandler {
     @Autowired
@@ -38,6 +42,14 @@ public class Oauth2SuccessHandler implements AuthenticationSuccessHandler {
         user.setEmail_verifed(Boolean.TRUE.equals(email_verified));
 
        AuthenticationResponse userResponse = authenticationService.authenticateGoogle(user);
+       if(userResponse.isRequireLink())
+       {
+           HttpSession session = request.getSession();
+           session.setAttribute("LINK_EMAIL",email);
+           session.setAttribute("LINK_GOOGLEID",googleid);
+           response.sendRedirect("http://localhost:5173/auth/link-google");
+           return;
+       }
         String token = userResponse.getToken();
         NguoiDungResponse nguoidung = userResponse.getUser();
         Boolean Authenticated = userResponse.isAuthentication();
