@@ -34,7 +34,7 @@ export const SERVICE_CREDITS = {
 }
 
 export const CONTACT_INFO = {
-  phone: '09xx xxx xxx',
-  email: 'hello@meomeo.vn',
-  address: 'Địa chỉ spa sẽ cập nhật',
+  phone: '0909 090 090',
+  email: 'spameomeo@gmail.com',
+  address: '273 An Dương Vương, Phường Chợ Quán, Thành phố Hồ Chí Minh',
 }

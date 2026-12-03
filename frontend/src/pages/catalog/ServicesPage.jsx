@@ -18,18 +18,6 @@ export default function ServicesPage() {
       <header className="catalog-heading">
         <div>
           <p className="catalog-eyebrow">MEOMEO · Chăm sóc thú cưng</p>
-          <h1>
-            Chăm sóc cho bé.
-            <br />
-            Theo cách thật dịu dàng.
-          </h1>
-        </div>
-        <div className="catalog-intro">
-          <p>
-            Tắm thơm, chải lông hay tỉa gọn diện mạo. Chọn dịch vụ phù hợp với
-            người bạn nhỏ của bạn.
-          </p>
-          <span>Giá theo cân nặng · Thời lượng rõ ràng</span>
         </div>
       </header>
       <div className="catalog-toolbar">
@@ -104,7 +92,7 @@ export default function ServicesPage() {
                   className="catalog-link"
                   to={ROUTES.SERVICE_DETAIL(service.id)}
                 >
-                  Xem chi tiết <span aria-hidden="true">↗</span>
+                  Xem chi tiết
                 </Link>
               </div>
             </article>
