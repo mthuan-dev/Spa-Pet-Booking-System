@@ -3,6 +3,11 @@ server:
 
 app:
   upload-dir: ${APP_UPLOAD_DIR:uploads}
+  mail:
+    provider: ${MAIL_PROVIDER:smtp}
+    from: ${MAIL_FROM:}
+    from-name: ${MAIL_FROM_NAME:MEOMEO}
+    brevo-api-key: ${BREVO_API_KEY:}
 
 booking:
   redis-holds-enabled: ${BOOKING_REDIS_HOLDS_ENABLED:false}

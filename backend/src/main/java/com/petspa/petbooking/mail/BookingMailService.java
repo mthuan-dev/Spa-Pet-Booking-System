@@ -1,9 +1,7 @@
 package com.petspa.petbooking.mail;
 
 import com.petspa.petbooking.dto.response.BookingResponse;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.mail.SimpleMailMessage;
-import org.springframework.mail.javamail.JavaMailSender;
+import com.petspa.petbooking.service.EmailSenderService;
 import org.springframework.stereotype.Service;
 
 import java.time.format.DateTimeFormatter;
@@ -11,13 +9,10 @@ import java.time.format.DateTimeFormatter;
 @Service
 public class BookingMailService {
 
-    private final JavaMailSender mailSender;
-    private final String sender;
+    private final EmailSenderService emailSender;
 
-    public BookingMailService(
-            JavaMailSender mailSender, @Value("${spring.mail.username}") String sender) {
-        this.mailSender = mailSender;
-        this.sender = sender;
+    public BookingMailService(EmailSenderService emailSender) {
+        this.emailSender = emailSender;
     }
 
     public void sendBookingReceived(BookingResponse booking) {
@@ -70,15 +65,9 @@ public class BookingMailService {
                                         ? "Đã thanh toán qua VNPay."
                                         : "Chưa thanh toán. Thanh toán tại spa.");
 
-        SimpleMailMessage message = new SimpleMailMessage();
-        message.setFrom(sender);
-        message.setTo(booking.contact().email());
-        message.setSubject(
-                "MEOMEO - "
-                        + (paid ? "Thanh toán thành công " : "Tiếp nhận đặt lịch ")
-                        + booking.code());
-        message.setText(content);
-
-        mailSender.send(message);
+        emailSender.sendMessage(
+                booking.contact().email(),
+                "MEOMEO - " + (paid ? "Thanh toán thành công " : "Tiếp nhận đặt lịch ") + booking.code(),
+                content);
     }
 }
