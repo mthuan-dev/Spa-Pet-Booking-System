@@ -1,6 +1,7 @@
 package com.petspa.petbooking.service;
 
 import com.petspa.petbooking.dto.request.ThuCungRequest;
+import com.petspa.petbooking.dto.response.NguoiDungResponse;
 import com.petspa.petbooking.dto.response.ThuCungListResponse;
 import com.petspa.petbooking.dto.response.ThuCungResponse;
 import com.petspa.petbooking.entity.NguoiDung;
@@ -17,6 +18,10 @@ import org.springframework.transaction.support.TransactionSynchronizationManager
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
 @Service
 public class ThuCungService {
     private final NguoiDungRepository nguoiDungRepository;
@@ -32,6 +37,18 @@ public class ThuCungService {
         this.thuCungRepository = thuCungRepository;
         this.nguoidungMapper = nguoidungMapper;
         this.storageService = storageService;
+    }
+
+    public NguoiDungResponse getCustomerResponse(Integer customerId) {
+        return nguoidungMapper.toUserResponse(getCustomer(customerId));
+    }
+
+    @Transactional(readOnly = true)
+    public Map<Integer, List<ThuCungResponse>> getPetsByCustomerIds(List<Integer> customerIds) {
+        if (customerIds.isEmpty()) return Map.of();
+        return thuCungRepository.findByNguoiDung_MaNguoiDungIn(customerIds).stream()
+                .map(this::toResponse)
+                .collect(Collectors.groupingBy(ThuCungResponse::getMaNguoiDung));
     }
 
     public ThuCungListResponse getPets(Integer customerId) {

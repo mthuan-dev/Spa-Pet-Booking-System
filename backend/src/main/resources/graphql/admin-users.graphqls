@@ -4,6 +4,7 @@ enum VaiTro {
 }
 
 type Query {
+  adminCustomer(id: Int!): NguoiDungResponse!
   adminUsers(
     role: VaiTro!,
     page: Int! = 1,
@@ -29,4 +30,21 @@ type NguoiDungResponse {
   trangThai: Int!
   ngayTao: String
   ngayCapNhat: String
+  pets: [ThuCungResponse!]!
+}
+
+enum LoaiThuCung {
+  DOG
+  CAT
+  OTHER
+}
+
+type ThuCungResponse {
+  maThuCung: Int!
+  tenThuCung: String!
+  loaiThuCung: LoaiThuCung!
+  giong: String
+  canNang: Float!
+  hinhAnh: String
+  trangThai: Int!
 }

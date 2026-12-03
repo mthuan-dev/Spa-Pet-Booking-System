@@ -98,8 +98,6 @@ export default function CustomerPetsPage() {
         <Descriptions items={[
           { key: 'id', label: 'Mã khách hàng', children: customer?.id },
           { key: 'name', label: 'Họ tên', children: customer?.name },
-          { key: 'email', label: 'Email', children: customer?.email },
-          { key: 'phone', label: 'Số điện thoại', children: customer?.phone || '—' },
           { key: 'status', label: 'Trạng thái', children: customer ? (customer.is_deleted ? 'Vô hiệu hóa' : 'Hoạt động') : '—' },
         ]} />
       </Card>
