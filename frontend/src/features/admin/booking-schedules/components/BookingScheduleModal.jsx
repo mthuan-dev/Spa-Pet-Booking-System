@@ -97,7 +97,7 @@ const BookingScheduleModal = ({ date, open, onCancel, bookings = [], isLoading, 
               loading={updateStatus.isPending && updateStatus.variables?.id === booking.id}
               aria-label={'Đổi trạng thái đặt lịch ' + booking.code}
             >
-              CONFIRMED <DownOutlined />
+              {booking.bookingStatus} <DownOutlined />
             </Button>
           </Dropdown>
         );

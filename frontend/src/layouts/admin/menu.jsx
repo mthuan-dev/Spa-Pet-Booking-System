@@ -11,7 +11,7 @@ const MenuCustom = ({ isMobile, onClose, theme = 'light', ...props }) => {
 
   const findItemByPath = useCallback((items, path) => {
     for (const item of items) {
-      if (item.path === path) {
+      if (item.path === path || item.matchPaths?.some((prefix) => path === prefix || path.startsWith(`${prefix}/`))) {
         return item;
       }
       if (item.children) {

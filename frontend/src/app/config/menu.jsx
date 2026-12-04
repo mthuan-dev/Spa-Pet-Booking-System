@@ -28,6 +28,7 @@ const adminMenu = Object.freeze([
         key: '3-2',
         label: 'Xử lý đặt lịch',
         path: '/admin/orders',
+        matchPaths: ['/admin/orders', '/admin/bookings'], // Any URL starting with these highlights this tab
       },
     ],
   },
