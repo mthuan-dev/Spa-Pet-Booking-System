@@ -62,6 +62,10 @@ export function RequireCustomer({ children }) {
         return <p role="status">Đang tải tài khoản…</p>
     }
 
+    if (user?.vaiTro === 'ADMIN') {
+        return <Navigate to="/admin" replace />
+    }
+
     return user ? (
         children
     ) : (
