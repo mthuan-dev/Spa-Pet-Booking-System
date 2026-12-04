@@ -24,7 +24,13 @@ export default function OAuth2CallbackPage() {
             const data = await response.json()
             setSession(data.token, data.user, false)
             setUser(data.user)
-            navigate('/profile', { replace: true })
+            if(data.user.vaiTro==="ADMIN")
+            {
+                navigate('/admin', { replace: true })
+            }
+            else{
+                navigate('/profile', { replace: true })
+            }
             console.log("Đã nhận token:", Boolean(data.token))
         }
 

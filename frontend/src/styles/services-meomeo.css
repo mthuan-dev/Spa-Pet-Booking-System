@@ -1,0 +1,912 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Mali:wght@400;500;600;700&display=swap');
+
+/* ================= DESIGN SYSTEM ================= */
+
+.meomeo-services {
+    --service-yellow: #fbc551;
+    --service-yellow-soft: #fff0cc;
+    --service-dark: #2f2e27;
+    --service-cream: #fffdf7;
+    --service-muted: #746e60;
+    --service-border: #e8e3d9;
+
+    --service-heading-font: 'Mali', cursive;
+    --service-body-font: 'Be Vietnam Pro', sans-serif;
+
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+    padding: 30px 28px 64px;
+
+    background: transparent;
+    color: var(--service-dark);
+
+    font-family: var(--service-body-font);
+}
+
+.meomeo-services *,
+.meomeo-services *::before,
+.meomeo-services *::after {
+    box-sizing: border-box;
+}
+
+.meomeo-services h1,
+.meomeo-services h2 {
+    font-family: var(--service-heading-font);
+}
+
+.meomeo-services button,
+.meomeo-services a {
+    font-family: inherit;
+}
+
+/* ================= HEADER ================= */
+
+.meomeo-services .catalog-heading {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 36px;
+
+    min-height: 240px;
+
+    margin: 0 0 32px;
+    padding: 24px 0 36px;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    overflow: visible;
+}
+
+/* Bỏ trang trí từ CSS cũ */
+
+.meomeo-services .catalog-heading::before,
+.meomeo-services .catalog-heading::after {
+    content: none;
+}
+
+.meomeo-services .catalog-heading-content {
+    position: relative;
+    z-index: 1;
+
+    flex: 1;
+
+    min-width: 0;
+    max-width: 760px;
+}
+
+/* Font viết tay cute */
+
+.meomeo-services .catalog-heading h1 {
+    margin: 0 0 22px;
+
+    color: var(--service-dark);
+
+    font-family: var(--service-heading-font);
+    font-size: clamp(38px, 4.8vw, 62px);
+    font-weight: 700;
+
+    line-height: 1.4;
+    letter-spacing: -1.6px;
+}
+
+/* Nét vàng viết tay dưới chữ */
+
+.meomeo-services .catalog-heading h1 span {
+    position: relative;
+
+    display: inline-block;
+    isolation: isolate;
+}
+
+.meomeo-services .catalog-heading h1 span::after {
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    left: -4px;
+    right: -4px;
+    bottom: 7px;
+
+    height: 13px;
+
+    background: var(--service-yellow);
+
+    border-radius: 45% 15% 35% 15%;
+
+    transform: rotate(-2deg);
+}
+
+/* Mô tả ngắn */
+
+.meomeo-services .catalog-heading p {
+    max-width: 500px;
+
+    margin: 0;
+
+    color: var(--service-muted);
+
+    font-family: var(--service-body-font);
+    font-size: 14px;
+    font-weight: 400;
+
+    line-height: 1.9;
+}
+
+/* ================= CAT MASCOT ================= */
+
+.meomeo-services .catalog-mascot {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    width: clamp(140px, 20vw, 230px);
+
+    padding: 0;
+    margin-right: 30px;
+
+    background: transparent;
+}
+
+.meomeo-services .catalog-cat {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    overflow: visible;
+}
+
+/* ================= FILTER TOOLBAR ================= */
+
+.meomeo-services .catalog-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    margin: 0 0 30px;
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+    border-bottom: 1px solid var(--service-border);
+    border-radius: 0;
+
+    box-shadow: none;
+}
+
+.meomeo-services .catalog-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 28px;
+
+    padding: 0;
+    margin: 0;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 0;
+}
+
+/* Filter dạng text tab */
+
+.meomeo-services .catalog-filters button {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 48px;
+
+    padding: 10px 2px;
+
+    background: transparent;
+    color: var(--service-muted);
+
+    border: none;
+    border-radius: 0;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    box-shadow: none;
+
+    transition: color 0.2s ease;
+}
+
+.meomeo-services .catalog-filters button:hover {
+    background: transparent;
+    color: var(--service-dark);
+    transform: none;
+}
+
+/* Tab đang được chọn */
+
+.meomeo-services .catalog-filters
+button[aria-pressed='true'] {
+    background: transparent;
+    color: var(--service-dark);
+
+    border: none;
+
+    font-weight: 600;
+}
+
+.meomeo-services .catalog-filters button::before {
+    content: none;
+}
+
+.meomeo-services .catalog-filters button::after {
+    content: '';
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 3px;
+
+    background: transparent;
+    border-radius: 2px;
+}
+
+.meomeo-services .catalog-filters
+button[aria-pressed='true']::after {
+    background: var(--service-yellow);
+}
+
+/* Số lượng dịch vụ */
+
+.meomeo-services .catalog-count {
+    color: var(--service-muted);
+
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* ================= SERVICE COLLECTION ================= */
+
+.meomeo-services .catalog-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    column-gap: 40px;
+    row-gap: 46px;
+
+    margin: 0;
+}
+
+/* Không sử dụng card đóng khung */
+
+.meomeo-services .catalog-item {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    padding: 0 0 22px;
+    margin: 0;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 0;
+
+    box-shadow: none;
+
+    overflow: visible;
+    transform: none;
+}
+
+.meomeo-services .catalog-item:hover {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    transform: none;
+}
+
+.meomeo-services .catalog-item::before,
+.meomeo-services .catalog-item::after {
+    content: none;
+}
+
+/* ================= SERVICE IMAGE ================= */
+
+.meomeo-services .catalog-photo {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    aspect-ratio: 5 / 3;
+
+    padding: 0;
+    margin: 0;
+
+    background: var(--service-yellow-soft);
+
+    border: none;
+    border-radius: 10px;
+
+    box-shadow: none;
+
+    overflow: hidden;
+    text-decoration: none;
+}
+
+.meomeo-services .catalog-photo::before,
+.meomeo-services .catalog-photo::after {
+    content: none;
+}
+
+.meomeo-services .catalog-photo img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+    max-width: none;
+
+    padding: 0;
+    margin: 0;
+
+    object-fit: cover;
+    object-position: center;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 0;
+
+    filter: none;
+    box-shadow: none;
+
+    transform: none;
+
+    transition: transform 0.3s ease;
+}
+
+.meomeo-services .catalog-photo:hover img {
+    transform: scale(1.025);
+}
+
+/* ================= SERVICE CONTENT ================= */
+
+.meomeo-services .catalog-item-content {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-width: 0;
+
+    padding: 18px 0 0;
+}
+
+/* ================= CATEGORY AND DURATION ================= */
+
+.meomeo-services .catalog-item-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 10px;
+}
+
+/* Không sử dụng badge đóng khung */
+
+.meomeo-services .catalog-category {
+    display: inline-block;
+
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 0;
+
+    color: #8b6721;
+
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.meomeo-services .catalog-category::before,
+.meomeo-services .catalog-category::after {
+    content: none;
+}
+
+/* Thời lượng dịch vụ */
+
+.meomeo-services .catalog-duration {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    color: var(--service-muted);
+
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* ================= SERVICE NAME ================= */
+
+.meomeo-services .catalog-item-heading {
+    display: block;
+
+    margin: 0 0 10px;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+}
+
+.meomeo-services .catalog-item-heading h2 {
+    margin: 0;
+
+    color: var(--service-dark);
+
+    font-family: var(--service-heading-font);
+    font-size: clamp(24px, 2.5vw, 30px);
+    font-weight: 700;
+
+    line-height: 1.5;
+    letter-spacing: -0.5px;
+
+    overflow-wrap: anywhere;
+}
+
+.meomeo-services .catalog-item-heading h2 a {
+    color: inherit;
+
+    font-family: inherit;
+
+    text-decoration: none;
+    text-underline-offset: 6px;
+    text-decoration-color: var(--service-yellow);
+}
+
+.meomeo-services .catalog-item-heading h2 a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+}
+
+/* ================= DESCRIPTION ================= */
+
+.meomeo-services .catalog-description {
+    display: -webkit-box;
+
+    min-height: 48px;
+
+    margin: 0 0 22px;
+    padding: 0;
+
+    color: var(--service-muted);
+
+    font-family: var(--service-body-font);
+    font-size: 13px;
+    font-weight: 400;
+
+    line-height: 1.9;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+/* ================= PRICE AND ACTION ================= */
+
+.meomeo-services .catalog-item-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+
+    margin-top: auto;
+    padding: 17px 0 0;
+
+    background: transparent;
+
+    border: none;
+    border-top: 1px solid var(--service-border);
+}
+
+/* Giá tiền */
+
+.meomeo-services .catalog-price {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.meomeo-services .catalog-price > span {
+    color: var(--service-muted);
+
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.meomeo-services .catalog-price strong {
+    color: var(--service-dark);
+
+    font-family: var(--service-body-font);
+    font-size: 22px;
+    font-weight: 700;
+
+    line-height: 1.4;
+    letter-spacing: -0.6px;
+
+    font-variant-numeric: tabular-nums;
+}
+
+/* ================= DETAIL LINK ================= */
+
+/* Link tối giản thay cho button đóng khung */
+
+.meomeo-services .catalog-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 40px;
+
+    padding: 8px 0;
+    margin: 0;
+
+    background: transparent;
+    color: var(--service-dark);
+
+    border: none;
+    border-radius: 0;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    text-decoration: underline;
+    text-decoration-color: var(--service-yellow);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+
+    box-shadow: none;
+
+    transition: text-decoration-color 0.2s ease;
+}
+
+.meomeo-services .catalog-link::before,
+.meomeo-services .catalog-link::after {
+    content: none;
+}
+
+.meomeo-services .catalog-link svg {
+    flex-shrink: 0;
+
+    transition: transform 0.2s ease;
+}
+
+.meomeo-services .catalog-link:hover {
+    background: transparent;
+    color: var(--service-dark);
+
+    border: none;
+
+    text-decoration: underline;
+    text-decoration-color: var(--service-dark);
+
+    transform: none;
+}
+
+.meomeo-services .catalog-link:hover svg {
+    transform: translate(2px, -2px);
+}
+
+/* ================= EMPTY / LOADING STATE ================= */
+
+.meomeo-services .catalog-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    min-height: 320px;
+
+    padding: 36px 24px;
+
+    background: var(--service-cream);
+
+    border: none;
+    border-radius: 14px;
+
+    box-shadow: none;
+    text-align: center;
+}
+
+.meomeo-services .catalog-empty-mascot {
+    width: 120px;
+
+    margin: 0 auto 8px;
+}
+
+.meomeo-services .catalog-state h2 {
+    margin: 0;
+
+    color: var(--service-dark);
+
+    font-family: var(--service-heading-font);
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.meomeo-services .catalog-state p {
+    max-width: 400px;
+
+    margin: 0 0 8px;
+
+    color: var(--service-muted);
+
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* ================= STATE BUTTON ================= */
+
+.meomeo-services .catalog-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 44px;
+
+    padding: 12px 18px;
+
+    background: var(--service-yellow);
+    color: var(--service-dark);
+
+    border: 1px solid var(--service-yellow);
+    border-radius: 8px;
+
+    font-family: var(--service-body-font);
+    font-size: 13px;
+    font-weight: 600;
+
+    box-shadow: none;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.meomeo-services .catalog-button:hover {
+    background: #efb743;
+    border-color: #efb743;
+
+    color: var(--service-dark);
+
+    transform: none;
+}
+
+.meomeo-services button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ================= KEYBOARD FOCUS ================= */
+
+.meomeo-services button:focus-visible,
+.meomeo-services a:focus-visible {
+    outline: 2px solid var(--service-dark);
+    outline-offset: 5px;
+}
+
+/* ================= TABLET ================= */
+
+@media (max-width: 1024px) {
+    .meomeo-services {
+        padding: 24px 24px 48px;
+    }
+
+    .meomeo-services .catalog-heading {
+        min-height: 200px;
+
+        gap: 24px;
+        padding: 24px 0 30px;
+    }
+
+    .meomeo-services .catalog-heading h1 {
+        font-size: 48px;
+    }
+
+    .meomeo-services .catalog-mascot {
+        width: 170px;
+        margin-right: 10px;
+    }
+
+    .meomeo-services .catalog-grid {
+        column-gap: 28px;
+        row-gap: 36px;
+    }
+
+    .meomeo-services .catalog-price strong {
+        font-size: 21px;
+    }
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 768px) {
+    .meomeo-services {
+        padding: 20px 18px 40px;
+    }
+
+    .meomeo-services .catalog-heading {
+        min-height: auto;
+
+        gap: 16px;
+
+        margin-bottom: 20px;
+        padding: 24px 0 30px;
+    }
+
+    .meomeo-services .catalog-heading h1 {
+        margin-bottom: 16px;
+
+        font-size: 36px;
+        letter-spacing: -1px;
+    }
+
+    .meomeo-services .catalog-heading p {
+        font-size: 12px;
+    }
+
+    .meomeo-services .catalog-heading h1 span::after {
+        bottom: 4px;
+        height: 9px;
+    }
+
+    .meomeo-services .catalog-mascot {
+        width: 120px;
+        margin: 0;
+    }
+
+    .meomeo-services .catalog-toolbar {
+        gap: 12px;
+
+        margin-bottom: 24px;
+    }
+
+    .meomeo-services .catalog-filters {
+        gap: 20px;
+    }
+
+    .meomeo-services .catalog-grid {
+        column-gap: 22px;
+        row-gap: 30px;
+    }
+
+    .meomeo-services .catalog-item-content {
+        padding-top: 14px;
+    }
+
+    .meomeo-services .catalog-item-heading h2 {
+        font-size: 24px;
+    }
+
+    .meomeo-services .catalog-description {
+        font-size: 12px;
+    }
+
+    .meomeo-services .catalog-price strong {
+        font-size: 20px;
+    }
+
+    .meomeo-services .catalog-link {
+        font-size: 12px;
+    }
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width: 540px) {
+    .meomeo-services .catalog-heading {
+        gap: 10px;
+    }
+
+    .meomeo-services .catalog-heading h1 {
+        font-size: 29px;
+        letter-spacing: -0.8px;
+    }
+
+    .meomeo-services .catalog-mascot {
+        width: 85px;
+    }
+
+    .meomeo-services .catalog-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .meomeo-services .catalog-photo {
+        aspect-ratio: 5 / 3;
+    }
+
+    .meomeo-services .catalog-item {
+        padding-bottom: 15px;
+    }
+
+    .meomeo-services .catalog-filters {
+        gap: 16px;
+    }
+
+    .meomeo-services .catalog-filters button {
+        font-size: 12px;
+    }
+
+    .meomeo-services .catalog-count {
+        font-size: 11px;
+    }
+
+    .meomeo-services .catalog-item-heading h2 {
+        font-size: 26px;
+    }
+
+    .meomeo-services .catalog-description {
+        min-height: 0;
+    }
+
+    .meomeo-services .catalog-price strong {
+        font-size: 22px;
+    }
+}
+
+/* ================= REDUCED MOTION ================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .meomeo-services *,
+    .meomeo-services *::before,
+    .meomeo-services *::after {
+        transition: none;
+        animation: none;
+    }
+
+    .meomeo-services .catalog-photo:hover img,
+    .meomeo-services .catalog-link:hover svg {
+        transform: none;
+    }
+}
