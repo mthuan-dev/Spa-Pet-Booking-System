@@ -3,7 +3,6 @@ import { usePets } from '../../features/pets/hooks/usePets.js'
 import PetAvatar from '../../features/bookings/components/create/PetAvatar.jsx'
 import { defaultPetAvatar } from '../../features/pets/utils/defaultPetAvatar.js'
 import AccountField from '../../features/auth/components/AccountField.jsx'
-import CustomerAccountNav from '../../layouts/components/CustomerAccountNav.jsx'
 import '../../styles/account.css'
 export default function PetsPage() {
   const {
@@ -27,14 +26,11 @@ export default function PetsPage() {
   } = usePets()
   return (
     <div className="customer-account customer-account--pets">
-      <CustomerAccountNav />
       <div className="account-heading">
         <div>
-          <p className="account-eyebrow">Những người bạn nhỏ</p>
           <h1>
-            Thú cưng của tôi<span className="pet-count">{pets.length}</span>
+            Những người bạn nhỏ
           </h1>
-          <p>Lưu hồ sơ của bé, nhẹ nhàng hơn cho lần hẹn sau.</p>
         </div>
         <button
           className="account-primary"
@@ -250,14 +246,14 @@ export default function PetsPage() {
                 ) : (
                   <div className="pet-record-actions">
                     <button
-                      className="account-text-link"
+                      className="pet-record-button pet-record-button--edit"
                       disabled={!!editing}
                       onClick={() => start(p)}
                     >
                       Chỉnh sửa hồ sơ
                     </button>
                     <button
-                      className="account-text-link"
+                      className="pet-record-button pet-record-button--remove"
                       disabled={!!editing}
                       onClick={() => setRemoving(p.id)}
                     >

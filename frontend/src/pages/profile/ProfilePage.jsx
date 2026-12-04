@@ -18,7 +18,6 @@ import {
 
 import { useProfile } from '~/features/profile/hooks/useProfile.js'
 import AccountField from '../../features/auth/components/AccountField.jsx'
-import CustomerAccountNav from '../../layouts/components/CustomerAccountNav.jsx'
 import '../../styles/account.css'
 import '../../styles/profile.css'
 
@@ -46,7 +45,6 @@ export default function ProfilePage() {
 
   return (
       <div className="customer-account meomeo-profile">
-        <CustomerAccountNav />
 
         {/* Page heading */}
         <div className="profile-hero">

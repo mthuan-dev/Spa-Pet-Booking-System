@@ -36,7 +36,7 @@ export default function AccountAccessPage({ register = false }) {
       !from.startsWith('//') &&
       !['/login', '/register'].includes(from)
           ? from
-          : '/profile'
+          : '/'
 
   // Cập nhật input
   const update = (e) => {

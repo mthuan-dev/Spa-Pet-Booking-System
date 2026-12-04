@@ -12,5 +12,5 @@ export function loginDestination(user, from) {
     return adminPath ? from : '/admin'
   }
 
-  return validPath && !adminPath ? from : '/profile'
+  return validPath && !adminPath ? from : '/'
 }

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../app/providers/AuthProvider.jsx'
 import { authService } from '~/features/auth/api/authService.js'
 import {setSession} from '~/features/auth/utils/session.js'
+import { loginDestination } from '~/features/auth/utils/loginDestination.js'
 export default function OAuth2CallbackPage() {
     const { setUser } = useAuth()
     const navigate = useNavigate()
@@ -24,13 +25,7 @@ export default function OAuth2CallbackPage() {
             const data = await response.json()
             setSession(data.token, data.user, false)
             setUser(data.user)
-            if(data.user.vaiTro==="ADMIN")
-            {
-                navigate('/admin', { replace: true })
-            }
-            else{
-                navigate('/profile', { replace: true })
-            }
+            navigate(loginDestination(data.user), { replace: true })
             console.log("Đã nhận token:", Boolean(data.token))
         }
 

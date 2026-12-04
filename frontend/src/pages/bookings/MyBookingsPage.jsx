@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import Pagination from '../../components/common/Pagination.jsx'
 import PetAvatar from '../../features/bookings/components/create/PetAvatar.jsx'
 import searchIcon from '../../assets/icons/booking/look.svg'
 import arrowRightIcon from '../../assets/icons/booking/arrow-right.svg'
@@ -7,6 +8,9 @@ import { ROUTES } from '../../app/routes/routePaths.js'
 import { bookingService } from '../../features/bookings/api/bookingService.js'
 import { formatVnd } from '../../features/bookings/utils/bookingPrice.js'
 import '../../features/bookings/styles/my-bookings.css'
+import '../../styles/account.css'
+
+const PAGE_SIZE = 8
 
 const FILTERS = [
   { id: 'ALL', label: 'Tất cả' },
@@ -233,6 +237,22 @@ export default function MyBookingsPage() {
   const [selectedDate, setSelectedDate] = useState('')
   const [bookings, setBookings] = useState([])
   const [loadState, setLoadState] = useState('loading')
+  const [page, setPage] = useState(1)
+
+  function changeFilter(value) {
+    setFilter(value)
+    setPage(1)
+  }
+
+  function changeSearch(value) {
+    setSearchQuery(value)
+    setPage(1)
+  }
+
+  function changeDate(value) {
+    setSelectedDate(value)
+    setPage(1)
+  }
 
   const loadBookings = useCallback(async () => {
     setLoadState('loading')
@@ -254,14 +274,16 @@ export default function MyBookingsPage() {
       && (!selectedDate || booking.appointment.date === selectedDate)
   )), [sortedBookings, filter, searchQuery, selectedDate])
   const nextBookingId = sortedBookings.find((booking) => ['PENDING', 'CONFIRMED'].includes(booking.bookingStatus))?.id
+  const totalPages = Math.max(1, Math.ceil(filteredBookings.length / PAGE_SIZE))
+  const currentPage = Math.min(page, totalPages)
+  const startIndex = (currentPage - 1) * PAGE_SIZE
+  const visibleBookings = filteredBookings.slice(startIndex, startIndex + PAGE_SIZE)
 
   return (
     <div className="my-bookings-page" lang="vi">
       <div className="my-bookings-page__inner">
         <header className="my-bookings-page__header">
-          <p className="my-bookings-page__context">Lịch hẹn tại MEOMEO</p>
-          <h1>Lịch đặt của tôi</h1>
-          <p className="my-bookings-page__intro">Theo dõi những buổi hẹn sắp tới và lưu lại hành trình chăm sóc của bé.</p>
+          <h1>Lịch hẹn tại MEOMEO</h1>
         </header>
 
         <div className="my-bookings-page__search" role="search">
@@ -274,12 +296,12 @@ export default function MyBookingsPage() {
                   id="my-bookings-search"
                   type="search"
                   value={searchQuery}
-                  onChange={(event) => setSearchQuery(event.target.value)}
+                  onChange={(event) => changeSearch(event.target.value)}
                   placeholder="Mã lịch, thú cưng, dịch vụ, chuyên viên"
                   autoComplete="off"
                 />
                 {searchQuery && (
-                  <button type="button" aria-label="Xóa từ khóa tìm kiếm" onClick={() => setSearchQuery('')}>
+                  <button type="button" aria-label="Xóa từ khóa tìm kiếm" onClick={() => changeSearch('')}>
                     <span aria-hidden="true">×</span>
                   </button>
                 )}
@@ -288,8 +310,8 @@ export default function MyBookingsPage() {
             <div className="my-bookings-page__date-control">
               <label htmlFor="my-bookings-date">Chọn ngày</label>
               <div className="my-bookings-page__date-input-control">
-                <input id="my-bookings-date" type="date" value={selectedDate} onChange={(event) => setSelectedDate(event.target.value)} aria-label="Lọc lịch hẹn theo ngày" />
-                {selectedDate && <button type="button" aria-label="Xóa ngày đã chọn" onClick={() => setSelectedDate('')}><span aria-hidden="true">×</span></button>}
+                <input id="my-bookings-date" type="date" value={selectedDate} onChange={(event) => changeDate(event.target.value)} aria-label="Lọc lịch hẹn theo ngày" />
+                {selectedDate && <button type="button" aria-label="Xóa ngày đã chọn" onClick={() => changeDate('')}><span aria-hidden="true">×</span></button>}
               </div>
             </div>
           </div>
@@ -301,7 +323,7 @@ export default function MyBookingsPage() {
               key={item.id}
               type="button"
               aria-pressed={filter === item.id}
-              onClick={() => setFilter(item.id)}
+              onClick={() => changeFilter(item.id)}
             >
               {item.label}
             </button>
@@ -319,10 +341,14 @@ export default function MyBookingsPage() {
 
         {loadState === 'ready' && filteredBookings.length > 0 && (
           <ul className="my-bookings-page__list" aria-label="Các lịch hẹn">
-            {filteredBookings.map((booking) => (
+            {visibleBookings.map((booking) => (
               <BookingListItem key={booking.id} booking={booking} isNext={booking.id === nextBookingId} />
             ))}
           </ul>
+        )}
+
+        {loadState === 'ready' && (
+          <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setPage} label="Phân trang lịch hẹn" />
         )}
 
         {loadState === 'ready' && filteredBookings.length === 0 && (
@@ -331,8 +357,8 @@ export default function MyBookingsPage() {
             hasAnyBooking={bookings.length > 0}
             searchQuery={searchQuery}
             selectedDate={selectedDate}
-            onClearSearch={() => setSearchQuery('')}
-            onClearDate={() => setSelectedDate('')}
+            onClearSearch={() => changeSearch('')}
+            onClearDate={() => changeDate('')}
           />
         )}
       </div>

@@ -1,0 +1,113 @@
+html {
+  scrollbar-gutter: stable;
+}
+
+.customer-account-main {
+  --customer-content-width: min(calc(100% - 2 * var(--page-gutter)), 1460px);
+}
+
+.customer-account-main > .customer-account.customer-account {
+  width: var(--customer-content-width);
+  max-width: none;
+  padding-inline: 0;
+}
+
+.customer-account-switcher {
+  box-sizing: border-box;
+  width: var(--customer-content-width);
+  margin: 0 auto;
+  padding: 24px 0 19px;
+}
+
+.customer-account-switcher .customer-account-nav {
+  display: flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  gap: 0 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid #e2e5db;
+  border-radius: 0;
+  background: transparent;
+}
+
+.customer-account-switcher .customer-account-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 16px 0;
+  border-radius: 0;
+  color: #828779 !important;
+  font: 600 13px/1.4 Arial, 'Segoe UI', sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.customer-account-switcher .customer-account-nav a:hover {
+  background: transparent;
+  color: #303c29 !important;
+}
+
+.customer-account-switcher .customer-account-nav a.active {
+  background: transparent;
+  color: #303c29 !important;
+}
+
+.customer-account-switcher .customer-account-nav a.active::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: #3b4d31;
+}
+.customer-account-switcher .customer-account-nav a:focus-visible { outline: 2px solid #8a6512; outline-offset: 2px; }
+.customer-account-main .my-bookings-page { padding-top: 0; }
+
+.customer-account-main .meomeo-profile .profile-hero {
+  margin-top: 0;
+  padding-top: 0;
+  align-items: flex-start;
+}
+
+.customer-account-main .customer-account--pets .account-heading {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.customer-account-main .customer-account--pets .account-heading h1,
+.customer-account-main .my-bookings-page__header h1 {
+  margin-top: 0;
+  font-family: var(--type-face);
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -1.2px;
+  color: #2f2e27;
+}
+
+.customer-account-main .customer-account--pets .account-heading h1 { margin-bottom: 0; }
+
+@media (max-width: 768px) {
+  .customer-account-main .customer-account--pets .account-heading h1,
+  .customer-account-main .my-bookings-page__header h1 { font-size: 28px; }
+}
+
+@media (max-width: 640px) {
+  .customer-account-switcher { padding: 20px 0 19px; }
+}
+
+@media (min-width: 1100px) {
+  .customer-account-main {
+    --customer-content-width: min(calc(100% - 2 * var(--page-gutter) - 114px), 1200px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .customer-account-switcher .customer-account-nav a { transition: none; }
+}

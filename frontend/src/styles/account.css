@@ -381,14 +381,12 @@
 .pet-collection {
   display: grid;
   gap: 0;
-  border-top: 1px solid #dbe0d2;
 }
 .pet-record {
   display: grid;
   grid-template-columns: 180px minmax(0, 1fr);
-  gap: 36px;
-  border-bottom: 1px solid #dbe0d2;
-  padding: 32px 0;
+  gap: 24px;
+  padding: 16px 0;
   align-items: start;
 }
 .pet-record-portrait {
@@ -477,10 +475,52 @@
   gap: 20px;
   padding-top: 6px;
 }
-.pet-record-actions button:last-child {
-  color: #6b765f;
-  text-decoration-color: transparent;
+.customer-account--pets .pet-record .pet-record-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
 }
+
+.customer-account--pets .pet-record .pet-record-body > p {
+  margin-bottom: 12px;
+}
+
+.customer-account--pets .pet-record .pet-record-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.pet-record-actions .pet-record-button {
+  min-height: 36px;
+  padding: 8px 14px;
+  border: 1px solid #e5d4a4;
+  border-radius: 6px;
+  background: #fff5da;
+  color: #805f19;
+  font: 600 13px/1.4 var(--type-face);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.pet-record-actions .pet-record-button--remove {
+  background: #fff;
+  border-color: #e5d3cf;
+  color: #91443f;
+}
+
+.pet-record-actions .pet-record-button--edit:hover:not(:disabled) { background: #ffedbf; border-color: #d8bc73; }
+.pet-record-actions .pet-record-button--remove:hover:not(:disabled) { background: #fbefed; border-color: #d7b5ae; }
+.pet-record-actions .pet-record-button:disabled { opacity: 0.5; cursor: default; }
+.customer-account--pets .pet-record .pet-remove-confirm { align-self: flex-end; margin-top: auto; padding-top: 16px; }
 .pet-remove-confirm {
   grid-column: 2;
   grid-row: 1 / span 3;
@@ -794,7 +834,7 @@
   .pet-record {
     grid-template-columns: 96px 1fr;
     gap: 20px;
-    padding: 24px 0;
+    padding: 12px 0;
   }
   .pet-record-portrait {
     height: 120px;
@@ -913,7 +953,7 @@
   .account-section-heading h2 { font-size: 21px; }
   .account-data > div { grid-template-columns: minmax(0, 153px) minmax(0, 1fr); gap: 22px; padding-block: 18px; }
   .account-actions { flex-wrap: wrap; margin-top: 22px; }
-  .pet-record { grid-template-columns: 162px minmax(0, 1fr); gap: 32px; padding-block: 29px; }
+  .pet-record { grid-template-columns: 162px minmax(0, 1fr); gap: 24px; padding-block: 16px; }
   .pet-record-portrait { height: 162px; }
   .pet-monogram { font-size: 90px; }
   .pet-record-body { grid-template-columns: minmax(0, 1fr) auto; gap: 0 22px; }

@@ -86,6 +86,8 @@ export default function BookingActionZone({ booking, onCancel, onRefresh }) {
     }
   }
 
+  if (booking.bookingStatus === 'CONFIRMED') return null
+
   return (
     <section className="booking-detail-page__actions" aria-labelledby="booking-detail-actions-title">
       <div className="booking-detail-page__action-heading">

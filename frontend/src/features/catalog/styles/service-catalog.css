@@ -10,6 +10,25 @@
 .service-catalog * {
   box-sizing: border-box;
 }
+.service-catalog.service-catalog--list {
+  padding-top: 28px;
+}
+.service-catalog--list .catalog-heading {
+  display: block;
+  padding-bottom: 12px;
+}
+.service-catalog--list .catalog-eyebrow {
+  margin-bottom: 0;
+}
+.service-catalog--list .catalog-filters button {
+  padding-block: 14px;
+}
+.service-catalog--list .catalog-item {
+  padding-block: 24px;
+}
+.service-catalog--list .catalog-item:first-child {
+  padding-top: 20px;
+}
 .catalog-heading {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
