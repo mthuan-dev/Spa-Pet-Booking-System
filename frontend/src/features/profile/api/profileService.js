@@ -1,7 +1,7 @@
 
 import { getSession } from '../../auth/utils/session.js'
 
-const API_URL = 'http://localhost:8080/api'
+import { BACKEND_ENDPOINT as API_URL } from '../../../app/config/env.js'
 
 export const profileService = {
   async updateProfile(input) {

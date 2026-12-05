@@ -8,6 +8,7 @@ import AccountField from '../../features/auth/components/AccountField.jsx'
 import UserHeader from '../../layouts/components/UserHeader.jsx'
 import photo from '../../assets/images/editorial/portrait.jpg'
 import { loginDestination } from '~/features/auth/utils/loginDestination.js'
+import { BACKEND_ORIGIN } from '../../app/config/env.js'
 import '../../styles/account.css'
 
 export default function AccountAccessPage({ register = false }) {
@@ -142,7 +143,7 @@ export default function AccountAccessPage({ register = false }) {
             </p>
 
             <h1>{register ? 'Tạo tài khoản' : 'Đăng nhập'}</h1>
-            <Link to="http://localhost:8080/oauth2/authorization/google">
+            <Link to={`${BACKEND_ORIGIN}/oauth2/authorization/google`}>
             <button
                 type="button"
                 className="account-google"

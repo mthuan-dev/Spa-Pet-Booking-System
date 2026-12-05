@@ -1,9 +1,10 @@
 ﻿import { bookingApi } from '../../../api/bookingApi.js'
 import { PET_TYPES } from '../../profile/mappers/customerMapper.js'
+import { imageUrl } from '../../../api/imageUrl.js'
 function model(row) {
   return { id: row.maThuCung, ownerId: row.maNguoiDung, name: row.tenThuCung,
     type: row.loaiThuCung, species: PET_TYPES[row.loaiThuCung], breed: row.giong,
-    weightKg: Number(row.canNang), imageUrl: row.hinhAnh?.startsWith('/api/') ? new URL(row.hinhAnh, import.meta.env.VITE_BACKEND_ENDPOINT || 'http://localhost:8080').href : row.hinhAnh || '', status: row.trangThai, avatarTone: 'honey' }
+    weightKg: Number(row.canNang), imageUrl: imageUrl(row.hinhAnh), status: row.trangThai, avatarTone: 'honey' }
 }
 export function validatePet(value) {
   if (!value.name?.trim() || value.name.trim().length > 100) return 'Tên thú cưng cần từ 1 đến 100 ký tự.'

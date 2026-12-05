@@ -1,9 +1,9 @@
 import { getSession } from '../features/auth/utils/session.js'
+import { BACKEND_ENDPOINT } from '../app/config/env.js'
 
 export async function bookingApi(path, options = {}) {
   const token = getSession()
-  const base = (import.meta.env.VITE_BACKEND_ENDPOINT || 'http://localhost:8080/api').replace(/\/$/, '')
-  const response = await fetch(`${base}/booking-data${path}`, {
+  const response = await fetch(`${BACKEND_ENDPOINT}/booking-data${path}`, {
     ...options,
     headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}), ...options.headers },
   })

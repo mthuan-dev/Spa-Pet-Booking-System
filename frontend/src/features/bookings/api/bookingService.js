@@ -1,7 +1,8 @@
 ﻿import { bookingApi } from '../../../api/bookingApi.js'
 import { mapBookingResponse } from '../mappers/bookingMapper.js'
+import { imageUrl } from '../../../api/imageUrl.js'
 function model(row) {
-  if (row.pet?.imageUrl?.startsWith('/api/')) row.pet.imageUrl = new URL(row.pet.imageUrl, import.meta.env.VITE_BACKEND_ENDPOINT || 'http://localhost:8080').href
+  if (row.pet?.imageUrl) row.pet.imageUrl = imageUrl(row.pet.imageUrl)
   const payment = row.payments?.findLast(p => p.transactionStatus === 'SUCCESS') || row.payments?.at(-1)
   return mapBookingResponse({ ...row, payment })
 }
