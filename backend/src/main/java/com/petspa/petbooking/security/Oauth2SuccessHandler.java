@@ -14,6 +14,7 @@ import jakarta.servlet.http.HttpSession;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
@@ -27,6 +28,8 @@ import java.nio.charset.StandardCharsets;
 public class Oauth2SuccessHandler implements AuthenticationSuccessHandler {
     @Autowired
     private AuthenticationService authenticationService;
+    @Value("${app.frontend-url:http://localhost:5173}")
+    private String frontendUrl;
     @Override
     public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response, Authentication authentication) throws IOException, ServletException
     {
@@ -47,14 +50,14 @@ public class Oauth2SuccessHandler implements AuthenticationSuccessHandler {
            HttpSession session = request.getSession();
            session.setAttribute("LINK_EMAIL",email);
            session.setAttribute("LINK_GOOGLEID",googleid);
-           response.sendRedirect("http://localhost:5173/auth/link-google");
+           response.sendRedirect(frontendUrl.replaceAll("/+$", "") + "/auth/link-google");
            return;
        }
         String token = userResponse.getToken();
         NguoiDungResponse nguoidung = userResponse.getUser();
         Boolean Authenticated = userResponse.isAuthentication();
         request.getSession().setAttribute("oauth2Result", userResponse);
-        response.sendRedirect("http://localhost:5173/oauth2/callback");
+        response.sendRedirect(frontendUrl.replaceAll("/+$", "") + "/oauth2/callback");
 
     }
 }

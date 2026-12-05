@@ -39,6 +39,8 @@ public class SecurityConfig {
     };
     @Value("${jwt.signerKey}")
     private String signerKey;
+    @Value("${app.frontend-url:http://localhost:5173}")
+    private String frontendUrl;
     /* public -> .permitAll()
      * private -> authenticated() */
     @Bean

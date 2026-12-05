@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import AccountField from '../../features/auth/components/AccountField.jsx'
 import UserHeader from '../../layouts/components/UserHeader.jsx'
 import photo from '../../assets/images/editorial/portrait.jpg'
+import { BACKEND_ENDPOINT } from '../../app/config/env.js'
 import '../../styles/account.css'
 
 export default function ForgotPasswordPage() {
@@ -19,10 +20,7 @@ export default function ForgotPasswordPage() {
   const [sent, setSent] = useState(false)
   const [message, setMessage] = useState('')
 
-  const base = (
-      import.meta.env.VITE_BACKEND_ENDPOINT ||
-      'http://localhost:8080/api'
-  ).replace(/\/$/, '')
+  const base = BACKEND_ENDPOINT
 
   function update(e) {
     setForm(v => ({

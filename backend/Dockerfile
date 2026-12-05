@@ -15,6 +15,7 @@ FROM eclipse-temurin:23-jre-noble AS runtime
 WORKDIR /app
 
 ENV TZ=Asia/Ho_Chi_Minh \
+    APP_FRONTEND_URL=https://pet-spa-booking-system.vercel.app \
     APP_UPLOAD_DIR=/app/uploads \
     APP_SEED_ENABLED=true \
     JAVA_TOOL_OPTIONS="-Xms64m -Xmx224m -Xss512k \
@@ -27,6 +28,8 @@ ENV TZ=Asia/Ho_Chi_Minh \
     -Djava.awt.headless=true" \
     SERVER_TOMCAT_THREADS_MAX=20 \
     SERVER_TOMCAT_THREADS_MINSPARE=2 \
+    SERVER_SERVLET_SESSION_COOKIE_SAMESITE=none \
+    SERVER_SERVLET_SESSION_COOKIE_SECURE=true \
     SPRING_DATASOURCE_HIKARI_MAXIMUMPOOLSIZE=3 \
     SPRING_DATASOURCE_HIKARI_MINIMUMIDLE=1 \
     SPRING_DATA_REDIS_REPOSITORIES_ENABLED=false
