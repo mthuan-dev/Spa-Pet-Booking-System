@@ -46,7 +46,7 @@ public class PasswordResetService {
 
         String otp = generateOtp();
 
-        emailService.sendEmail(email, otp);
+        emailService.sendOtp(email, otp);
 
         otpMap.put(email, otp);
         expiryMap.put(email, LocalDateTime.now().plusMinutes(5));
