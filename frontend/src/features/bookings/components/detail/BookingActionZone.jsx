@@ -130,7 +130,7 @@ export default function BookingActionZone({ booking, onCancel, onRefresh }) {
       ) : (
         <p className="booking-detail-page__action-message">
           {booking.bookingStatus === 'PENDING' && booking.paymentStatus === 'PAID'
-            ? 'Lịch hẹn đã được thanh toán. Nếu cần đổi hoặc hủy lịch, vui lòng liên hệ MEOMEO để được hỗ trợ.'
+            ? 'Lịch hẹn đã được thanh toán. Nếu cần hủy, vui lòng liên hệ MEOMEO để được hỗ trợ.'
             : booking.bookingStatus === 'CONFIRMED'
               ? 'Lịch hẹn đã được MEOMEO xác nhận.'
               : booking.bookingStatus === 'COMPLETED'
@@ -143,9 +143,9 @@ export default function BookingActionZone({ booking, onCancel, onRefresh }) {
         </p>
       )}
 
-      {actions.canPay && (
+      {booking.bookingStatus === 'PENDING' && !actions.canCancel && !holdExpired && (
         <p className="booking-detail-page__payment-notice">
-          Chỉ lịch chưa thanh toán và chọn thanh toán tại spa mới được tự đổi hoặc hủy. Nếu cần hỗ trợ, vui lòng liên hệ MEOMEO.
+          Chỉ lịch chưa thanh toán và chọn thanh toán tại spa mới được tự hủy. Nếu cần hủy lịch này, vui lòng liên hệ MEOMEO để được hỗ trợ.
         </p>
       )}
       {paymentDeadline && (

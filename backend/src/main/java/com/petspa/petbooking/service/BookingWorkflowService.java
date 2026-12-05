@@ -247,15 +247,6 @@ public class BookingWorkflowService {
     public BookingResponse reschedule(
             NguoiDung customer, Integer id, LocalDate date, LocalTime start, Integer employeeId) {
         var booking = owned(id, customer);
-        var bookingPayments = payments.findAllByDatLich_MaDatLich(id);
-        if (booking.getTrangThaiThanhToan() != TrangThaiThanhToan.UNPAID
-                || bookingPayments.isEmpty()
-                || bookingPayments.stream().anyMatch(payment ->
-                        payment.getPhuongThuc() != PhuongThucThanhToan.CASH
-                                || payment.getTrangThai() == TrangThaiGiaoDich.SUCCESS)) {
-            throw invalid(
-                    "Chỉ lịch chưa thanh toán và chọn thanh toán tại spa mới được tự đổi. Vui lòng liên hệ spa để được hỗ trợ.");
-        }
         int duration =
                 details.findAllByDatLich_MaDatLich(id).stream()
                         .filter(detail -> !detail.isCancelled())

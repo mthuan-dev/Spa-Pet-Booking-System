@@ -120,7 +120,7 @@ export default function BookingReschedulePage() {
         {loadState === 'loading' && <div className="booking-loading-line" role="status"><span />Đang chuẩn bị lịch hẹn…</div>}
         {loadState === 'error' && <section className="booking-detail-page__message" role="alert"><h2>Chưa tải được lịch hẹn</h2><button className="booking-text-button" type="button" onClick={() => setRetry((count) => count + 1)}>Thử lại →</button></section>}
         {loadState === 'not-found' && <section className="booking-detail-page__message"><h2>Không tìm thấy lịch hẹn</h2><Link to={ROUTES.BOOKINGS}>Về lịch của tôi</Link></section>}
-        {booking && !canReschedule && <section className="booking-detail-page__message"><h2>Lịch này không thể tự đổi</h2><p>Chỉ lịch chờ xác nhận, chưa thanh toán và chọn thanh toán tại spa mới được tự đổi. Bạn có thể tìm thông tin liên hệ MEOMEO trong trang Giới thiệu.</p><Link to={ROUTES.ABOUT}>Liên hệ spa</Link></section>}
+        {booking && !canReschedule && <section className="booking-detail-page__message"><h2>Lịch này không thể tự đổi</h2><p>Chỉ lịch đang chờ xác nhận mới được tự đổi. Bạn có thể tìm thông tin liên hệ MEOMEO trong trang Giới thiệu.</p><Link to={ROUTES.ABOUT}>Liên hệ spa</Link></section>}
 
         {booking && canReschedule && <div className="reschedule-layout">
           <div className="reschedule-stage" data-ui>
