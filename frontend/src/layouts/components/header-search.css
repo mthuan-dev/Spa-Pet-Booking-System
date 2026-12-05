@@ -1,0 +1,96 @@
+.meomeo-home .site-header .site-header__row {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  column-gap: clamp(14px, 2vw, 32px);
+}
+
+.site-header__tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  min-width: 0;
+}
+
+.site-header__tools .header-search {
+  flex: 0 1 220px;
+}
+
+.site-header__tools .site-header__actions {
+  flex: none;
+}
+
+.header-search {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 42px;
+  border: 1px solid #d6d3ce;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.header-search:focus-within {
+  border-color: #d6d3ce;
+  box-shadow: none;
+}
+
+.header-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 0 10px 13px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--meomeo-ink);
+  font: inherit;
+  font-size: 14px;
+}
+
+.meomeo-home .header-search input:focus-visible {
+  outline: none;
+}
+
+.header-search button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--meomeo-ink);
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.header-search button:hover { background: #fbc55255; }
+.catalog-search-summary { color: var(--meomeo-muted); }
+.catalog-search-summary button {
+  margin-left: 8px;
+  padding: 5px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--meomeo-ink);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) and (max-width: 1099px) {
+  .meomeo-home .site-header .site-header__row { column-gap: 12px; }
+  .meomeo-home .primary-nav { gap: 14px; }
+  .meomeo-home .primary-nav__link { white-space: nowrap; font-size: 14px; }
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  .site-header__tools { gap: 8px; }
+  .site-header__tools .account-menu__name { display: none; }
+}
+
+@media (max-width: 767px) {
+  .meomeo-home .site-header .site-header__row { grid-template-columns: minmax(0, 1fr) auto; }
+  .site-header__tools { display: contents; }
+  .header-search { grid-row: 2; grid-column: 1 / -1; }
+  .meomeo-home .site-header__actions { grid-row: 1; grid-column: 2; }
+}

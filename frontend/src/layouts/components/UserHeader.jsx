@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import './header-search.css'
 import logoHeader from '../../assets/brand/logoheader.png'
 import { useAuth } from '../../app/providers/AuthProvider.jsx'
 import { ROUTES } from '../../app/routes/routePaths.js'
@@ -25,6 +26,19 @@ export default function HomeHeader() {
   const accountTriggerRef = useRef(null)
   const homeLogoNavigationRef = useRef(false)
   const location = useLocation()
+  const [searchTerm, setSearchTerm] = useState(() => new URLSearchParams(location.search).get('q') ?? '')
+
+  useEffect(() => {
+    setSearchTerm(new URLSearchParams(location.search).get('q') ?? '')
+  }, [location.pathname, location.search])
+
+  function searchServices(event) {
+    event.preventDefault()
+    const query = searchTerm.trim()
+    closeMobileMenu()
+    navigate(query ? `${ROUTES.SERVICES}?${new URLSearchParams({ q: query })}` : ROUTES.SERVICES)
+  }
+
   const routeActiveSection = location.pathname === ROUTES.ABOUT
     ? 'about'
     : location.pathname === ROUTES.SERVICES || location.pathname.startsWith(`${ROUTES.SERVICES}/`)
@@ -157,35 +171,53 @@ export default function HomeHeader() {
           })}
         </nav>
 
-        <div className="site-header__actions">
-          {isLoggedIn ? (
-            <div className="account-menu" data-state={accountState} ref={accountMenuRef}>
-              <button
-                className="account-menu__trigger"
-                type="button"
-                aria-label={`Tài khoản ${user.fullName}`}
-                aria-expanded={accountState === 'open' || accountState === 'opening'}
-                aria-controls="account-panel"
-                onClick={toggleAccountMenu}
-                ref={accountTriggerRef}
-              >
-                <span className="account-menu__avatar" aria-hidden="true">{user.hoTen.trim().split(/\s+/).slice(-2).map(part => part[0]).join('')}</span>
-                <span className="account-menu__name">{user.hoTen}</span>
-                <span className="account-menu__chevron"><Chevron /></span>
-              </button>
-              <div className="account-menu__panel" id="account-panel" aria-hidden={accountState !== 'open'} inert={accountState !== 'open'}>
-                <Link to={ROUTES.PROFILE} onClick={closeAccountMenu}>Trang cá nhân</Link>
-                <Link to={ROUTES.PETS} onClick={closeAccountMenu}>Thú cưng của tôi</Link>
-                <Link to={ROUTES.BOOKINGS} onClick={closeAccountMenu}>Lịch đặt của tôi</Link>
-                <button type="button" onClick={logOut}>Đăng xuất</button>
+        <div className="site-header__tools">
+          <form className="header-search" role="search" aria-label="Tìm dịch vụ" onSubmit={searchServices}>
+            <input
+              type="search"
+              name="q"
+              aria-label="Tên dịch vụ cần tìm"
+              placeholder="Tìm kiếm dịch vụ..."
+              value={searchTerm}
+              onChange={(event) => setSearchTerm(event.target.value)}
+            />
+            <button type="submit" aria-label="Tìm kiếm dịch vụ">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" />
+              </svg>
+            </button>
+          </form>
+
+          <div className="site-header__actions">
+            {isLoggedIn ? (
+              <div className="account-menu" data-state={accountState} ref={accountMenuRef}>
+                <button
+                  className="account-menu__trigger"
+                  type="button"
+                  aria-label={`Tài khoản ${user.fullName}`}
+                  aria-expanded={accountState === 'open' || accountState === 'opening'}
+                  aria-controls="account-panel"
+                  onClick={toggleAccountMenu}
+                  ref={accountTriggerRef}
+                >
+                  <span className="account-menu__avatar" aria-hidden="true">{user.hoTen.trim().split(/\s+/).slice(-2).map(part => part[0]).join('')}</span>
+                  <span className="account-menu__name">{user.hoTen}</span>
+                  <span className="account-menu__chevron"><Chevron /></span>
+                </button>
+                <div className="account-menu__panel" id="account-panel" aria-hidden={accountState !== 'open'} inert={accountState !== 'open'}>
+                  <Link to={ROUTES.PROFILE} onClick={closeAccountMenu}>Trang cá nhân</Link>
+                  <Link to={ROUTES.PETS} onClick={closeAccountMenu}>Thú cưng của tôi</Link>
+                  <Link to={ROUTES.BOOKINGS} onClick={closeAccountMenu}>Lịch đặt của tôi</Link>
+                  <button type="button" onClick={logOut}>Đăng xuất</button>
+                </div>
               </div>
-            </div>
-          ) : (
-            <Link className="login-link" to={ROUTES.LOGIN}>Đăng nhập</Link>
-          )}
-          <button className="menu-toggle" type="button" aria-controls="primary-menu" aria-expanded={menuOpen} aria-label={menuOpen ? 'Đóng menu' : 'Mở menu'} onClick={() => setMenuOpen((open) => !open)}>
-            <span /><span /><span />
-          </button>
+            ) : (
+              <Link className="login-link" to={ROUTES.LOGIN}>Đăng nhập</Link>
+            )}
+            <button className="menu-toggle" type="button" aria-controls="primary-menu" aria-expanded={menuOpen} aria-label={menuOpen ? 'Đóng menu' : 'Mở menu'} onClick={() => setMenuOpen((open) => !open)}>
+              <span /><span /><span />
+            </button>
+          </div>
         </div>
       </div>
     </header>

@@ -1,6 +1,6 @@
 
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Clock3, ArrowUpRight } from 'lucide-react'
 
 import { useServices } from '../../features/catalog/hooks/useServices.js'
@@ -12,15 +12,22 @@ import { servicePhoto } from '../../features/catalog/data/servicePhotos.js'
 
 import '../../styles/services-meomeo.css'
 
+function normalizeSearch(value) {
+    return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().trim()
+}
+
 export default function ServicesPage() {
+    const [searchParams, setSearchParams] = useSearchParams()
+    const query = (searchParams.get('q') ?? '').trim()
+    const normalizedQuery = normalizeSearch(query)
     const { data, loading, error, retry } = useServices()
 
     const [category, setCategory] = useState('ALL')
 
     const services = (data ?? []).filter(
         (service) =>
-            category === 'ALL' ||
-            service.category === category,
+            (category === 'ALL' || service.category === category) &&
+            normalizeSearch(service.name ?? '').includes(normalizedQuery),
     )
 
     return (
@@ -47,6 +54,16 @@ export default function ServicesPage() {
             </header>
 
             {/* Bộ lọc dịch vụ */}
+            {query && (
+                <p className="catalog-search-summary" role="status">
+                    Kết quả tìm kiếm cho: <strong>“{query}”</strong>{' '}
+                    <button type="button" onClick={() => {
+                        setCategory('ALL')
+                        setSearchParams((params) => { params.delete('q'); return params })
+                    }}>Xóa tìm kiếm</button>
+                </p>
+            )}
+
             <div className="catalog-toolbar">
                 <div
                     className="catalog-filters"
@@ -211,7 +228,10 @@ export default function ServicesPage() {
                     <button
                         type="button"
                         className="catalog-button catalog-button--secondary"
-                        onClick={() => setCategory('ALL')}
+                        onClick={() => {
+                            setCategory('ALL')
+                            setSearchParams((params) => { params.delete('q'); return params })
+                        }}
                     >
                         Xem tất cả dịch vụ
                     </button>
