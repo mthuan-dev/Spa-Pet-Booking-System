@@ -92,7 +92,8 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("http://localhost:5173","https://spapet.ggff.net/"));
+        config.setAllowedOrigins(List.of("http://localhost:5173", frontendUrl,
+                "https://pet-spa-booking-system.vercel.app", "https://spapet.ggff.net"));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);

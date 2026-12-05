@@ -15,7 +15,7 @@ FROM eclipse-temurin:23-jre-noble AS runtime
 WORKDIR /app
 
 ENV TZ=Asia/Ho_Chi_Minh \
-    APP_FRONTEND_URL=https://pet-spa-booking-system.vercel.app \
+    APP_FRONTEND_URL=https://spapet.ggff.net \
     APP_UPLOAD_DIR=/app/uploads \
     APP_SEED_ENABLED=true \
     JAVA_TOOL_OPTIONS="-Xms64m -Xmx224m -Xss512k \
