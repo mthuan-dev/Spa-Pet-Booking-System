@@ -16,6 +16,7 @@ WORKDIR /app
 
 ENV TZ=Asia/Ho_Chi_Minh \
     APP_UPLOAD_DIR=/app/uploads \
+    APP_SEED_ENABLED=true \
     JAVA_TOOL_OPTIONS="-Xms64m -Xmx224m -Xss512k \
     -XX:+UseSerialGC \
     -XX:MaxMetaspaceSize=144m \
@@ -37,4 +38,4 @@ COPY --chown=10001:10001 uploads/ /app/uploads/
 USER 10001:10001
 EXPOSE 10000
 
-CMD ["sh", "-c", "exec java -jar /app/app.jar --server.address=0.0.0.0 --server.port=${PORT:-${SERVER_PORT:-10000}} --server.forward-headers-strategy=framework"]
+CMD ["sh", "-c", "exec java -jar /app/app.jar --server.address=0.0.0.0 --server.port=${PORT:-${SERVER_PORT:-10000}} --server.forward-headers-strategy=framework --spring.sql.init.mode=never"]
