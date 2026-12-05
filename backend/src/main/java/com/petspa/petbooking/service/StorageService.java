@@ -1,5 +1,11 @@
 package com.petspa.petbooking.service;
 
+import com.petspa.petbooking.entity.UploadedImage;
+import com.petspa.petbooking.repository.UploadedImageRepository;
+import org.springframework.core.io.ByteArrayResource;
+import org.springframework.core.io.FileSystemResource;
+import org.springframework.core.io.Resource;
+import org.springframework.dao.DataAccessException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -28,9 +34,11 @@ public class StorageService {
     private static final Set<String> ALLOWED_FOLDERS = Set.of("pets", "services");
 
     private final String uploadDir;
+    private final UploadedImageRepository images;
 
-    public StorageService(@Value("${app.upload-dir:uploads}") String uploadDir) {
+    public StorageService(@Value("${app.upload-dir:uploads}") String uploadDir, UploadedImageRepository images) {
         this.uploadDir = uploadDir;
+        this.images = images;
     }
 
     public String storeImage(MultipartFile file, String folder) {
@@ -40,45 +48,53 @@ public class StorageService {
         if (file.getSize() > MAX_IMAGE_BYTES) {
             throw badRequest("Ảnh tối đa 2 MB.");
         }
-        if (!ALLOWED_FOLDERS.contains(folder)) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Thư mục lưu ảnh không hợp lệ.");
-        }
-        Path target = null;
         try {
-            byte[] bytes = file.getBytes();
-            String extension = detectExtension(bytes);
-            if (extension == null) {
-                throw badRequest("Vui lòng chọn ảnh JPG, PNG hoặc WebP.");
-            }
-            if (!isDecodableImage(bytes)) {
-                throw badRequest("Nội dung tệp không phải ảnh hợp lệ.");
-            }
-
-            Path directory = UploadPaths.resolve(uploadDir).resolve(folder);
-            Files.createDirectories(directory);
-            String filename = UUID.randomUUID() + "." + extension;
-            target = directory.resolve(filename);
-            Files.write(target, bytes);
-            return "/uploads/" + folder + "/" + filename;
+            return storeImage(file.getBytes(), folder);
         } catch (IOException exception) {
-            if (target != null) {
-                try {
-                    Files.deleteIfExists(target);
-                } catch (IOException cleanupException) {
-                    exception.addSuppressed(cleanupException);
-                }
-            }
             throw new ResponseStatusException(
                     HttpStatus.INTERNAL_SERVER_ERROR, "Không thể lưu ảnh.", exception);
         }
+    }
+
+    public String storeImage(byte[] bytes, String folder) {
+        if (bytes == null || bytes.length == 0 || bytes.length > MAX_IMAGE_BYTES) {
+            throw badRequest("Ảnh không hợp lệ hoặc vượt quá 2 MB.");
+        }
+        if (!ALLOWED_FOLDERS.contains(folder)) {
+            throw badRequest("Thư mục lưu ảnh không hợp lệ.");
+        }
+        String extension = detectExtension(bytes);
+        if (extension == null || !isDecodableImage(bytes)) {
+            throw badRequest("Vui lòng chọn ảnh JPG, PNG hoặc WebP hợp lệ.");
+        }
+        String path = folder + "/" + UUID.randomUUID() + "." + extension;
+        images.save(new UploadedImage(path, bytes));
+        return "/uploads/" + path;
+    }
+
+    public Resource loadImage(String folder, String name) {
+        Path file = resolveImage("/uploads/" + folder + "/" + name, folder);
+        if (file == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+        var stored = images.findById(folder + "/" + name);
+        if (stored.isPresent()) {
+            return new ByteArrayResource(stored.get().getData());
+        }
+        // Images bundled with the application remain available at their existing URLs.
+        if (!Files.isRegularFile(file) || !Files.isReadable(file)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+        return new FileSystemResource(file);
     }
 
     public void deleteImage(String imagePath, String allowedFolder) {
         Path file = resolveImage(imagePath, allowedFolder);
         if (file == null) return;
         try {
+            images.deleteById(allowedFolder + "/" + file.getFileName());
             Files.deleteIfExists(file);
-        } catch (IOException | SecurityException exception) {
+        } catch (IOException | SecurityException | DataAccessException exception) {
             LOGGER.log(Level.WARNING, "Không thể xóa ảnh cũ: " + imagePath, exception);
         }
     }
@@ -152,8 +168,20 @@ public class StorageService {
     }
 
     private static boolean isDecodableImage(byte[] bytes) {
-        try (ByteArrayInputStream input = new ByteArrayInputStream(bytes)) {
-            return ImageIO.read(input) != null;
+        try (var input = ImageIO.createImageInputStream(new ByteArrayInputStream(bytes))) {
+            var readers = ImageIO.getImageReaders(input);
+            if (!readers.hasNext()) return false;
+            var reader = readers.next();
+            try {
+                reader.setInput(input, true, true);
+                int width = reader.getWidth(0);
+                int height = reader.getHeight(0);
+                if (width <= 0 || height <= 0 || width > 10000 || height > 10000
+                        || (long) width * height > 16_000_000) return false;
+                return reader.read(0) != null;
+            } finally {
+                reader.dispose();
+            }
         } catch (IOException exception) {
             return false;
         }
