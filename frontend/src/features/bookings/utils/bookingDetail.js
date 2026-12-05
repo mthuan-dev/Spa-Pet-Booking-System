@@ -21,7 +21,7 @@ export function getBookingActions(booking, now = Date.now()) {
   const holdExpired = Boolean(deadline && deadline.getTime() <= now)
 
   return {
-    canReschedule: isPending && !holdExpired,
+    canReschedule: isPending && isUnpaid && cashOnly && !holdExpired,
     canPay: isPending && isUnpaid && usesVnpay && !holdExpired,
     canCancel: isPending && isUnpaid && cashOnly,
     canReview,
