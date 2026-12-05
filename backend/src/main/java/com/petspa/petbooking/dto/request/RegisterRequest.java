@@ -16,9 +16,10 @@ public class RegisterRequest {
     @NotBlank
     String email;
     @NotBlank
-    @Size(min = 8)
+    @Size(min = 8, max = 72)
     String password;
     @NotBlank
+    @Size(max = 100)
     String fullname;
 
     String phone;

@@ -2,7 +2,7 @@ import { getSession } from '../features/auth/utils/session.js'
 import { BACKEND_ENDPOINT } from '../app/config/env.js'
 
 export async function bookingApi(path, options = {}) {
-  const token = getSession()
+  const token = path === '/services' ? null : getSession()
   const response = await fetch(`${BACKEND_ENDPOINT}/booking-data${path}`, {
     ...options,
     headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}), ...options.headers },

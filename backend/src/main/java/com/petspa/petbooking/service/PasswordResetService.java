@@ -1,11 +1,8 @@
 package com.petspa.petbooking.service;
 
-import com.petspa.petbooking.entity.NguoiDung;
+import com.petspa.petbooking.entity.enums.NhaCungCap;
 import com.petspa.petbooking.repository.NguoiDungRepository;
-import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -13,10 +10,9 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.security.SecureRandom;
 import java.time.LocalDateTime;
-import java.util.Base64;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Optional;
+import java.util.Locale;
 
 @Service
 @RequiredArgsConstructor
@@ -36,11 +32,18 @@ public class PasswordResetService {
     }
 
     public synchronized void forgotPassword(String email) {
+        email = email.trim().toLowerCase(Locale.ROOT);
+        expiryMap.entrySet().removeIf(entry -> {
+            if (entry.getValue().isBefore(LocalDateTime.now())) {
+                otpMap.remove(entry.getKey());
+                return true;
+            }
+            return false;
+        });
+        var user = nguoiDungRepository.findByEmail(email).orElse(null);
 
-        var user = nguoiDungRepository.findByEmail(email).get();
-
-        if (user == null ||
-                !"LOCAL".equals(String.valueOf(user.getNhaCungCap()))) {
+        if (user == null || user.getNhaCungCap() != NhaCungCap.LOCAL
+                || !Integer.valueOf(1).equals(user.getTrangThai())) {
             return;
         }
 
@@ -57,26 +60,28 @@ public class PasswordResetService {
             String otp,
             String newPassword
     ) {
-
+        email = email.trim().toLowerCase(Locale.ROOT);
         String savedOtp = otpMap.get(email);
 
         if (savedOtp == null || !savedOtp.equals(otp)) {
-            throw new IllegalArgumentException("OTP không hợp lệ");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "OTP không hợp lệ");
         }
 
         if (LocalDateTime.now().isAfter(expiryMap.get(email))) {
-            throw new IllegalArgumentException("OTP đã hết hạn");
+            otpMap.remove(email);
+            expiryMap.remove(email);
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "OTP đã hết hạn");
         }
 
-        var user = nguoiDungRepository.findByEmail(email).get();
+        var user = nguoiDungRepository.findByEmail(email).orElse(null);
 
-        if (user == null ||
-                !"LOCAL".equals(String.valueOf(user.getNhaCungCap()))) {
-            throw new IllegalArgumentException("Tài khoản không hợp lệ");
+        if (user == null || user.getNhaCungCap() != NhaCungCap.LOCAL
+                || !Integer.valueOf(1).equals(user.getTrangThai())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Tài khoản không hợp lệ");
         }
 
         if (newPassword == null || newPassword.length() < 8) {
-            throw new IllegalArgumentException("Mật khẩu quá ngắn");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Mật khẩu quá ngắn");
         }
 
         user.setMatKhau(passwordEncoder.encode(newPassword));

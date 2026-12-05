@@ -1,18 +1,12 @@
 package com.petspa.petbooking.security;
 
 import com.petspa.petbooking.dto.request.GoogleAuthenticationRequest;
-import com.petspa.petbooking.dto.request.RegisterRequest;
 import com.petspa.petbooking.dto.response.AuthenticationResponse;
-import com.petspa.petbooking.dto.response.NguoiDungResponse;
-import com.petspa.petbooking.entity.NguoiDung;
 import com.petspa.petbooking.service.AuthenticationService;
-import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import lombok.AllArgsConstructor;
-import lombok.NoArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
@@ -21,13 +15,13 @@ import org.springframework.security.web.authentication.AuthenticationSuccessHand
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 
 @Component
 public class Oauth2SuccessHandler implements AuthenticationSuccessHandler {
     @Autowired
     private AuthenticationService authenticationService;
+    @Autowired
+    private OAuth2HandoffService handoffs;
     @Value("${app.frontend-url:http://localhost:5173}")
     private String frontendUrl;
     @Override
@@ -44,20 +38,19 @@ public class Oauth2SuccessHandler implements AuthenticationSuccessHandler {
         user.setGoogleId(googleid);
         user.setEmail_verifed(Boolean.TRUE.equals(email_verified));
 
-       AuthenticationResponse userResponse = authenticationService.authenticateGoogle(user);
-       if(userResponse.isRequireLink())
-       {
-           HttpSession session = request.getSession();
-           session.setAttribute("LINK_EMAIL",email);
-           session.setAttribute("LINK_GOOGLEID",googleid);
-           response.sendRedirect(frontendUrl.replaceAll("/+$", "") + "/auth/link-google");
-           return;
-       }
-        String token = userResponse.getToken();
-        NguoiDungResponse nguoidung = userResponse.getUser();
-        Boolean Authenticated = userResponse.isAuthentication();
-        request.getSession().setAttribute("oauth2Result", userResponse);
-        response.sendRedirect(frontendUrl.replaceAll("/+$", "") + "/oauth2/callback");
+        try {
+            AuthenticationResponse result = authenticationService.authenticateGoogle(user);
+            HttpSession session = request.getSession(false);
+            String challenge = session == null ? null : (String) session.getAttribute("OAUTH2_APP_CHALLENGE");
+            String code = handoffs.issue(result, email, googleid, challenge);
+            if (session != null) {
+                session.invalidate();
+            }
+            String path = result.isRequireLink() ? "/auth/link-google" : "/oauth2/callback";
+            response.sendRedirect(frontendUrl.replaceAll("/+$", "") + path + "#code=" + code);
+        } catch (org.springframework.web.server.ResponseStatusException | IllegalArgumentException exception) {
+            response.sendRedirect(frontendUrl.replaceAll("/+$", "") + "/login?error=google");
+        }
 
     }
 }

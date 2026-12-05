@@ -16,6 +16,7 @@ WORKDIR /app
 
 ENV TZ=Asia/Ho_Chi_Minh \
     APP_FRONTEND_URL=https://spapet.ggff.net \
+    VNPAY_RETURN_URL=https://spapet.ggff.net/payment/vnpay/return \
     APP_UPLOAD_DIR=/app/uploads \
     APP_SEED_ENABLED=true \
     JAVA_TOOL_OPTIONS="-Xms64m -Xmx224m -Xss512k \

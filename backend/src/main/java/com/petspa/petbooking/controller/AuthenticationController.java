@@ -5,20 +5,19 @@ import com.petspa.petbooking.dto.request.*;
 import com.petspa.petbooking.dto.response.AuthenticationResponse;
 import com.petspa.petbooking.dto.response.IntrospectResponse;
 import com.petspa.petbooking.dto.response.NguoiDungResponse;
-import com.petspa.petbooking.entity.NguoiDung;
+import com.petspa.petbooking.security.OAuth2HandoffService;
 import com.petspa.petbooking.service.AuthenticationService;
 import com.petspa.petbooking.service.PasswordResetService;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpSession;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.text.ParseException;
 
@@ -28,58 +27,37 @@ import java.text.ParseException;
 @FieldDefaults(level = AccessLevel.PRIVATE,makeFinal = true)
 public class AuthenticationController {
     AuthenticationService authenticationService;
-     PasswordResetService passwordResetService;
+    PasswordResetService passwordResetService;
+    OAuth2HandoffService handoffs;
     @PostMapping("/login")
-    AuthenticationResponse authenticate(@RequestBody AuthenticationRequest request)
+    AuthenticationResponse authenticate(@Valid @RequestBody AuthenticationRequest request)
     {
        return authenticationService.Authenticated(request);
     }
     @PostMapping("/introspect")
-    IntrospectResponse authenticate(@RequestBody IntrospectRequest request) throws ParseException, JOSEException {
+    IntrospectResponse authenticate(@Valid @RequestBody IntrospectRequest request) throws ParseException, JOSEException {
         return authenticationService.introspect(request);
     }
     @PostMapping("/register")
-    NguoiDungResponse Register(@RequestBody RegisterRequest request){
-        System.out.println("DA VAO REGISTER");
+    NguoiDungResponse Register(@Valid @RequestBody RegisterRequest request){
         return authenticationService.Register(request);
     }
+    public record OAuth2Exchange(@NotBlank @Size(max = 128) String code,
+                                 @NotBlank @Size(min = 43, max = 43) String verifier) {}
+
     @PostMapping("/oauth2/exchange")
-    public AuthenticationResponse exchangeOAuth2(HttpServletRequest request) {
-
-        HttpSession session = request.getSession(false);
-
-        if (session == null) {
-            throw new ResponseStatusException(
-                    HttpStatus.UNAUTHORIZED,
-                    "Phiên đăng nhập không tồn tại"
-            );
-        }
-
-        synchronized (session) {
-            AuthenticationResponse result =
-                    (AuthenticationResponse) session.getAttribute("oauth2Result");
-
-            if (result == null) {
-                throw new ResponseStatusException(
-                        HttpStatus.UNAUTHORIZED,
-                        "Không tìm thấy thông tin đăng nhập"
-                );
-            }
-
-            session.removeAttribute("oauth2Result");
-
-            return result;
-        }
+    public AuthenticationResponse exchangeOAuth2(@Valid @RequestBody OAuth2Exchange request) {
+        return handoffs.exchange(request.code(), request.verifier());
     }
     @PostMapping("/forgot-password")
-    public String forgotPassword(@RequestBody ForgotPasswordRequest request) {
+    public String forgotPassword(@Valid @RequestBody ForgotPasswordRequest request) {
         passwordResetService.forgotPassword(request.getEmail());
 
         return "Nếu tài khoản hợp lệ, OTP sẽ được gửi";
     }
 
     @PostMapping("/reset-password")
-    public String resetPassword(@RequestBody ResetPasswordRequest request) {
+    public String resetPassword(@Valid @RequestBody ResetPasswordRequest request) {
         passwordResetService.resetPassword(
                 request.getEmail(),
                 request.getOtp(),
@@ -89,9 +67,8 @@ public class AuthenticationController {
         return "Đổi mật khẩu thành công";
     }
     @PostMapping("/link-account")
-    public NguoiDungResponse LinkAccount(HttpSession session,@RequestBody LinkAccountRequest request){
-        return authenticationService.LinkAccount(session,request);
-
+    public AuthenticationResponse LinkAccount(@Valid @RequestBody LinkAccountRequest request){
+        return handoffs.link(request.getCode(), request.getVerifier(), request.getPassword());
     }
 
 }

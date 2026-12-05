@@ -10,7 +10,7 @@ function authRequestInterceptor(config) {
     config.headers.Accept = 'application/json';
     
     // Read token from localStorage or sessionStorage
-    const token = getSession();
+    const token = config.skipAuth ? null : getSession();
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     } else {

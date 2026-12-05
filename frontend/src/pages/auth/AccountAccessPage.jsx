@@ -8,7 +8,6 @@ import AccountField from '../../features/auth/components/AccountField.jsx'
 import UserHeader from '../../layouts/components/UserHeader.jsx'
 import photo from '../../assets/images/editorial/portrait.jpg'
 import { loginDestination } from '~/features/auth/utils/loginDestination.js'
-import { BACKEND_ORIGIN } from '../../app/config/env.js'
 import '../../styles/account.css'
 
 export default function AccountAccessPage({ register = false }) {
@@ -26,7 +25,10 @@ export default function AccountAccessPage({ register = false }) {
   })
 
   const [errors, setErrors] = useState({})
-  const [message, setMessage] = useState('')
+  const [message, setMessage] = useState(() =>
+    new URLSearchParams(location.search).get('error') === 'google'
+      ? 'Không thể đăng nhập Google. Vui lòng thử lại hoặc đăng nhập bằng email.'
+      : '')
   const [busy, setBusy] = useState(false)
 
   // Trang cần quay lại sau khi đăng nhập
@@ -143,10 +145,16 @@ export default function AccountAccessPage({ register = false }) {
             </p>
 
             <h1>{register ? 'Tạo tài khoản' : 'Đăng nhập'}</h1>
-            <Link to={`${BACKEND_ORIGIN}/oauth2/authorization/google`}>
             <button
                 type="button"
                 className="account-google"
+                onClick={() => {
+                  setBusy(true)
+                  authService.startGoogleLogin().catch(() => {
+                    setMessage('Chưa mở được đăng nhập Google. Vui lòng thử lại.')
+                    setBusy(false)
+                  })
+                }}
                 disabled={busy}>
               <img
                   src="https://www.google.com/favicon.ico"
@@ -156,7 +164,6 @@ export default function AccountAccessPage({ register = false }) {
               />
               Đăng nhập bằng Google
             </button>
-          </Link>
             <div className="account-divider">
               <span>Hoặc</span>
             </div>

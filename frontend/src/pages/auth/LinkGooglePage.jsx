@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import {Link, useNavigate, useParams, useSearchParams} from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import {Link, useNavigate} from 'react-router-dom'
 import AccountField from '../../features/auth/components/AccountField.jsx'
 import UserHeader from '../../layouts/components/UserHeader.jsx'
 import photo from '../../assets/images/editorial/portrait.jpg'
@@ -11,11 +11,16 @@ export default function LinkGooglePage() {
     const { linkaccount } = useAuth()
     const navigate = useNavigate()
     const [password, setPassword] = useState('')
-    const [searchParams] = useSearchParams()
+    const [code] = useState(() => new URLSearchParams(window.location.hash.slice(1)).get('code'))
+    const [verifier] = useState(() => sessionStorage.getItem('oauth2_verifier'))
+    const [busy, setBusy] = useState(false)
     const [error, setError] = useState('')
     const [message, setMessage] = useState('')
-    const email = searchParams.get('email') || ''
-
+    useEffect(() => {
+        window.history.replaceState(null, '', window.location.pathname)
+        sessionStorage.removeItem('oauth2_verifier')
+        if (!code || !verifier) setError('Phiên liên kết đã hết hạn. Vui lòng đăng nhập Google lại.')
+    }, [code, verifier])
 
     const update = (e) => {
         setPassword(e.target.value)
@@ -30,17 +35,17 @@ export default function LinkGooglePage() {
             setError('Vui lòng nhập mật khẩu hiện tại')
             return
         }
-        console.log(password)
-        const authenticatedUser = await linkaccount(password);
-        if(authenticatedUser!=null) {
-            console.log(authenticatedUser)
+        setBusy(true)
+        try {
+            const authenticatedUser = await linkaccount(password, code, verifier);
             navigate(
-                loginDestination(authenticatedUser, "/login"),
+                loginDestination(authenticatedUser),
                 {replace: true}
             );
-        }
-        else{
-            setError("Mật khẩu không đúng")
+        } catch (err) {
+            setError(err.message || 'Không thể liên kết tài khoản. Vui lòng đăng nhập Google lại.')
+        } finally {
+            setBusy(false)
         }
     }
 
@@ -89,7 +94,7 @@ export default function LinkGooglePage() {
                     </div>
 
                     <form noValidate onSubmit={submit}>
-                        <fieldset>
+                        <fieldset disabled={busy || !code || !verifier}>
 
                             <AccountField
                                 name="password"
@@ -118,7 +123,7 @@ export default function LinkGooglePage() {
                                 type="submit"
                                 className="account-primary"
                             >
-                                Xác minh và liên kết
+                                {busy ? 'Đang xác minh…' : 'Xác minh và liên kết'}
                             </button>
 
                         </fieldset>

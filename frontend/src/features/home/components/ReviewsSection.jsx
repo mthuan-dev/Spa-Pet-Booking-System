@@ -16,7 +16,7 @@ function StarRating({ rating }) {
 
 export default function ReviewsSection() {
   const { data: reviews = [], isPending, isError, refetch } = useQuery({
-    queryKey: ['public-reviews'], queryFn: () => api.get('/public/reviews'),
+    queryKey: ['public-reviews'], queryFn: () => api.get('/public/reviews', { skipAuth: true }),
   }, queryClient)
   return (
     <section className="reviews-section page-gutter" aria-labelledby="reviews-title">

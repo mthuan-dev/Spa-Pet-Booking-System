@@ -25,9 +25,10 @@ export function AuthProvider({ children }) {
 
         return user
     }
-    async function linkaccount(password){
-        const user = await authService.link(password);
-
+    async function linkaccount(password, code, verifier){
+        const user = await authService.link(password, code, verifier);
+        queryClient.clear()
+        setUser(user)
         return user
     }
     async function logout() {

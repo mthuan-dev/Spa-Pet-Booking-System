@@ -16,11 +16,13 @@ public interface NguoidungMapper {
     @Mapping(target = "maNguoiDung", ignore = true)
     @Mapping(target = "ngayTao", ignore = true)
     @Mapping(target = "ngayCapNhat", ignore = true)
+    @Mapping(target = "forgotPassword", ignore = true)
     NguoiDung toUser(NguoiDungCreationRequest request);
 
     @Mapping(target = "maNguoiDung", ignore = true)
     @Mapping(target = "ngayTao", ignore = true)
     @Mapping(target = "ngayCapNhat", ignore = true)
+    @Mapping(target = "forgotPassword", ignore = true)
     // Bỏ qua null thay vì gán null vào (UPDATE)
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     void updateUser(@MappingTarget NguoiDung user, NguoiDungUpdateRequest request);

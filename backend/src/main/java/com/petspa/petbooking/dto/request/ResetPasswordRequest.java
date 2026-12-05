@@ -1,5 +1,9 @@
 package com.petspa.petbooking.dto.request;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
@@ -9,7 +13,13 @@ import lombok.experimental.FieldDefaults;
 @Builder
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class ResetPasswordRequest {
+    @NotBlank
+    @Email
     String email;
+    @NotBlank
+    @Pattern(regexp = "\\d{6}")
     String otp;
+    @NotBlank
+    @Size(min = 8, max = 72)
     String newPassword;
 }
