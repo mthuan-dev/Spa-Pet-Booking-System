@@ -16,7 +16,19 @@ WORKDIR /app
 
 ENV TZ=Asia/Ho_Chi_Minh \
     APP_UPLOAD_DIR=/app/uploads \
-    JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=60.0 -XX:+ExitOnOutOfMemoryError -Djava.awt.headless=true"
+    JAVA_TOOL_OPTIONS="-Xms64m -Xmx224m -Xss512k \
+    -XX:+UseSerialGC \
+    -XX:MaxMetaspaceSize=144m \
+    -XX:ReservedCodeCacheSize=32m \
+    -XX:MaxDirectMemorySize=32m \
+    -XX:ActiveProcessorCount=2 \
+    -XX:+ExitOnOutOfMemoryError \
+    -Djava.awt.headless=true" \
+    SERVER_TOMCAT_THREADS_MAX=20 \
+    SERVER_TOMCAT_THREADS_MINSPARE=2 \
+    SPRING_DATASOURCE_HIKARI_MAXIMUMPOOLSIZE=3 \
+    SPRING_DATASOURCE_HIKARI_MINIMUMIDLE=1 \
+    SPRING_DATA_REDIS_REPOSITORIES_ENABLED=false
 
 RUN mkdir -p /app/uploads && chown 10001:10001 /app /app/uploads
 COPY --from=build --chown=10001:10001 /build/target/pet-spa-booking-*.jar /app/app.jar
