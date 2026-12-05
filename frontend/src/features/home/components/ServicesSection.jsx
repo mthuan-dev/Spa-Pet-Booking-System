@@ -42,10 +42,6 @@ export default function ServicesSection() {
                     />
                 </div>
 
-                <p className="home-services__intro">
-                    Chọn buổi chăm vừa với bộ lông, tính cách
-                    và lịch sinh hoạt của thú cưng.
-                </p>
             </div>
 
             {/* Loading */}
