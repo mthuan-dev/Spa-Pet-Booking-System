@@ -1,0 +1,615 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Mali:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@700;800&display=swap');
+/* ================= DESIGN SYSTEM ================= */
+
+.home-services {
+    --hs-yellow: #fbc551;
+    --hs-cream: #fff0cc;
+    --hs-dark: #2f2e27;
+    --hs-muted: #746e60;
+    --hs-border: #e8e3d9;
+
+    --hs-heading: 'Mali', cursive;
+    --hs-body: 'Be Vietnam Pro', sans-serif;
+
+    padding-top: 64px;
+    padding-bottom: 64px;
+
+    color: var(--hs-dark);
+    font-family: var(--hs-body);
+}
+
+.home-services *,
+.home-services *::before,
+.home-services *::after {
+    box-sizing: border-box;
+}
+
+/* ================= SECTION HEADING ================= */
+
+.home-services .home-services__heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+
+    margin-bottom: 40px;
+}
+
+.home-services__title {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.home-services__title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.home-services .home-services__title h2 {
+    margin: 0;
+
+    font-family: 'Playpen Sans', cursive !important;
+    font-size: clamp(32px, 4vw, 54px);
+    font-weight: 800 !important;
+    line-height: 1.2;
+    letter-spacing: -1px;
+
+    color: var(--hs-dark);
+}
+
+/* chỉ chữ boss có gạch */
+.home-services .home-services__title h2 span {
+    position: relative !important;
+    display: inline-block !important;
+    z-index: 1;
+}
+
+.home-services .home-services__title h2 span {
+    position: relative !important;
+    display: inline-block !important;
+    isolation: isolate;
+}
+
+.home-services .home-services__title h2 span::after {
+    content: "";
+    position: absolute;
+
+    left: -5px;
+    right: -5px;
+    bottom: 3px;
+
+    height: 12px;
+    background: #fbc551;
+
+    border-radius: 65% 20% 55% 15%;
+    transform: rotate(-3deg);
+
+    z-index: -1;
+}
+
+/* icon mèo */
+.home-services__cat {
+    flex-shrink: 0;
+    color: #b5892f;
+    transform: translateY(2px);
+}
+
+/* Mô tả section */
+
+.home-services .home-services__intro {
+    max-width: 440px;
+
+    margin: 0;
+
+    font-family: var(--hs-body);
+    font-size: 14px;
+    font-weight: 400;
+
+    line-height: 1.8;
+    color: var(--hs-muted);
+}
+
+/* ================= SERVICE GRID ================= */
+
+.home-services__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    column-gap: 44px;
+    row-gap: 32px;
+}
+
+/* Không tạo card đóng khung */
+
+.home-service-item {
+    display: grid;
+
+    grid-template-columns:
+        minmax(120px, 40%)
+        minmax(0, 1fr);
+
+    align-items: start;
+    gap: 24px;
+
+    min-width: 0;
+
+    padding: 0 0 28px;
+
+    border-bottom: 1px solid var(--hs-border);
+}
+
+/* ================= IMAGE ================= */
+
+.home-service-photo {
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 4 / 5;
+
+    overflow: hidden;
+
+    background: var(--hs-cream);
+    border-radius: 12px;
+
+    text-decoration: none;
+}
+
+.home-service-photo img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 0.35s ease;
+}
+
+.home-service-photo:hover img {
+    transform: scale(1.035);
+}
+
+/* Ảnh dự phòng */
+
+.home-service-placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    height: 100%;
+
+    color: #b38a3b;
+    background: var(--hs-cream);
+}
+
+.home-service-placeholder svg:last-child {
+    transform: rotate(-15deg);
+}
+
+/* ================= CONTENT ================= */
+
+.home-service-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+    min-height: 100%;
+
+    padding: 4px 0;
+}
+
+/* Loại dịch vụ */
+
+.home-service-category {
+    margin-bottom: 8px;
+
+    color: #93702b;
+
+    font-family: var(--hs-body);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* Tên dịch vụ */
+
+.home-services .home-service-name {
+    margin: 0 0 12px;
+
+    font-family: var(--hs-heading) !important;
+    font-size: clamp(21px, 2vw, 28px);
+    font-weight: 700 !important;
+
+    line-height: 1.4;
+    letter-spacing: -0.3px;
+
+    color: var(--hs-dark);
+
+    overflow-wrap: anywhere;
+}
+
+.home-service-name a {
+    color: inherit;
+    font-family: inherit;
+    text-decoration: none;
+}
+
+.home-service-name a:hover {
+    color: #987129;
+}
+
+/* Mô tả */
+
+.home-services .home-service-description {
+    display: -webkit-box;
+
+    margin: 0 0 16px;
+
+    color: var(--hs-muted);
+
+    font-family: var(--hs-body);
+    font-size: 13px;
+    font-weight: 400;
+
+    line-height: 1.8;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+/* ================= META ================= */
+
+.home-service-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    margin-bottom: 18px;
+
+    font-family: var(--hs-body);
+    font-size: 11px;
+    font-weight: 400;
+
+    color: var(--hs-muted);
+}
+
+.home-service-meta > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.home-service-meta svg {
+    flex-shrink: 0;
+}
+
+.home-service-meta-dot {
+    width: 3px;
+    height: 3px;
+
+    border-radius: 50%;
+    background: #b6aa90;
+}
+
+/* ================= DETAIL LINK ================= */
+
+.home-services .home-service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    align-self: flex-start;
+
+    margin-top: auto;
+    padding: 8px 0;
+
+    min-height: 44px;
+
+    background: transparent;
+    border: none;
+
+    font-family: var(--hs-body);
+    font-size: 13px;
+    font-weight: 600;
+
+    color: var(--hs-dark);
+
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Dấu chân mèo */
+
+.home-service-link svg:first-child {
+    color: #a57b30;
+    flex-shrink: 0;
+
+    transform: rotate(-12deg);
+
+    transition: transform 0.2s ease;
+}
+
+/* Gạch vàng dưới chữ */
+
+.home-service-link span {
+    position: relative;
+    isolation: isolate;
+
+    display: inline-block;
+}
+
+.home-service-link span::after {
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+
+    height: 6px;
+
+    background: var(--hs-yellow);
+    border-radius: 45% 15% 35% 15%;
+
+    transform: rotate(-1.5deg);
+
+    transition: height 0.2s ease;
+}
+
+/* Mũi tên */
+
+.home-service-link svg:last-child {
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.home-service-link:hover svg:first-child {
+    transform: rotate(8deg);
+}
+
+.home-service-link:hover svg:last-child {
+    transform: translateX(3px);
+}
+
+.home-service-link:hover span::after {
+    height: 9px;
+}
+
+/* ================= VIEW ALL ================= */
+
+.home-services__footer {
+    display: flex;
+    justify-content: center;
+
+    margin-top: 36px;
+}
+
+.home-services .home-services__all {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 16px;
+
+    min-height: 46px;
+    padding: 12px 24px;
+
+    background: var(--hs-yellow);
+    color: var(--hs-dark);
+
+    border-radius: 8px;
+
+    font-family: var(--hs-body);
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: background-color 0.2s ease;
+}
+
+.home-services__all:hover {
+    background: #efb743;
+}
+
+.home-services__all svg {
+    transition: transform 0.2s ease;
+}
+
+.home-services__all:hover svg {
+    transform: translateX(3px);
+}
+
+/* ================= LOADING / ERROR ================= */
+
+.home-services__status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    min-height: 180px;
+
+    color: var(--hs-muted);
+    font-size: 14px;
+    text-align: center;
+}
+
+.home-services__status svg {
+    color: #a57b30;
+}
+
+.home-services__status button {
+    padding: 10px 20px;
+
+    color: var(--hs-dark);
+    background: var(--hs-yellow);
+
+    border: none;
+    border-radius: 6px;
+
+    font-family: var(--hs-body);
+    cursor: pointer;
+}
+
+/* ================= ACCESSIBILITY ================= */
+
+.home-services a:focus-visible,
+.home-services button:focus-visible {
+    outline: 2px solid var(--hs-dark);
+    outline-offset: 4px;
+}
+
+/* ================= TABLET ================= */
+
+@media (max-width: 1100px) {
+    .home-services__grid {
+        column-gap: 28px;
+        row-gap: 26px;
+    }
+
+    .home-service-item {
+        grid-template-columns:
+            minmax(110px, 37%)
+            minmax(0, 1fr);
+
+        gap: 18px;
+    }
+
+    .home-services .home-service-name {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 900px) {
+    .home-services__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-service-item {
+        grid-template-columns:
+            minmax(0, 200px)
+            minmax(0, 1fr);
+
+        gap: 26px;
+    }
+
+    .home-service-photo {
+        aspect-ratio: 1 / 1;
+    }
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 640px) {
+    .home-services {
+        padding-top: 36px;
+        padding-bottom: 40px;
+    }
+
+    .home-services .home-services__heading {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 14px;
+        margin-bottom: 28px;
+    }
+
+    .home-services__title {
+        gap: 12px;
+    }
+
+    .home-services__cat {
+        width: 32px;
+        height: 32px;
+    }
+
+    .home-services .home-services__intro {
+        font-size: 13px;
+    }
+
+    .home-service-item {
+        grid-template-columns:
+            minmax(100px, 37%)
+            minmax(0, 1fr);
+
+        gap: 16px;
+        padding-bottom: 24px;
+    }
+
+    .home-service-photo {
+        aspect-ratio: 3 / 4;
+        border-radius: 9px;
+    }
+
+    .home-services .home-service-name {
+        font-size: 20px;
+        margin-bottom: 8px;
+    }
+
+    .home-services .home-service-description {
+        font-size: 12px;
+        margin-bottom: 12px;
+    }
+
+    .home-service-meta {
+        font-size: 10px;
+        margin-bottom: 8px;
+    }
+
+    .home-services .home-service-link {
+        font-size: 12px;
+        gap: 7px;
+    }
+
+    .home-service-link svg:first-child {
+        width: 15px;
+    }
+}
+
+@media (max-width: 360px) {
+    .home-service-item {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .home-service-photo {
+        aspect-ratio: 5 / 3;
+    }
+}
+
+/* ================= REDUCED MOTION ================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .home-services *,
+    .home-services *::before,
+    .home-services *::after {
+        transition: none;
+        animation: none;
+    }
+
+    .home-service-photo:hover img {
+        transform: none;
+    }
+
+    .home-service-link:hover svg:last-child,
+    .home-services__all:hover svg {
+        transform: none;
+    }
+}

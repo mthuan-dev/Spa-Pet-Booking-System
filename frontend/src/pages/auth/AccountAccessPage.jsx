@@ -187,15 +187,8 @@ export default function AccountAccessPage({ register = false }) {
 
                 {!register && (
                     <>
-                      <label className="account-check">
-                        <input
-                            type="checkbox"
-                            name="remember"
-                            checked={form.remember}
-                            onChange={update}
-                        />
-                        {' '}Ghi nhớ đăng nhập trên thiết bị này
-                      </label>
+
+
 
                       <Link
                           className="access-forgot-link"

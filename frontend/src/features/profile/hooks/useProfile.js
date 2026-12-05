@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from '../../../app/providers/AuthProvider.jsx'
 import { profileService } from '../api/profileService.js'
+import {updateStoredUser} from "~/features/auth/utils/session.js";
 
 export function useProfile() {
   const { user, setUser } = useAuth()
@@ -47,11 +48,13 @@ export function useProfile() {
       setForm(p)
       setEditing(false)
 
-      setUser(prev => ({
-        ...prev,
+      const updatedUser = {
+        ...user,
         hoTen: p.fullName,
         soDienThoai: p.phone,
-      }))
+      }
+      setUser(updatedUser)
+      updateStoredUser(updatedUser)
 
       setMessage('Đã cập nhật thông tin của bạn.')
     } catch (err) {

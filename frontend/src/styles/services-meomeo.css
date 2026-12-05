@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Mali:wght@400;500;600;700&display=swap');
 
 /* ================= DESIGN SYSTEM ================= */
@@ -10,19 +9,14 @@
     --service-cream: #fffdf7;
     --service-muted: #746e60;
     --service-border: #e8e3d9;
-
     --service-heading-font: 'Mali', cursive;
     --service-body-font: 'Be Vietnam Pro', sans-serif;
-
     width: 100%;
     max-width: 1200px;
-
     margin: 0 auto;
     padding: 30px 28px 64px;
-
     background: transparent;
     color: var(--service-dark);
-
     font-family: var(--service-body-font);
 }
 
@@ -46,23 +40,17 @@
 
 .meomeo-services .catalog-heading {
     position: relative;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 36px;
-
     min-height: 240px;
-
     margin: 0 0 32px;
     padding: 24px 0 36px;
-
     background: transparent;
-
     border: none;
     border-radius: 0;
     box-shadow: none;
-
     overflow: visible;
 }
 
@@ -76,9 +64,7 @@
 .meomeo-services .catalog-heading-content {
     position: relative;
     z-index: 1;
-
     flex: 1;
-
     min-width: 0;
     max-width: 760px;
 }
@@ -87,13 +73,10 @@
 
 .meomeo-services .catalog-heading h1 {
     margin: 0 0 22px;
-
     color: var(--service-dark);
-
     font-family: var(--service-heading-font);
     font-size: clamp(38px, 4.8vw, 62px);
     font-weight: 700;
-
     line-height: 1.4;
     letter-spacing: -1.6px;
 }
@@ -102,27 +85,20 @@
 
 .meomeo-services .catalog-heading h1 span {
     position: relative;
-
     display: inline-block;
     isolation: isolate;
 }
 
 .meomeo-services .catalog-heading h1 span::after {
     content: '';
-
     position: absolute;
     z-index: -1;
-
     left: -4px;
     right: -4px;
     bottom: 7px;
-
     height: 13px;
-
     background: var(--service-yellow);
-
     border-radius: 45% 15% 35% 15%;
-
     transform: rotate(-2deg);
 }
 
@@ -130,15 +106,11 @@
 
 .meomeo-services .catalog-heading p {
     max-width: 500px;
-
     margin: 0;
-
     color: var(--service-muted);
-
     font-family: var(--service-body-font);
     font-size: 14px;
     font-weight: 400;
-
     line-height: 1.9;
 }
 
@@ -148,23 +120,17 @@
     display: flex;
     justify-content: center;
     align-items: center;
-
     flex-shrink: 0;
-
     width: clamp(140px, 20vw, 230px);
-
     padding: 0;
     margin-right: 30px;
-
     background: transparent;
 }
 
 .meomeo-services .catalog-cat {
     display: block;
-
     width: 100%;
     height: auto;
-
     overflow: visible;
 }
 
@@ -176,16 +142,12 @@
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 16px;
-
     margin: 0 0 30px;
     padding: 0;
-
     background: transparent;
-
     border: none;
     border-bottom: 1px solid var(--service-border);
     border-radius: 0;
-
     box-shadow: none;
 }
 
@@ -194,12 +156,9 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 28px;
-
     padding: 0;
     margin: 0;
-
     background: transparent;
-
     border: none;
     border-radius: 0;
 }
@@ -208,29 +167,20 @@
 
 .meomeo-services .catalog-filters button {
     position: relative;
-
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     min-height: 48px;
-
     padding: 10px 2px;
-
     background: transparent;
     color: var(--service-muted);
-
     border: none;
     border-radius: 0;
-
     font-size: 13px;
     font-weight: 500;
-
     cursor: pointer;
     white-space: nowrap;
-
     box-shadow: none;
-
     transition: color 0.2s ease;
 }
 
@@ -246,9 +196,7 @@
 button[aria-pressed='true'] {
     background: transparent;
     color: var(--service-dark);
-
     border: none;
-
     font-weight: 600;
 }
 
@@ -258,15 +206,11 @@ button[aria-pressed='true'] {
 
 .meomeo-services .catalog-filters button::after {
     content: '';
-
     position: absolute;
-
     left: 0;
     right: 0;
     bottom: 0;
-
     height: 3px;
-
     background: transparent;
     border-radius: 2px;
 }
@@ -280,7 +224,6 @@ button[aria-pressed='true']::after {
 
 .meomeo-services .catalog-count {
     color: var(--service-muted);
-
     font-size: 12px;
     font-weight: 400;
 }
@@ -289,14 +232,10 @@ button[aria-pressed='true']::after {
 
 .meomeo-services .catalog-grid {
     display: grid;
-
     grid-template-columns: repeat(2, minmax(0, 1fr));
-
     align-items: stretch;
-
     column-gap: 40px;
     row-gap: 46px;
-
     margin: 0;
 }
 
@@ -304,22 +243,15 @@ button[aria-pressed='true']::after {
 
 .meomeo-services .catalog-item {
     position: relative;
-
     display: flex;
     flex-direction: column;
-
     min-width: 0;
-
     padding: 0 0 22px;
     margin: 0;
-
     background: transparent;
-
     border: none;
     border-radius: 0;
-
     box-shadow: none;
-
     overflow: visible;
     transform: none;
 }
@@ -340,24 +272,16 @@ button[aria-pressed='true']::after {
 
 .meomeo-services .catalog-photo {
     position: relative;
-
     display: block;
-
     width: 100%;
     height: auto;
-
     aspect-ratio: 5 / 3;
-
     padding: 0;
     margin: 0;
-
     background: var(--service-yellow-soft);
-
     border: none;
     border-radius: 10px;
-
     box-shadow: none;
-
     overflow: hidden;
     text-decoration: none;
 }
@@ -369,27 +293,19 @@ button[aria-pressed='true']::after {
 
 .meomeo-services .catalog-photo img {
     display: block;
-
     width: 100%;
     height: 100%;
     max-width: none;
-
     padding: 0;
     margin: 0;
-
     object-fit: cover;
     object-position: center;
-
     background: transparent;
-
     border: none;
     border-radius: 0;
-
     filter: none;
     box-shadow: none;
-
     transform: none;
-
     transition: transform 0.3s ease;
 }
 
@@ -402,10 +318,9 @@ button[aria-pressed='true']::after {
 .meomeo-services .catalog-item-content {
     display: flex;
     flex-direction: column;
-
     flex: 1;
+    width: 100%;
     min-width: 0;
-
     padding: 18px 0 0;
 }
 
@@ -417,7 +332,6 @@ button[aria-pressed='true']::after {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 10px;
-
     margin-bottom: 10px;
 }
 
@@ -425,17 +339,12 @@ button[aria-pressed='true']::after {
 
 .meomeo-services .catalog-category {
     display: inline-block;
-
     margin: 0;
     padding: 0;
-
     background: transparent;
-
     border: none;
     border-radius: 0;
-
     color: #8b6721;
-
     font-size: 11px;
     font-weight: 500;
 }
@@ -451,9 +360,7 @@ button[aria-pressed='true']::after {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-
     color: var(--service-muted);
-
     font-size: 12px;
     font-weight: 400;
 }
@@ -462,34 +369,26 @@ button[aria-pressed='true']::after {
 
 .meomeo-services .catalog-item-heading {
     display: block;
-
     margin: 0 0 10px;
     padding: 0;
-
     background: transparent;
     border: none;
 }
 
 .meomeo-services .catalog-item-heading h2 {
     margin: 0;
-
     color: var(--service-dark);
-
     font-family: var(--service-heading-font);
     font-size: clamp(24px, 2.5vw, 30px);
     font-weight: 700;
-
     line-height: 1.5;
     letter-spacing: -0.5px;
-
     overflow-wrap: anywhere;
 }
 
 .meomeo-services .catalog-item-heading h2 a {
     color: inherit;
-
     font-family: inherit;
-
     text-decoration: none;
     text-underline-offset: 6px;
     text-decoration-color: var(--service-yellow);
@@ -504,23 +403,16 @@ button[aria-pressed='true']::after {
 
 .meomeo-services .catalog-description {
     display: -webkit-box;
-
     min-height: 48px;
-
-    margin: 0 0 22px;
+    margin: 0 0 20px;
     padding: 0;
-
     color: var(--service-muted);
-
     font-family: var(--service-body-font);
     font-size: 13px;
     font-weight: 400;
-
     line-height: 1.9;
-
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
-
     overflow: hidden;
     overflow-wrap: anywhere;
 }
@@ -529,109 +421,122 @@ button[aria-pressed='true']::after {
 
 .meomeo-services .catalog-item-bottom {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 18px;
-
-    margin-top: auto;
-    padding: 17px 0 0;
-
+    gap: 12px;
+    width: 100%;
+    max-width: none;
+    align-self: stretch;
+    margin: auto 0 0;
+    padding: 18px 0 0;
     background: transparent;
-
     border: none;
     border-top: 1px solid var(--service-border);
+    border-radius: 0;
+    box-shadow: none;
 }
-
-/* Giá tiền */
 
 .meomeo-services .catalog-price {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    align-items: flex-start;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    min-width: 0;
 }
 
 .meomeo-services .catalog-price > span {
     color: var(--service-muted);
-
-    font-size: 11px;
+    font-family: var(--service-body-font);
+    font-size: 12px;
     font-weight: 400;
 }
 
 .meomeo-services .catalog-price strong {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--service-dark);
-
     font-family: var(--service-body-font);
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 700;
-
-    line-height: 1.4;
+    font-style: normal;
+    line-height: 1.3;
     letter-spacing: -0.6px;
-
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
-/* ================= DETAIL LINK ================= */
+/* ================= DETAIL BUTTON ================= */
 
-/* Link tối giản thay cho button đóng khung */
-
-.meomeo-services .catalog-link {
+.meomeo-services .catalog-item-bottom .catalog-link {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    align-self: flex-end;
+    flex: 0 0 auto;
     gap: 8px;
-
-    min-height: 40px;
-
-    padding: 8px 0;
+    height: 44px;
+    min-height: 44px;
     margin: 0;
-
-    background: transparent;
+    padding: 0 14px;
+    background: var(--service-yellow-soft);
     color: var(--service-dark);
-
-    border: none;
-    border-radius: 0;
-
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: var(--service-body-font);
     font-size: 13px;
     font-weight: 600;
-
+    line-height: 1.2;
+    text-decoration: none;
     white-space: nowrap;
-
-    text-decoration: underline;
-    text-decoration-color: var(--service-yellow);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 6px;
-
     box-shadow: none;
-
-    transition: text-decoration-color 0.2s ease;
+    transition: background-color 0.2s ease;
 }
 
-.meomeo-services .catalog-link::before,
-.meomeo-services .catalog-link::after {
-    content: none;
+/* Icon mèo và dấu chân: nét đơn sắc, không dùng emoji */
+.meomeo-services .catalog-item-bottom .catalog-link::before,
+.meomeo-services .catalog-item-bottom .catalog-link::after {
+    content: '';
+    position: static;
+    display: block;
+    flex: 0 0 auto;
+    background: transparent no-repeat center / contain;
+    pointer-events: none;
 }
 
-.meomeo-services .catalog-link svg {
-    flex-shrink: 0;
-
-    transition: transform 0.2s ease;
+.meomeo-services .catalog-item-bottom .catalog-link::before {
+    width: 19px;
+    height: 19px;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%238b6721%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4.5%2011%203.5%204%209%207a12%2012%200%200%201%206%200l5.5-3-1%207c1%201.4%201.5%202.8%201.5%204.2C21%2019%2017%2021%2012%2021S3%2019%203%2015.2c0-1.4.5-2.8%201.5-4.2Z%22%2F%3E%3Cpath%20d%3D%22M7.5%2013.5q1-1.5%202%200m5%200q1-1.5%202%200M11%2016l1%201%201-1M12%2017q-1%202-2.5%201M12%2017q1%202%202.5%201M1.5%2015l4%201M18.5%2016l4-1%22%2F%3E%3C%2Fsvg%3E");
 }
 
-.meomeo-services .catalog-link:hover {
-    background: transparent;
+.meomeo-services .catalog-item-bottom .catalog-link::after {
+    width: 13px;
+    height: 13px;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%238b6721%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cellipse%20cx%3D%224.8%22%20cy%3D%229%22%20rx%3D%222.2%22%20ry%3D%222.8%22%20transform%3D%22rotate%28-25%204.8%209%29%22%2F%3E%3Cellipse%20cx%3D%229.5%22%20cy%3D%225.7%22%20rx%3D%222.2%22%20ry%3D%222.9%22%2F%3E%3Cellipse%20cx%3D%2214.5%22%20cy%3D%225.7%22%20rx%3D%222.2%22%20ry%3D%222.9%22%2F%3E%3Cellipse%20cx%3D%2219.2%22%20cy%3D%229%22%20rx%3D%222.2%22%20ry%3D%222.8%22%20transform%3D%22rotate%2825%2019.2%209%29%22%2F%3E%3Cpath%20d%3D%22M12%2011c-2.5%200-3.5%202.7-5.7%204.5-3.3%202.7-.8%206%202.6%204.7%202.1-.8%204.1-.8%206.2%200%203.4%201.3%205.9-2%202.6-4.7C15.5%2013.7%2014.5%2011%2012%2011Z%22%2F%3E%3C%2Fsvg%3E");
+    transform: rotate(-12deg);
+}
+
+/* Ẩn mũi tên JSX cũ để nút không có quá nhiều icon */
+.meomeo-services .catalog-item-bottom .catalog-link > svg {
+    display: none;
+}
+
+.meomeo-services .catalog-item-bottom .catalog-link:hover {
+    background: var(--service-yellow);
     color: var(--service-dark);
-
-    border: none;
-
-    text-decoration: underline;
-    text-decoration-color: var(--service-dark);
-
+    text-decoration: none;
     transform: none;
 }
 
-.meomeo-services .catalog-link:hover svg {
-    transform: translate(2px, -2px);
+.meomeo-services .catalog-item-bottom .catalog-link:focus-visible {
+    outline: 2px solid var(--service-dark);
+    outline-offset: 3px;
 }
 
 /* ================= EMPTY / LOADING STATE ================= */
@@ -642,31 +547,23 @@ button[aria-pressed='true']::after {
     align-items: center;
     justify-content: center;
     gap: 15px;
-
     min-height: 320px;
-
     padding: 36px 24px;
-
     background: var(--service-cream);
-
     border: none;
     border-radius: 14px;
-
     box-shadow: none;
     text-align: center;
 }
 
 .meomeo-services .catalog-empty-mascot {
     width: 120px;
-
     margin: 0 auto 8px;
 }
 
 .meomeo-services .catalog-state h2 {
     margin: 0;
-
     color: var(--service-dark);
-
     font-family: var(--service-heading-font);
     font-size: 27px;
     font-weight: 700;
@@ -675,11 +572,8 @@ button[aria-pressed='true']::after {
 
 .meomeo-services .catalog-state p {
     max-width: 400px;
-
     margin: 0 0 8px;
-
     color: var(--service-muted);
-
     font-size: 13px;
     line-height: 1.9;
 }
@@ -691,34 +585,24 @@ button[aria-pressed='true']::after {
     align-items: center;
     justify-content: center;
     gap: 8px;
-
     min-height: 44px;
-
     padding: 12px 18px;
-
     background: var(--service-yellow);
     color: var(--service-dark);
-
     border: 1px solid var(--service-yellow);
     border-radius: 8px;
-
     font-family: var(--service-body-font);
     font-size: 13px;
     font-weight: 600;
-
     box-shadow: none;
-
     cursor: pointer;
-
     transition: background 0.2s ease;
 }
 
 .meomeo-services .catalog-button:hover {
     background: #efb743;
     border-color: #efb743;
-
     color: var(--service-dark);
-
     transform: none;
 }
 
@@ -764,7 +648,7 @@ button[aria-pressed='true']::after {
     }
 
     .meomeo-services .catalog-price strong {
-        font-size: 21px;
+        font-size: 23px;
     }
 }
 
@@ -832,12 +716,31 @@ button[aria-pressed='true']::after {
         font-size: 12px;
     }
 
-    .meomeo-services .catalog-price strong {
-        font-size: 20px;
+    .meomeo-services .catalog-item-bottom {
+        padding-top: 14px;
+        gap: 10px;
     }
 
-    .meomeo-services .catalog-link {
+    .meomeo-services .catalog-price strong {
+        font-size: 22px;
+    }
+
+    .meomeo-services .catalog-item-bottom .catalog-link {
         font-size: 12px;
+        gap: 6px;
+        padding: 0 10px;
+    }
+
+    .meomeo-services .catalog-item-bottom .catalog-link::before {
+        width: 17px;
+        height: 17px;
+    }
+}
+
+/* Một cột sớm hơn một chút để giá và nút không chật */
+@media (max-width: 640px) {
+    .meomeo-services .catalog-grid {
+        grid-template-columns: 1fr;
     }
 }
 
@@ -858,7 +761,6 @@ button[aria-pressed='true']::after {
     }
 
     .meomeo-services .catalog-grid {
-        grid-template-columns: 1fr;
         gap: 30px;
     }
 
@@ -905,8 +807,7 @@ button[aria-pressed='true']::after {
         animation: none;
     }
 
-    .meomeo-services .catalog-photo:hover img,
-    .meomeo-services .catalog-link:hover svg {
+    .meomeo-services .catalog-photo:hover img {
         transform: none;
     }
 }

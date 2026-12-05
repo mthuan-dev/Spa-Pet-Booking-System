@@ -14,6 +14,7 @@ import {
 } from '../../pages/index.js'
 import LinkGooglePage from '../../pages/auth/LinkGooglePage.jsx'
 import OAuth2CallBackPage from "~/pages/auth/OAuth2CallBackPage.jsx";
+import CustomerRoute from "~/app/routes/CustomerRoute.jsx";
 
 const pageRoutes = [
   [ROUTES.HOME, HomePage], [ROUTES.ABOUT, AboutPage], [ROUTES.SERVICES, ServicesPage],
@@ -39,12 +40,14 @@ const userRoutes = createRoutesFromElements(
     <Route path="/auth/login" element={<Navigate to={ROUTES.LOGIN} replace />} />
     <Route path="/oauth2/callback" element={<OAuth2CallBackPage/>} />
     <Route path="/contact" element={<Navigate to={ROUTES.ABOUT} replace />} />
+
     <Route element={<PublicLayout />}>
       {pageRoutes.filter(([path]) => publicPaths.has(path)).map(([path, Page]) => (
         <Route key={path} path={path} element={<Page />} />
       ))}
       <Route path="*" element={<NotFoundPage />} />
     </Route>
+      <Route element={<CustomerRoute/>}>
     <Route element={<CustomerLayout />}>
       {pageRoutes.filter(([path]) => customerPaths.has(path)).map(([path, Page]) => (
         <Route key={path} path={path} element={<RequireCustomer><Page /></RequireCustomer>} />
@@ -53,6 +56,7 @@ const userRoutes = createRoutesFromElements(
     {pageRoutes.filter(([path]) => !publicPaths.has(path) && !customerPaths.has(path)).map(([path, Page]) => (
       <Route key={path} path={path} element={<Page />} />
     ))}
+      </Route>
       <Route path="/auth/link-google" element={<LinkGooglePage/>}/>
   </>
 )

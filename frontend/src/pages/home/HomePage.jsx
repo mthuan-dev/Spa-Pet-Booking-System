@@ -17,9 +17,9 @@ export default function HomePage() {
       return undefined
     }
 
-    const items = document.querySelectorAll(
-        '.services-section .section-heading > *, .service-strip, .about-section__lead, .reason-list li, .reviews-section__heading > *, .review-quote',
-    )
+      const items = document.querySelectorAll(
+          '.services-section .section-heading > *, .home-service-item, .about-section__lead, .reason-list li, .reviews-section__heading > *, .review-quote',
+      )
 
     const observer = new IntersectionObserver(
         (entries) => {

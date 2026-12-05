@@ -33,3 +33,9 @@ export function clearSession() {
     sessionStorage.removeItem(TOKEN_KEY)
     sessionStorage.removeItem(USER_KEY)
 }
+export function updateStoredUser(user) {
+    const storage = localStorage.getItem(TOKEN_KEY)
+        ? localStorage : sessionStorage
+
+    storage.setItem(USER_KEY, JSON.stringify(user))
+}
