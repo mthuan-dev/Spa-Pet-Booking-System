@@ -1,3 +1,23 @@
+.admin-orders-page {
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.admin-orders-page__filters,
+.admin-orders-page__filters > .ant-space-item {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.admin-orders-page__toolbar > :first-child {
+  flex-shrink: 0;
+}
+
+/* Match the requested 90% desktop density at the browser's normal zoom. */
+@media (min-width: 768px) {
+  .admin-orders-page { zoom: 0.9; }
+}
+
 .admin-orders-table__scroll {
   overflow: hidden;
   border: 1px solid #e4eaf0;
@@ -95,11 +115,11 @@
 .admin-orders-table__facts {
   display: grid;
   grid-template-columns:
+          minmax(85px, 1fr)
+          minmax(95px, 1fr)
           minmax(130px, 1.2fr)
-          minmax(120px, 1fr)
-          minmax(130px, 1fr)
           minmax(100px, 1fr)
-          minmax(110px, 1.5fr);
+          max-content;
   align-items: center;
   gap: 12px;
   min-width: 0;
@@ -219,6 +239,27 @@
     padding-top: 12px;
     border-top: 1px solid #edf1f5;
   }
+}
+
+/* React to the space left by the sidebar, not just the viewport width. */
+@container (max-width: 1120px) {
+  .admin-orders-table__row {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: 14px 20px;
+  }
+
+  .admin-orders-table__facts {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(85px, 1fr) minmax(95px, 1fr) minmax(130px, 1.2fr) minmax(100px, 1fr) max-content;
+    padding-top: 12px;
+    border-top: 1px solid #edf1f5;
+  }
+}
+
+@container (max-width: 600px) {
+  .admin-orders-table__row { grid-template-columns: minmax(0, 1fr); }
+  .admin-orders-table__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-orders-table__fact--action { align-items: flex-start; }
 }
 
 @media (max-width: 640px) {

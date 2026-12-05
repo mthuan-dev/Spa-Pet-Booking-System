@@ -44,11 +44,11 @@ const OrdersPage = () => {
   }, [filter]);
 
   return (
-    <>
-      <Flex align="center" justify="space-between" className="mb-2">
+    <section className="admin-orders-page">
+      <Flex align="center" justify="space-between" wrap gap={12} className="mb-2 admin-orders-page__toolbar">
         <PageHeader heading="Xử lý đặt lịch" links={[{ title: 'Trang chủ', href: '/admin' }, { title: 'Xử lý đặt lịch' }]} />
-        <Space>
-          <Space>
+        <Space className="admin-orders-page__filters">
+          <Space wrap>
             <Input.Search
               placeholder="Tìm kiếm"
               style={{ width: 200 }}
@@ -113,7 +113,7 @@ const OrdersPage = () => {
         </Space>
       </Flex>
       <OrdersTable filters={{ dateRange, keyword, paymentMethod, status, ratingRange }} />
-    </>
+    </section>
   );
 };
 
