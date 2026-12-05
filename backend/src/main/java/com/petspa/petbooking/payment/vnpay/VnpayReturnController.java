@@ -27,8 +27,8 @@ public class VnpayReturnController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         }
         var parameters = new HashMap<String, String>();
-        body.fields()
-                .forEachRemaining(
+        body.properties()
+                .forEach(
                         entry -> {
                             if (!entry.getKey().startsWith("vnp_")
                                     || !entry.getValue().isTextual()

@@ -132,8 +132,6 @@ public class AdminBookingService {
                         detail.setCancelled(cancelledIds.contains(detail.getDichVu().getMaDichVu())));
             }
         } else {
-            List<Integer> existingIds = existingDetails.stream()
-                    .map(detail -> detail.getDichVu().getMaDichVu()).toList();
             Set<Integer> activeExistingIds = new HashSet<>();
             existingDetails.stream()
                     .filter(detail -> !detail.isCancelled())

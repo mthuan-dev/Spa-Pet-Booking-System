@@ -29,6 +29,7 @@ public class BookingHoldService {
     private final StringRedisTemplate redis;
     private final boolean enabled;
     private final DefaultRedisScript<Long> mutation = script(Long.class);
+    @SuppressWarnings("rawtypes") // Spring Redis requires the runtime List.class result type.
     private final DefaultRedisScript<List> lookup = script(List.class);
 
     public BookingHoldService(StringRedisTemplate redis,

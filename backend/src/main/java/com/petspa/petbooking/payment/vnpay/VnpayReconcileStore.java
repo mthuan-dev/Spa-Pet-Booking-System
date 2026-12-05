@@ -1,7 +1,6 @@
 package com.petspa.petbooking.payment.vnpay;
 
 import com.petspa.petbooking.entity.NguoiDung;
-import com.petspa.petbooking.entity.ChiTietDatLich;
 import com.petspa.petbooking.entity.ThanhToan;
 import com.petspa.petbooking.entity.enums.PhuongThucThanhToan;
 import com.petspa.petbooking.entity.enums.TrangThaiGiaoDich;
