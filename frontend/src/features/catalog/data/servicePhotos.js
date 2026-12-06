@@ -1,10 +1,3 @@
-import golden from '../../../assets/images/editorial/golden.jpg'
-import portrait from '../../../assets/images/services/spa-4.jpg'
-// Editorial imagery for the catalogue only; booking retains its approved assets.
 export function servicePhoto(service) {
-  return service.id === 2
-    ? golden
-    : service.id === 4
-      ? portrait
-      : service.imageUrl
+  return service.imageUrl
 }
