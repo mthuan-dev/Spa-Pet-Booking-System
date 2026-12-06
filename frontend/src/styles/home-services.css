@@ -62,19 +62,19 @@
 }
 
 /* chỉ chữ boss có gạch */
-.home-services .home-services__title h2 span {
+:is(.home-services, .reviews-section) .home-services__title h2 span {
     position: relative !important;
     display: inline-block !important;
     z-index: 1;
 }
 
-.home-services .home-services__title h2 span {
+:is(.home-services, .reviews-section) .home-services__title h2 span {
     position: relative !important;
     display: inline-block !important;
     isolation: isolate;
 }
 
-.home-services .home-services__title h2 span::after {
+:is(.home-services, .reviews-section) .home-services__title h2 span::after {
     content: "";
     position: absolute;
 

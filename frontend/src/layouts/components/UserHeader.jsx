@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import './header-search.css'
+import ServiceSearch from './ServiceSearch.jsx'
 import logoHeader from '../../assets/brand/logoheader.png'
 import { useAuth } from '../../app/providers/AuthProvider.jsx'
 import { ROUTES } from '../../app/routes/routePaths.js'
@@ -26,19 +27,6 @@ export default function HomeHeader() {
   const accountTriggerRef = useRef(null)
   const homeLogoNavigationRef = useRef(false)
   const location = useLocation()
-  const [searchTerm, setSearchTerm] = useState(() => new URLSearchParams(location.search).get('q') ?? '')
-
-  useEffect(() => {
-    setSearchTerm(new URLSearchParams(location.search).get('q') ?? '')
-  }, [location.pathname, location.search])
-
-  function searchServices(event) {
-    event.preventDefault()
-    const query = searchTerm.trim()
-    closeMobileMenu()
-    navigate(query ? `${ROUTES.SERVICES}?${new URLSearchParams({ q: query })}` : ROUTES.SERVICES)
-  }
-
   const routeActiveSection = location.pathname === ROUTES.ABOUT
     ? 'about'
     : location.pathname === ROUTES.SERVICES || location.pathname.startsWith(`${ROUTES.SERVICES}/`)
@@ -172,21 +160,7 @@ export default function HomeHeader() {
         </nav>
 
         <div className="site-header__tools">
-          <form className="header-search" role="search" aria-label="Tìm dịch vụ" onSubmit={searchServices}>
-            <input
-              type="search"
-              name="q"
-              aria-label="Tên dịch vụ cần tìm"
-              placeholder="Tìm kiếm dịch vụ..."
-              value={searchTerm}
-              onChange={(event) => setSearchTerm(event.target.value)}
-            />
-            <button type="submit" aria-label="Tìm kiếm dịch vụ">
-              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                <circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" />
-              </svg>
-            </button>
-          </form>
+          <ServiceSearch onNavigate={closeMobileMenu} />
 
           <div className="site-header__actions">
             {isLoggedIn ? (

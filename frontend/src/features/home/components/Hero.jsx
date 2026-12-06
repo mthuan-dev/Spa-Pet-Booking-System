@@ -129,7 +129,7 @@ export default function Hero() {
           <span className="hero__intro-accessible" aria-live="polite" aria-atomic="true">{message}</span>
         </p>
         <div className="hero__actions">
-          <Link className="button button--primary" to={ROUTES.BOOKING}>Đặt hẹn ngay<span aria-hidden="true">↗</span></Link>
+          <Link className="button button--primary" to={ROUTES.BOOKING}>Đặt hẹn ngay</Link>
         </div>
       </div>
       <Suspense fallback={<div className="hero__art" aria-hidden="true" />}>

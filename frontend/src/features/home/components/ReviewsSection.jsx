@@ -1,6 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
+import { Cat } from 'lucide-react'
 import { api } from '../../../api/client.js'
 import { queryClient } from '../../../lib/query-client.js'
+import '../../../styles/home-services.css'
 
 function StarRating({ rating }) {
   return (
@@ -21,7 +23,10 @@ export default function ReviewsSection() {
   return (
     <section className="reviews-section page-gutter" aria-labelledby="reviews-title">
       <div className="reviews-section__heading">
-        <h2 id="reviews-title">Lời khách kể</h2>
+        <div className="home-services__title">
+          <h2 id="reviews-title">Lời <span>khách kể</span></h2>
+          <Cat className="home-services__cat" size={42} strokeWidth={1.5} aria-hidden="true" />
+        </div>
         <p>Nhận xét từ khách hàng đã sử dụng dịch vụ tại spa.</p>
       </div>
       <div className="review-list">
