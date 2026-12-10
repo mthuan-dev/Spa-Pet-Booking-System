@@ -1,3 +1,4 @@
+-- Du lieu tu ban xuat XAMPP 10/12/2026; sap xep theo khoa ngoai.
 
 -- nguoidung
 INSERT INTO `nguoidung` (`manguoidung`, `email`, `googleid`, `hoten`, `matkhau`, `ngaycapnhat`, `ngaytao`, `nhacungcap`, `sodienthoai`, `trangthai`, `vaitro`) VALUES
@@ -109,7 +110,28 @@ INSERT INTO `thucung` (`mathucung`, `cannang`, `giong`, `hinhanh`, `loaithucung`
 (2, 22.00, 'Husky', '/uploads/pets/001bf9b0-e3df-42fd-b043-b23e34652fc4.jpg', 'DOG', '2026-12-03 17:08:29.000000', '2026-12-03 17:08:29.000000', 'Lu', 1, 17),
 (3, 4.50, 'poodle', '/uploads/pets/bd1e64bb-48e6-4d1a-ba79-8cb567a223db.png', 'DOG', '2026-12-03 17:10:52.000000', '2026-12-03 17:10:52.000000', 'Mít', 1, 6),
 (4, 3.00, NULL, '/uploads/pets/a09a9a67-1125-4226-86e9-0bd55eb367c9.jpg', 'CAT', '2026-12-03 17:11:27.000000', '2026-12-03 17:11:27.000000', 'Mướp', 1, 6),
-(5, 7.00, 'chó cỏ', NULL, 'DOG', '2026-12-03 17:35:22.000000', '2026-12-03 17:35:22.000000', 'Mực', 1, 7);
+(5, 7.00, 'chó cỏ', NULL, 'DOG', '2026-12-03 17:35:22.000000', '2026-12-03 17:35:22.000000', 'Mực', 1, 7),
+(6, 6.50, 'Corgi', NULL, 'DOG', '2026-12-03 20:00:00.000000', '2026-12-03 20:00:00.000000', 'Bong', 1, 5),
+(7, 5.50, 'Meo Anh long dai', NULL, 'CAT', '2026-12-03 20:00:00.000000', '2026-12-03 20:00:00.000000', 'Miu', 1, 5),
+(8, 4.20, 'Meo ta', NULL, 'CAT', '2026-12-03 20:00:00.000000', '2026-12-03 20:00:00.000000', 'Bong Tuyet', 1, 7),
+(9, 3.50, 'Poodle', NULL, 'DOG', '2026-12-03 20:00:00.000000', '2026-12-03 20:00:00.000000', 'Gau', 1, 8),
+(10, 5.50, 'Meo Anh long dai', NULL, 'CAT', '2026-12-03 20:00:00.000000', '2026-12-03 20:00:00.000000', 'Sua', 1, 8),
+(11, 6.50, 'Corgi', NULL, 'DOG', '2026-12-03 20:00:00.000000', '2026-12-03 20:00:00.000000', 'Bap', 1, 9),
+(12, 3.20, 'Meo Anh long ngan', NULL, 'CAT', '2026-12-03 20:00:00.000000', '2026-12-03 20:00:00.000000', 'Dau', 1, 9),
+(13, 12.00, 'Golden Retriever', NULL, 'DOG', '2026-12-03 20:00:00.000000', '2026-12-03 20:00:00.000000', 'Lucky', 1, 10),
+(14, 4.20, 'Meo ta', NULL, 'CAT', '2026-12-03 20:00:00.000000', '2026-12-03 20:00:00.000000', 'Luna', 1, 10),
+(15, 8.00, 'Cho ta', NULL, 'DOG', '2026-12-03 20:00:00.000000', '2026-12-03 20:00:00.000000', 'Milo', 1, 11),
+(16, 5.50, 'Meo Anh long dai', NULL, 'CAT', '2026-12-03 20:00:00.000000', '2026-12-03 20:00:00.000000', 'Mochi', 1, 11),
+(17, 3.50, 'Poodle', NULL, 'DOG', '2026-12-03 20:00:00.000000', '2026-12-03 20:00:00.000000', 'Bun', 1, 12),
+(18, 3.20, 'Meo Anh long ngan', NULL, 'CAT', '2026-12-03 20:00:00.000000', '2026-12-03 20:00:00.000000', 'Kem', 1, 12),
+(19, 6.50, 'Corgi', NULL, 'DOG', '2026-12-03 20:00:00.000000', '2026-12-03 20:00:00.000000', 'Teddy', 1, 13),
+(20, 4.20, 'Meo ta', NULL, 'CAT', '2026-12-03 20:00:00.000000', '2026-12-03 20:00:00.000000', 'Nami', 1, 13),
+(21, 12.00, 'Golden Retriever', NULL, 'DOG', '2026-12-03 20:00:00.000000', '2026-12-03 20:00:00.000000', 'Coco', 1, 14),
+(22, 5.50, 'Meo Anh long dai', NULL, 'CAT', '2026-12-03 20:00:00.000000', '2026-12-03 20:00:00.000000', 'Nau', 1, 14),
+(23, 8.00, 'Cho ta', NULL, 'DOG', '2026-12-03 20:00:00.000000', '2026-12-03 20:00:00.000000', 'Ben', 1, 15),
+(24, 3.20, 'Meo Anh long ngan', NULL, 'CAT', '2026-12-03 20:00:00.000000', '2026-12-03 20:00:00.000000', 'Bong Gon', 1, 15),
+(25, 3.50, 'Poodle', NULL, 'DOG', '2026-12-03 20:00:00.000000', '2026-12-03 20:00:00.000000', 'Kiki', 1, 16),
+(26, 4.20, 'Meo ta', NULL, 'CAT', '2026-12-03 20:00:00.000000', '2026-12-03 20:00:00.000000', 'Mun', 1, 16);
 
 -- datlich
 INSERT INTO `datlich` (`madatlich`, `cannangthucung`, `codedatlich`, `emaillienhe`, `ghichu`, `giobatdau`, `gioketthuc`, `hanthanhtoan`, `loaithucung`, `lydohuy`, `ngaycapnhat`, `ngayhen`, `ngaytao`, `sdtlienhe`, `tenlienhe`, `tenthucung`, `tongtien`, `trangthaidatlich`, `trangthaithanhtoan`, `manguoidung`, `manhanvien`, `mathucung`) VALUES
@@ -118,7 +140,30 @@ INSERT INTO `datlich` (`madatlich`, `cannangthucung`, `codedatlich`, `emaillienh
 (3, 7.00, 'MEO-4cf6adc4853c4afbaf66', 'minhtamol2888@gmail.com', '', '09:00:00.000000', '10:30:00.000000', NULL, 'DOG', NULL, '2026-12-03 17:35:41.000000', '2026-12-06', '2026-12-03 17:35:41.000000', '', 'Tâm Minh', 'Mực', 330000.00, 'PENDING', 'UNPAID', 7, 3, 5),
 (4, 7.00, 'MEO-ede766f118b7453d8158', 'minhtamol2888@gmail.com', '', '14:00:00.000000', '15:30:00.000000', NULL, 'DOG', NULL, '2026-12-03 19:20:31.000000', '2026-12-05', '2026-12-03 18:45:13.000000', '', 'Tâm Minh', 'Mực', 220000.00, 'COMPLETED', 'PAID', 7, 4, 5),
 (5, 3.00, 'MEO-1c39f4b775c34f969035', 'nguyenminhthuan2005a@gmail.com', '', '16:00:00.000000', '16:30:00.000000', '2026-12-03 19:00:43.000000', 'CAT', NULL, '2026-12-03 18:46:25.000000', '2026-12-08', '2026-12-03 18:45:43.000000', '', 'Thuận Minh', 'Mướp', 70000.00, 'PENDING', 'PAID', 6, 3, 4),
-(6, 22.00, 'MEO-7a222c96b6364db5a175', 'vutruong2234a@gmail.com', '', '16:00:00.000000', '16:45:00.000000', NULL, 'DOG', NULL, '2026-12-03 19:23:50.000000', '2026-12-06', '2026-12-03 19:23:15.000000', '', 'Anh Vũ', 'Lu', 170000.00, 'COMPLETED', 'PAID', 17, 1, 2);
+(6, 22.00, 'MEO-7a222c96b6364db5a175', 'vutruong2234a@gmail.com', '', '16:00:00.000000', '16:45:00.000000', NULL, 'DOG', NULL, '2026-12-03 19:23:50.000000', '2026-12-06', '2026-12-03 19:23:15.000000', '', 'Anh Vũ', 'Lu', 170000.00, 'COMPLETED', 'PAID', 17, 1, 2),
+(7, 6.50, 'MEO-DEMO-0007', 'khoanguyen22005@gmail.com', 'Du lieu demo - thanh toan tai spa.', '08:00:00.000000', '09:30:00.000000', NULL, 'DOG', NULL, '2026-12-04 09:30:00.000000', '2026-12-04', '2026-12-03 20:30:00.000000', '0900000005', 'Khoa Nguyễn', 'Bong', 250000.00, 'COMPLETED', 'PAID', 5, 1, 6),
+(8, 3.00, 'MEO-DEMO-0008', 'nguyenminhthuan2005a@gmail.com', 'Du lieu demo - thanh toan tai spa.', '13:00:00.000000', '14:30:00.000000', NULL, 'CAT', NULL, '2026-12-04 14:30:00.000000', '2026-12-04', '2026-12-03 20:30:00.000000', '0900000006', 'Thuận Minh', 'Mướp', 290000.00, 'COMPLETED', 'PAID', 6, 2, 4),
+(9, 7.00, 'MEO-DEMO-0009', 'minhtamol2888@gmail.com', 'Du lieu demo - thanh toan tai spa.', '08:00:00.000000', '11:30:00.000000', NULL, 'DOG', NULL, '2026-12-05 11:30:00.000000', '2026-12-05', '2026-12-03 20:30:00.000000', '0900000007', 'Tâm Minh', 'Mực', 590000.00, 'COMPLETED', 'PAID', 7, 3, 5),
+(10, 5.50, 'MEO-DEMO-0010', 'hphat8244@gmail.com', 'Du lieu demo - thanh toan tai spa.', '13:00:00.000000', '14:30:00.000000', NULL, 'CAT', NULL, '2026-12-05 14:30:00.000000', '2026-12-05', '2026-12-03 20:30:00.000000', '0900000008', 'Huy Phát', 'Sua', 260000.00, 'COMPLETED', 'PAID', 8, 4, 10),
+(11, 6.50, 'MEO-DEMO-0011', 'kduy53450@gmail.com', 'Du lieu demo - thanh toan tai spa.', '08:00:00.000000', '10:00:00.000000', NULL, 'DOG', NULL, '2026-12-06 10:00:00.000000', '2026-12-06', '2026-12-03 20:30:00.000000', '0900000009', 'Khánh Duy', 'Bap', 300000.00, 'COMPLETED', 'PAID', 9, 1, 11),
+(12, 4.20, 'MEO-DEMO-0012', 'huyyyyydd22@gmail.com', 'Du lieu demo - thanh toan tai spa.', '13:00:00.000000', '14:30:00.000000', NULL, 'CAT', NULL, '2026-12-06 14:30:00.000000', '2026-12-06', '2026-12-03 20:30:00.000000', '0900000010', 'Huy Trúc', 'Luna', 230000.00, 'COMPLETED', 'PAID', 10, 2, 14),
+(13, 8.00, 'MEO-DEMO-0013', 'gtho58089@gmail.com', 'Du lieu demo - thanh toan tai spa.', '08:00:00.000000', '09:30:00.000000', NULL, 'DOG', NULL, '2026-12-07 09:30:00.000000', '2026-12-07', '2026-12-03 20:30:00.000000', '0900000011', 'Khánh Thơ', 'Milo', 330000.00, 'COMPLETED', 'PAID', 11, 3, 15),
+(14, 3.20, 'MEO-DEMO-0014', 'ngocthanhpham5529@gmail.com', 'Du lieu demo - thanh toan tai spa.', '13:00:00.000000', '15:00:00.000000', NULL, 'CAT', NULL, '2026-12-07 15:00:00.000000', '2026-12-07', '2026-12-03 20:30:00.000000', '0900000012', 'Ngọc Phạm', 'Kem', 270000.00, 'COMPLETED', 'PAID', 12, 4, 18),
+(15, 6.50, 'MEO-DEMO-0015', 'ttu817205@gmail.com', 'Du lieu demo - thanh toan tai spa.', '08:00:00.000000', '11:30:00.000000', NULL, 'DOG', NULL, '2026-12-10 08:00:00.000000', '2026-12-11', '2026-12-03 20:30:00.000000', '0900000013', 'Trần Tú', 'Teddy', 590000.00, 'CONFIRMED', 'UNPAID', 13, 1, 19),
+(16, 5.50, 'MEO-DEMO-0016', 'tchi66527@gmail.com', 'Du lieu demo - thanh toan tai spa.', '13:00:00.000000', '14:30:00.000000', NULL, 'CAT', NULL, '2026-12-10 08:00:00.000000', '2026-12-11', '2026-12-03 20:30:00.000000', '0900000014', 'Chí Thiện', 'Nau', 260000.00, 'CONFIRMED', 'UNPAID', 14, 2, 22),
+(17, 8.00, 'MEO-DEMO-0017', 'an8089964@gmail.com', 'Du lieu demo - thanh toan tai spa.', '08:00:00.000000', '09:30:00.000000', NULL, 'DOG', NULL, '2026-12-10 08:00:00.000000', '2026-12-12', '2026-12-03 20:30:00.000000', '0900000015', 'Ân Huỳnh', 'Ben', 250000.00, 'CONFIRMED', 'UNPAID', 15, 3, 23),
+(18, 4.20, 'MEO-DEMO-0018', 'tut774175@gmail.com', 'Du lieu demo - thanh toan tai spa.', '13:00:00.000000', '14:30:00.000000', NULL, 'CAT', NULL, '2026-12-10 08:00:00.000000', '2026-12-12', '2026-12-03 20:30:00.000000', '0900000016', 'Thái Tú', 'Mun', 290000.00, 'CONFIRMED', 'UNPAID', 16, 4, 26),
+(19, 22.00, 'MEO-DEMO-0019', 'vutruong2234a@gmail.com', 'Du lieu demo - thanh toan tai spa.', '08:00:00.000000', '09:30:00.000000', NULL, 'DOG', NULL, '2026-12-10 08:00:00.000000', '2026-12-13', '2026-12-03 20:30:00.000000', '0900000017', 'Anh Vũ', 'Lu', 310000.00, 'PENDING', 'UNPAID', 17, 1, 2),
+(20, 5.50, 'MEO-DEMO-0020', 'khoanguyen22005@gmail.com', 'Du lieu demo - thanh toan tai spa.', '13:00:00.000000', '15:00:00.000000', NULL, 'CAT', NULL, '2026-12-10 08:00:00.000000', '2026-12-13', '2026-12-03 20:30:00.000000', '0900000005', 'Khoa Nguyễn', 'Miu', 350000.00, 'PENDING', 'UNPAID', 5, 2, 7),
+(21, 4.50, 'MEO-DEMO-0021', 'nguyenminhthuan2005a@gmail.com', 'Du lieu demo - thanh toan tai spa.', '08:00:00.000000', '11:30:00.000000', NULL, 'DOG', NULL, '2026-12-10 22:59:38.000000', '2026-12-14', '2026-12-03 20:30:00.000000', '0900000006', 'Thuận Minh', 'Mít', 420000.00, 'CONFIRMED', 'UNPAID', 6, 3, 3),
+(22, 4.20, 'MEO-DEMO-0022', 'minhtamol2888@gmail.com', 'Du lieu demo - thanh toan tai spa.', '13:00:00.000000', '14:30:00.000000', NULL, 'CAT', NULL, '2026-12-10 08:00:00.000000', '2026-12-14', '2026-12-03 20:30:00.000000', '0900000007', 'Tâm Minh', 'Bong Tuyet', 230000.00, 'PENDING', 'UNPAID', 7, 4, 8),
+(23, 3.50, 'MEO-DEMO-0023', 'hphat8244@gmail.com', 'Du lieu demo - thanh toan tai spa.', '08:00:00.000000', '09:30:00.000000', NULL, 'DOG', 'Khach ban viec, xin huy lich hen.', '2026-12-10 08:00:00.000000', '2026-12-15', '2026-12-03 20:30:00.000000', '0900000008', 'Huy Phát', 'Gau', 240000.00, 'CANCELLED', 'UNPAID', 8, 1, 9),
+(24, 3.20, 'MEO-DEMO-0024', 'kduy53450@gmail.com', 'Du lieu demo - thanh toan tai spa.', '13:00:00.000000', '16:30:00.000000', NULL, 'CAT', 'Khach ban viec, xin huy lich hen.', '2026-12-10 08:00:00.000000', '2026-12-15', '2026-12-03 20:30:00.000000', '0900000009', 'Khánh Duy', 'Dau', 530000.00, 'CANCELLED', 'UNPAID', 9, 2, 12),
+(25, 12.00, 'MEO-DEMO-0025', 'huyyyyydd22@gmail.com', 'Du lieu demo - thanh toan tai spa.', '08:00:00.000000', '09:30:00.000000', NULL, 'DOG', 'Khach ban viec, xin huy lich hen.', '2026-12-10 08:00:00.000000', '2026-12-16', '2026-12-03 20:30:00.000000', '0900000010', 'Huy Trúc', 'Lucky', 310000.00, 'CANCELLED', 'UNPAID', 10, 3, 13),
+(26, 5.50, 'MEO-DEMO-0026', 'gtho58089@gmail.com', 'Du lieu demo - thanh toan tai spa.', '13:00:00.000000', '15:00:00.000000', NULL, 'CAT', 'Khach ban viec, xin huy lich hen.', '2026-12-10 08:00:00.000000', '2026-12-16', '2026-12-03 20:30:00.000000', '0900000011', 'Khánh Thơ', 'Mochi', 350000.00, 'CANCELLED', 'UNPAID', 11, 4, 16),
+(27, 4.20, 'MEO-245feba28362479f86fc', 'ttu817205@gmail.com', 'Bé hơi dữ', '16:00:00.000000', '17:00:00.000000', '2026-12-10 23:08:06.000000', 'CAT', NULL, '2026-12-10 22:58:39.000000', '2026-12-14', '2026-12-10 22:53:06.000000', '', 'Trần Tú', 'Nami', 150000.00, 'COMPLETED', 'PAID', 13, 3, 20),
+(28, 6.50, 'MEO-5d6fe77526a44639a80f', 'ttu817205@gmail.com', '', '08:00:00.000000', '10:00:00.000000', '2026-12-10 23:09:32.000000', 'DOG', NULL, '2026-12-10 22:55:14.000000', '2026-12-14', '2026-12-10 22:54:32.000000', '', 'Trần Tú', 'Teddy', 300000.00, 'PENDING', 'PAID', 13, 2, 19),
+(29, 8.00, 'MEO-04a942d4c97e4670adff', 'an8089964@gmail.com', '', '11:00:00.000000', '11:30:00.000000', '2026-12-10 23:11:07.000000', 'DOG', NULL, '2026-12-10 22:56:35.000000', '2026-12-13', '2026-12-10 22:56:07.000000', '', 'Ân Huỳnh', 'Ben', 90000.00, 'PENDING', 'PAID', 15, 1, 23);
 
 -- chitietdatlich
 INSERT INTO `chitietdatlich` (`id`, `dahuy`, `gia`, `tendichvu`, `thoiluongphut`, `madatlich`, `madichvu`) VALUES
@@ -129,7 +174,43 @@ INSERT INTO `chitietdatlich` (`id`, `dahuy`, `gia`, `tendichvu`, `thoiluongphut`
 (5, 0, 220000.00, 'Combo Sạch thơm', 90, 4, 7),
 (6, 0, 70000.00, 'Tỉa lông bàn chân và vùng vệ sinh', 30, 5, 6),
 (7, 0, 50000.00, 'Cắt và mài móng', 15, 6, 4),
-(8, 0, 120000.00, 'Tỉa lông bàn chân và vùng vệ sinh', 30, 6, 6);
+(8, 0, 120000.00, 'Tỉa lông bàn chân và vùng vệ sinh', 30, 6, 6),
+(9, 0, 170000.00, 'Tắm sạch và Sấy khô', 60, 7, 1),
+(10, 0, 40000.00, 'Cắt và mài móng', 15, 7, 4),
+(11, 0, 40000.00, 'Vệ sinh tai ngoài', 15, 7, 5),
+(12, 0, 220000.00, 'Cắt tỉa lông tạo kiểu', 60, 8, 2),
+(13, 0, 70000.00, 'Tỉa lông bàn chân và vùng vệ sinh', 30, 8, 6),
+(14, 0, 590000.00, 'Combo Làm đẹp toàn diện', 210, 9, 9),
+(15, 0, 260000.00, 'Combo Sạch thơm', 90, 10, 7),
+(16, 0, 300000.00, 'Combo Gọn gàng', 120, 11, 8),
+(17, 0, 150000.00, 'Tắm sạch và Sấy khô', 60, 12, 1),
+(18, 0, 40000.00, 'Cắt và mài móng', 15, 12, 4),
+(19, 0, 40000.00, 'Vệ sinh tai ngoài', 15, 12, 5),
+(20, 0, 250000.00, 'Cắt tỉa lông tạo kiểu', 60, 13, 2),
+(21, 0, 80000.00, 'Tỉa lông bàn chân và vùng vệ sinh', 30, 13, 6),
+(22, 0, 270000.00, 'Combo Gọn gàng', 120, 14, 8),
+(23, 0, 590000.00, 'Combo Làm đẹp toàn diện', 210, 15, 9),
+(24, 0, 260000.00, 'Combo Sạch thơm', 90, 16, 7),
+(25, 0, 170000.00, 'Tắm sạch và Sấy khô', 60, 17, 1),
+(26, 0, 40000.00, 'Cắt và mài móng', 15, 17, 4),
+(27, 0, 40000.00, 'Vệ sinh tai ngoài', 15, 17, 5),
+(28, 0, 220000.00, 'Cắt tỉa lông tạo kiểu', 60, 18, 2),
+(29, 0, 70000.00, 'Tỉa lông bàn chân và vùng vệ sinh', 30, 18, 6),
+(30, 0, 310000.00, 'Combo Sạch thơm', 90, 19, 7),
+(31, 0, 350000.00, 'Combo Gọn gàng', 120, 20, 8),
+(32, 0, 420000.00, 'Combo Làm đẹp toàn diện', 210, 21, 9),
+(33, 0, 150000.00, 'Tắm sạch và Sấy khô', 60, 22, 1),
+(34, 0, 40000.00, 'Cắt và mài móng', 15, 22, 4),
+(35, 0, 40000.00, 'Vệ sinh tai ngoài', 15, 22, 5),
+(36, 1, 180000.00, 'Cắt tỉa lông tạo kiểu', 60, 23, 2),
+(37, 1, 60000.00, 'Tỉa lông bàn chân và vùng vệ sinh', 30, 23, 6),
+(38, 1, 530000.00, 'Combo Làm đẹp toàn diện', 210, 24, 9),
+(39, 1, 310000.00, 'Combo Sạch thơm', 90, 25, 7),
+(40, 1, 350000.00, 'Combo Gọn gàng', 120, 26, 8),
+(41, 0, 80000.00, 'Chải lông và gỡ rối nhẹ', 30, 27, 3),
+(42, 0, 70000.00, 'Tỉa lông bàn chân và vùng vệ sinh', 30, 27, 6),
+(43, 0, 300000.00, 'Combo Gọn gàng', 120, 28, 8),
+(44, 0, 90000.00, 'Chải lông và gỡ rối nhẹ', 30, 29, 3);
 
 -- thanhtoan
 INSERT INTO `thanhtoan` (`mathanhtoan`, `message`, `ngaycapnhat`, `ngaytao`, `phuongthuc`, `sotien`, `thoigianthanhtoan`, `trangthai`, `vnp_bank_code`, `vnp_bank_tran_no`, `vnp_card_type`, `vnp_expires_at`, `vnp_payment_url`, `vnp_response_code`, `vnp_transaction_no`, `vnp_transaction_status`, `vnp_txn_ref`, `madatlich`) VALUES
@@ -138,10 +219,76 @@ INSERT INTO `thanhtoan` (`mathanhtoan`, `message`, `ngaycapnhat`, `ngaytao`, `ph
 (3, NULL, '2026-12-03 17:35:41.000000', '2026-12-03 17:35:41.000000', 'CASH', 330000.00, NULL, 'PENDING', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 3),
 (4, NULL, '2026-12-03 19:17:46.000000', '2026-12-03 18:45:13.000000', 'CASH', 220000.00, '2026-12-03 19:17:46.000000', 'SUCCESS', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 4),
 (5, 'Payment successful', '2026-12-03 18:46:25.000000', '2026-12-03 18:45:44.000000', 'VNPAY', 70000.00, '2026-12-03 18:46:32.000000', 'SUCCESS', 'NCB', 'VNP15758290', 'ATM', '2026-12-03 19:00:43.000000', 'https://sandbox.vnpayment.vn/paymentv2/vpcpay.html?vnp_Amount=7000000&vnp_Command=pay&vnp_CreateDate=20261203184544&vnp_CurrCode=VND&vnp_ExpireDate=20261203190043&vnp_IpAddr=127.0.0.1&vnp_Locale=vn&vnp_OrderInfo=Thanh+toan+booking+MEO-1c39f4b775c34f969035&vnp_OrderType=other&vnp_ReturnUrl=http%3A%2F%2Flocalhost%3A5173%2Fpayment%2Fvnpay%2Freturn&vnp_TmnCode=VTDVVW0V&vnp_TxnRef=4391abc76d2a4c6996cea722c3d8785c&vnp_Version=2.1.0&vnp_SecureHash=a6e3cee8a99c312af3aa7f8aead93ad385f02ea5ae875a3863bc8d377b8b2f14dbb4107b87ee6c8e79c3294b7a826fd1333cc1a4f2a3bd85a16e9176bc69aab1', '00', '15758290', '00', '4391abc76d2a4c6996cea722c3d8785c', 5),
-(6, NULL, '2026-12-03 19:23:44.000000', '2026-12-03 19:23:15.000000', 'CASH', 170000.00, '2026-12-03 19:23:44.000000', 'SUCCESS', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 6);
+(6, NULL, '2026-12-03 19:23:44.000000', '2026-12-03 19:23:15.000000', 'CASH', 170000.00, '2026-12-03 19:23:44.000000', 'SUCCESS', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 6),
+(7, 'Thu tien tai spa.', '2026-12-04 09:30:00.000000', '2026-12-03 20:30:00.000000', 'CASH', 250000.00, '2026-12-04 09:30:00.000000', 'SUCCESS', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 7),
+(8, 'Thu tien tai spa.', '2026-12-04 14:30:00.000000', '2026-12-03 20:30:00.000000', 'CASH', 290000.00, '2026-12-04 14:30:00.000000', 'SUCCESS', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 8),
+(9, 'Thu tien tai spa.', '2026-12-05 11:30:00.000000', '2026-12-03 20:30:00.000000', 'CASH', 590000.00, '2026-12-05 11:30:00.000000', 'SUCCESS', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 9),
+(10, 'Thu tien tai spa.', '2026-12-05 14:30:00.000000', '2026-12-03 20:30:00.000000', 'CASH', 260000.00, '2026-12-05 14:30:00.000000', 'SUCCESS', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 10),
+(11, 'Thu tien tai spa.', '2026-12-06 10:00:00.000000', '2026-12-03 20:30:00.000000', 'CASH', 300000.00, '2026-12-06 10:00:00.000000', 'SUCCESS', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 11),
+(12, 'Thu tien tai spa.', '2026-12-06 14:30:00.000000', '2026-12-03 20:30:00.000000', 'CASH', 230000.00, '2026-12-06 14:30:00.000000', 'SUCCESS', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 12),
+(13, 'Thu tien tai spa.', '2026-12-07 09:30:00.000000', '2026-12-03 20:30:00.000000', 'CASH', 330000.00, '2026-12-07 09:30:00.000000', 'SUCCESS', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 13),
+(14, 'Thu tien tai spa.', '2026-12-07 15:00:00.000000', '2026-12-03 20:30:00.000000', 'CASH', 270000.00, '2026-12-07 15:00:00.000000', 'SUCCESS', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 14),
+(15, NULL, '2026-12-10 08:00:00.000000', '2026-12-03 20:30:00.000000', 'CASH', 590000.00, NULL, 'PENDING', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 15),
+(16, NULL, '2026-12-10 08:00:00.000000', '2026-12-03 20:30:00.000000', 'CASH', 260000.00, NULL, 'PENDING', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 16),
+(17, 'Chua thu duoc tien tai spa.', '2026-12-10 08:00:00.000000', '2026-12-03 20:30:00.000000', 'CASH', 250000.00, NULL, 'FAILED', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 17),
+(18, 'Chua thu duoc tien tai spa.', '2026-12-10 08:00:00.000000', '2026-12-03 20:30:00.000000', 'CASH', 290000.00, NULL, 'FAILED', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 18),
+(19, NULL, '2026-12-10 08:00:00.000000', '2026-12-03 20:30:00.000000', 'CASH', 310000.00, NULL, 'PENDING', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 19),
+(20, NULL, '2026-12-10 08:00:00.000000', '2026-12-03 20:30:00.000000', 'CASH', 350000.00, NULL, 'PENDING', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 20),
+(21, NULL, '2026-12-10 08:00:00.000000', '2026-12-03 20:30:00.000000', 'CASH', 420000.00, NULL, 'PENDING', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 21),
+(22, NULL, '2026-12-10 08:00:00.000000', '2026-12-03 20:30:00.000000', 'CASH', 230000.00, NULL, 'PENDING', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 22),
+(23, 'Khach ban viec, xin huy lich hen.', '2026-12-10 08:00:00.000000', '2026-12-03 20:30:00.000000', 'CASH', 240000.00, NULL, 'CANCELLED', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 23),
+(24, 'Khach ban viec, xin huy lich hen.', '2026-12-10 08:00:00.000000', '2026-12-03 20:30:00.000000', 'CASH', 530000.00, NULL, 'CANCELLED', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 24),
+(25, 'Khach ban viec, xin huy lich hen.', '2026-12-10 08:00:00.000000', '2026-12-03 20:30:00.000000', 'CASH', 310000.00, NULL, 'CANCELLED', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 25),
+(26, 'Khach ban viec, xin huy lich hen.', '2026-12-10 08:00:00.000000', '2026-12-03 20:30:00.000000', 'CASH', 350000.00, NULL, 'CANCELLED', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 26),
+(27, 'Payment successful', '2026-12-10 22:53:32.000000', '2026-12-10 22:53:06.000000', 'VNPAY', 150000.00, '2026-12-10 22:53:45.000000', 'SUCCESS', 'NCB', 'VNP15765733', 'ATM', '2026-12-10 23:08:06.000000', 'https://sandbox.vnpayment.vn/paymentv2/vpcpay.html?vnp_Amount=15000000&vnp_Command=pay&vnp_CreateDate=20261210225306&vnp_CurrCode=VND&vnp_ExpireDate=20261210230806&vnp_IpAddr=127.0.0.1&vnp_Locale=vn&vnp_OrderInfo=Thanh+toan+booking+MEO-245feba28362479f86fc&vnp_OrderType=other&vnp_ReturnUrl=http%3A%2F%2Flocalhost%3A5173%2Fpayment%2Fvnpay%2Freturn&vnp_TmnCode=VTDVVW0V&vnp_TxnRef=40e18e540d0148fb90dfbe2b942b0efe&vnp_Version=2.1.0&vnp_SecureHash=ef161db1bb8b5e73fdc66f3bb44db20c6bfed50a7be48de26dfd4d4c8a7c178882330d75882b35072cecb4522d4dcf0f21493d58ae5567cd16b51dcd3f221b2c', '00', '15765733', '00', '40e18e540d0148fb90dfbe2b942b0efe', 27),
+(28, 'Payment successful', '2026-12-10 22:55:14.000000', '2026-12-10 22:54:32.000000', 'VNPAY', 300000.00, '2026-12-10 22:55:27.000000', 'SUCCESS', 'NCB', 'VNP15765734', 'ATM', '2026-12-10 23:09:32.000000', 'https://sandbox.vnpayment.vn/paymentv2/vpcpay.html?vnp_Amount=30000000&vnp_Command=pay&vnp_CreateDate=20261210225432&vnp_CurrCode=VND&vnp_ExpireDate=20261210230932&vnp_IpAddr=127.0.0.1&vnp_Locale=vn&vnp_OrderInfo=Thanh+toan+booking+MEO-5d6fe77526a44639a80f&vnp_OrderType=other&vnp_ReturnUrl=http%3A%2F%2Flocalhost%3A5173%2Fpayment%2Fvnpay%2Freturn&vnp_TmnCode=VTDVVW0V&vnp_TxnRef=14b78ed22c3345a5bdcd75d898f358d6&vnp_Version=2.1.0&vnp_SecureHash=5bf230359044837321336a192a8aa78591284c8cab262f1e9a477220a9032ba27884885317f551e4cd16324b3ef63e12a599eef303e2b8663a4dcc0fce9ccf4f', '00', '15765734', '00', '14b78ed22c3345a5bdcd75d898f358d6', 28),
+(29, 'Payment successful', '2026-12-10 22:56:35.000000', '2026-12-10 22:56:07.000000', 'VNPAY', 90000.00, '2026-12-10 22:56:48.000000', 'SUCCESS', 'NCB', 'VNP15765735', 'ATM', '2026-12-10 23:11:07.000000', 'https://sandbox.vnpayment.vn/paymentv2/vpcpay.html?vnp_Amount=9000000&vnp_Command=pay&vnp_CreateDate=20261210225607&vnp_CurrCode=VND&vnp_ExpireDate=20261210231107&vnp_IpAddr=127.0.0.1&vnp_Locale=vn&vnp_OrderInfo=Thanh+toan+booking+MEO-04a942d4c97e4670adff&vnp_OrderType=other&vnp_ReturnUrl=http%3A%2F%2Flocalhost%3A5173%2Fpayment%2Fvnpay%2Freturn&vnp_TmnCode=VTDVVW0V&vnp_TxnRef=299c0f1fb4d7411db8f4dda321da4fea&vnp_Version=2.1.0&vnp_SecureHash=04f765058d32b34ce198a269369474b2d1bc62dc6a9762a9d668086bfb6360c07b2cc3dfd899faa1ae9878e66065c831e6398054f54038d1c6064c4be4f10640', '00', '15765735', '00', '299c0f1fb4d7411db8f4dda321da4fea', 29);
 
 -- danhgia
 INSERT INTO `danhgia` (`madanhgia`, `binhluan`, `is_hidden`, `ngaycapnhat`, `ngaytao`, `sosao`, `madatlich`) VALUES
 (1, 'Tôi rất hài lòng với dịch vụ, thái độ nhân viên niềm nở', 0, '2026-12-03 19:21:12.000000', '2026-12-03 19:21:12.000000', 5, 4),
 (2, 'Dịch vụ ok, chắc chắn sẽ quay lại spa này trong tương lai', 0, '2026-12-03 19:22:33.000000', '2026-12-03 19:22:33.000000', 5, 2),
 (3, 'Tôi thích trang thiết bị tại đây và thái độ phục vụ của nhân viên cũng như những dịch vụ cung cấp, xứng đáng 5sao đánh giá', 0, '2026-12-03 19:24:53.000000', '2026-12-03 19:24:53.000000', 4, 6);
+
+-- Them 10 lich tu 11/12/2026 den 24/12/2026, chi thanh toan tai spa.
+
+INSERT INTO `datlich` (`madatlich`, `cannangthucung`, `codedatlich`, `emaillienhe`, `ghichu`, `giobatdau`, `gioketthuc`, `hanthanhtoan`, `loaithucung`, `lydohuy`, `ngaycapnhat`, `ngayhen`, `ngaytao`, `sdtlienhe`, `tenlienhe`, `tenthucung`, `tongtien`, `trangthaidatlich`, `trangthaithanhtoan`, `manguoidung`, `manhanvien`, `mathucung`) VALUES
+(30, 6.5, 'MEO-DEMO-0030', 'khoanguyen22005@gmail.com', 'Lịch hẹn chăm sóc định kỳ, thanh toán tại spa.', '09:00:00', '10:30:00', NULL, 'DOG', NULL, '2026-12-10 23:00:00', '2026-12-11', '2026-12-10 23:00:00', '0900000005', 'Khoa Nguyễn', 'Bong', 220000.0, 'CONFIRMED', 'UNPAID', 5, 2, 6),
+(31, 3.0, 'MEO-DEMO-0031', 'nguyenminhthuan2005a@gmail.com', 'Lịch hẹn chăm sóc định kỳ, thanh toán tại spa.', '09:00:00', '10:30:00', NULL, 'CAT', NULL, '2026-12-10 23:00:00', '2026-12-12', '2026-12-10 23:00:00', '0900000006', 'Thuận Minh', 'Mướp', 230000.0, 'PENDING', 'UNPAID', 6, 2, 4),
+(32, 7.0, 'MEO-DEMO-0032', 'minhtamol2888@gmail.com', 'Lịch hẹn chăm sóc định kỳ, thanh toán tại spa.', '09:00:00', '11:00:00', NULL, 'DOG', NULL, '2026-12-10 23:00:00', '2026-12-13', '2026-12-10 23:00:00', '0900000007', 'Tâm Minh', 'Mực', 300000.0, 'CONFIRMED', 'UNPAID', 7, 3, 5),
+(33, 5.5, 'MEO-DEMO-0033', 'hphat8244@gmail.com', 'Lịch hẹn chăm sóc định kỳ, thanh toán tại spa.', '09:00:00', '10:30:00', NULL, 'CAT', NULL, '2026-12-10 23:00:00', '2026-12-14', '2026-12-10 23:00:00', '0900000008', 'Huy Phát', 'Sua', 380000.0, 'PENDING', 'UNPAID', 8, 4, 10),
+(34, 6.5, 'MEO-DEMO-0034', 'kduy53450@gmail.com', 'Lịch hẹn chăm sóc định kỳ, thanh toán tại spa.', '09:00:00', '12:30:00', NULL, 'DOG', NULL, '2026-12-10 23:00:00', '2026-12-15', '2026-12-10 23:00:00', '0900000009', 'Khánh Duy', 'Bap', 590000.0, 'CONFIRMED', 'UNPAID', 9, 1, 11),
+(35, 4.2, 'MEO-DEMO-0035', 'huyyyyydd22@gmail.com', 'Lịch hẹn chăm sóc định kỳ, thanh toán tại spa.', '09:00:00', '10:30:00', NULL, 'CAT', NULL, '2026-12-10 23:00:00', '2026-12-17', '2026-12-10 23:00:00', '0900000010', 'Huy Trúc', 'Luna', 230000.0, 'PENDING', 'UNPAID', 10, 2, 14),
+(36, 8.0, 'MEO-DEMO-0036', 'gtho58089@gmail.com', 'Lịch hẹn chăm sóc định kỳ, thanh toán tại spa.', '09:00:00', '10:30:00', NULL, 'DOG', NULL, '2026-12-10 23:00:00', '2026-12-19', '2026-12-10 23:00:00', '0900000011', 'Khánh Thơ', 'Milo', 220000.0, 'CONFIRMED', 'UNPAID', 11, 3, 15),
+(37, 3.2, 'MEO-DEMO-0037', 'ngocthanhpham5529@gmail.com', 'Lịch hẹn chăm sóc định kỳ, thanh toán tại spa.', '09:00:00', '11:00:00', NULL, 'CAT', NULL, '2026-12-10 23:00:00', '2026-12-21', '2026-12-10 23:00:00', '0900000012', 'Ngọc Phạm', 'Kem', 270000.0, 'PENDING', 'UNPAID', 12, 4, 18),
+(38, 6.5, 'MEO-DEMO-0038', 'ttu817205@gmail.com', 'Lịch hẹn chăm sóc định kỳ, thanh toán tại spa.', '09:00:00', '10:15:00', NULL, 'DOG', NULL, '2026-12-10 23:00:00', '2026-12-23', '2026-12-10 23:00:00', '0900000013', 'Trần Tú', 'Teddy', 290000.0, 'CONFIRMED', 'UNPAID', 13, 1, 19),
+(39, 5.5, 'MEO-DEMO-0039', 'tchi66527@gmail.com', 'Lịch hẹn chăm sóc định kỳ, thanh toán tại spa.', '09:00:00', '12:30:00', NULL, 'CAT', NULL, '2026-12-10 23:00:00', '2026-12-24', '2026-12-10 23:00:00', '0900000014', 'Chí Thiện', 'Nau', 700000.0, 'PENDING', 'UNPAID', 14, 2, 22);
+
+INSERT INTO `chitietdatlich` (`id`, `dahuy`, `gia`, `tendichvu`, `thoiluongphut`, `madatlich`, `madichvu`) VALUES
+(45, 0, 220000.0, 'Combo Sạch thơm', 90, 30, 7),
+(46, 0, 150000.0, 'Tắm sạch và Sấy khô', 60, 31, 1),
+(47, 0, 40000.0, 'Cắt và mài móng', 15, 31, 4),
+(48, 0, 40000.0, 'Vệ sinh tai ngoài', 15, 31, 5),
+(49, 0, 300000.0, 'Combo Gọn gàng', 120, 32, 8),
+(50, 0, 290000.0, 'Cắt tỉa lông tạo kiểu', 60, 33, 2),
+(51, 0, 90000.0, 'Tỉa lông bàn chân và vùng vệ sinh', 30, 33, 6),
+(52, 0, 590000.0, 'Combo Làm đẹp toàn diện', 210, 34, 9),
+(53, 0, 150000.0, 'Tắm sạch và Sấy khô', 60, 35, 1),
+(54, 0, 80000.0, 'Chải lông và gỡ rối nhẹ', 30, 35, 3),
+(55, 0, 220000.0, 'Combo Sạch thơm', 90, 36, 7),
+(56, 0, 270000.0, 'Combo Gọn gàng', 120, 37, 8),
+(57, 0, 250000.0, 'Cắt tỉa lông tạo kiểu', 60, 38, 2),
+(58, 0, 40000.0, 'Cắt và mài móng', 15, 38, 4),
+(59, 0, 700000.0, 'Combo Làm đẹp toàn diện', 210, 39, 9);
+
+INSERT INTO `thanhtoan` (`mathanhtoan`, `message`, `ngaycapnhat`, `ngaytao`, `phuongthuc`, `sotien`, `thoigianthanhtoan`, `trangthai`, `madatlich`) VALUES
+(30, NULL, '2026-12-10 23:00:00', '2026-12-10 23:00:00', 'CASH', 220000.0, NULL, 'PENDING', 30),
+(31, NULL, '2026-12-10 23:00:00', '2026-12-10 23:00:00', 'CASH', 230000.0, NULL, 'PENDING', 31),
+(32, NULL, '2026-12-10 23:00:00', '2026-12-10 23:00:00', 'CASH', 300000.0, NULL, 'PENDING', 32),
+(33, NULL, '2026-12-10 23:00:00', '2026-12-10 23:00:00', 'CASH', 380000.0, NULL, 'PENDING', 33),
+(34, NULL, '2026-12-10 23:00:00', '2026-12-10 23:00:00', 'CASH', 590000.0, NULL, 'PENDING', 34),
+(35, NULL, '2026-12-10 23:00:00', '2026-12-10 23:00:00', 'CASH', 230000.0, NULL, 'PENDING', 35),
+(36, NULL, '2026-12-10 23:00:00', '2026-12-10 23:00:00', 'CASH', 220000.0, NULL, 'PENDING', 36),
+(37, NULL, '2026-12-10 23:00:00', '2026-12-10 23:00:00', 'CASH', 270000.0, NULL, 'PENDING', 37),
+(38, NULL, '2026-12-10 23:00:00', '2026-12-10 23:00:00', 'CASH', 290000.0, NULL, 'PENDING', 38),
+(39, NULL, '2026-12-10 23:00:00', '2026-12-10 23:00:00', 'CASH', 700000.0, NULL, 'PENDING', 39);
