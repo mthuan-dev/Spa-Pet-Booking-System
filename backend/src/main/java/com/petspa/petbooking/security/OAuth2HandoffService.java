@@ -50,15 +50,17 @@ public class OAuth2HandoffService {
     }
 
     public AuthenticationResponse link(String code, String verifier, String password) {
-        Handoff handoff = consume(code, verifier);
+        Handoff handoff = validate(code, verifier);
         if (!handoff.result().isRequireLink()) {
             throw expired();
         }
-        return authentication.linkGoogleAccount(handoff.email(), handoff.googleId(), password);
+        AuthenticationResponse result = authentication.linkGoogleAccount(handoff.email(), handoff.googleId(), password);
+        pending.remove(code,handoff);
+        return result;
     }
 
-    private Handoff consume(String code, String verifier) {
-        Handoff handoff = code == null ? null : pending.remove(code);
+    private Handoff validate(String code, String verifier) {
+        Handoff handoff = code == null ? null : pending.get(code);
         if (handoff == null || !handoff.expiresAt().isAfter(Instant.now())
                 || verifier == null || !verifier.matches("[A-Za-z0-9_-]{43}")) {
             throw expired();
@@ -72,6 +74,19 @@ public class OAuth2HandoffService {
         } catch (NoSuchAlgorithmException exception) {
             throw new IllegalStateException(exception);
         }
+        return handoff;
+    }
+    private Handoff consume(String code, String verifier) {
+        Handoff handoff = validate(code, verifier);
+
+        if (handoff.result().isRequireLink()) {
+            throw expired();
+        }
+
+        if (!pending.remove(code, handoff)) {
+            throw expired();
+        }
+
         return handoff;
     }
 
