@@ -25,8 +25,8 @@ export default function HomeFooter() {
           <div>
             <h3>Khám phá</h3>
             <Link to={ROUTES.BOOKING}>Đặt hẹn</Link>
-            <a href="#services">Dịch vụ</a>
-            <a href="#about">Giới thiệu</a>
+            <Link to={ROUTES.SERVICES}>Dịch vụ</Link>
+            <Link to={ROUTES.ABOUT}>Giới thiệu</Link>
           </div>
           <address>
             <h3>Liên hệ</h3>

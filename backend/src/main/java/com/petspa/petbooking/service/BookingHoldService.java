@@ -43,7 +43,7 @@ public class BookingHoldService {
     public boolean enabled() {
         return enabled;
     }
-
+// random token, goi lua lua script, neu lua script tra ve 0 thi thong bao loi, nguoc lai tra ve token va thoi gian con lai cua giu cho
     public Hold acquire(int customer, LocalDate date, LocalTime start, int duration, int employee) {
         String token = UUID.randomUUID().toString();
         Long remaining = execute(mutation, "acquire", customer, date, token, employee, start, duration);
@@ -53,11 +53,13 @@ public class BookingHoldService {
         return new Hold(token, remaining);
     }
 
+    // tra ve danh sach nhan vien dang bi giu cho khach hang va thoi gian dat
     public Set<Integer> busy(int customer, LocalDate date, LocalTime start, int duration) {
         if (!enabled) return Set.of();
         List<?> employees = execute(lookup, "busy", customer, date, "", 0, start, duration);
         return employees.stream().map(value -> Integer.valueOf(value.toString())).collect(Collectors.toSet());
     }
+// kiem tra token khac null va goi lua verify, neu lua script tra ve 1 thi dang giu cho, nguoc lai thong bao loi. Sau khi commit thi goi release de giai phong giu cho
 
     public void verifyAndReleaseAfterCommit(int customer, LocalDate date, LocalTime start,
             int duration, int employee, String token) {
@@ -77,7 +79,7 @@ public class BookingHoldService {
             }
         });
     }
-
+// goi lua script release de giai phong giu cho
     public void release(int customer, LocalDate date, String token) {
         if (enabled) execute(mutation, "release", customer, date, token, 0, LocalTime.MIDNIGHT, 0);
     }
